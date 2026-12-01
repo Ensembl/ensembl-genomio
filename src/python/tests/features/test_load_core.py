@@ -439,16 +439,14 @@ def test_analysis_and_consensus_values_map_input_fields() -> None:
     }
 
 
-@pytest.mark.parametrize("delete_existing", [False, True])
 def test_get_or_create_analysis_creates_or_replaces_rows(
-    session: Session, monkeypatch: pytest.MonkeyPatch, delete_existing: bool
+    session: Session, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Create analysis metadata or reuse/replace it according to the deletion option.
+    """Reuse unchanged metadata unless deletion is requested, then replace it.
 
     Args:
         session: SQLite session containing analysis tables.
         monkeypatch: Fixture used to stub production metadata lookup.
-        delete_existing: Whether a matching analysis is replaced.
 
     Returns:
         None.
@@ -464,18 +462,27 @@ def test_get_or_create_analysis_creates_or_replaces_rows(
             "web_data": None,
         },
     )
-    analysis = {"run_date": "2026-02-18", "logic_name": "tool", "program": "tool"}
-    first = core_load._get_or_create_analysis(session, analysis, "repeat", False, PROD_URL)
-    second = core_load._get_or_create_analysis(session, analysis, "repeat", delete_existing, PROD_URL)
-    if delete_existing:
-        assert session.query(Analysis).count() == 1
-    else:
-        assert first == second
-    analysis_row = session.scalar(select(Analysis).where(Analysis.analysis_id == second))
+    first_analysis = {"run_date": "2026-02-18", "logic_name": "tool", "program": "old-tool"}
+    first = core_load._get_or_create_analysis(session, first_analysis, "repeat", False, PROD_URL)
+
+    updated_analysis = {"run_date": "2026-02-19", "logic_name": "tool", "program": "new-tool"}
+    reused = core_load._get_or_create_analysis(session, updated_analysis, "repeat", False, PROD_URL)
+    assert reused == first
+    assert session.query(Analysis).count() == 1
+    reused_row = session.get(Analysis, reused)
+    assert reused_row is not None
+    assert reused_row.program == "old-tool"
+    assert reused_row.created == datetime(2026, 2, 18)
+
+    replacement = core_load._get_or_create_analysis(session, updated_analysis, "repeat", True, PROD_URL)
+    assert session.query(Analysis).count() == 1
+    analysis_row = session.scalar(select(Analysis).where(Analysis.analysis_id == replacement))
     assert analysis_row is not None
     assert analysis_row.logic_name == "tool"
+    assert analysis_row.program == "new-tool"
+    assert analysis_row.created == datetime(2026, 2, 19)
     description_row = session.scalar(
-        select(AnalysisDescription).where(AnalysisDescription.analysis_id == second)
+        select(AnalysisDescription).where(AnalysisDescription.analysis_id == replacement)
     )
     assert description_row is not None
     assert description_row.description == "Description"
