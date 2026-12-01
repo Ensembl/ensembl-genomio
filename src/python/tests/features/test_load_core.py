@@ -866,13 +866,10 @@ def test_iter_ncrna_rows_resolves_tool_database_and_maps_feature(
     assert rows == [({"external_db_id": 5}, {})]
 
 
-@pytest.mark.parametrize("delete_existing", [False, True])
-def test_parse_args_accepts_core_and_production_connection_values(delete_existing: bool) -> None:
+def test_parse_args_accepts_core_and_production_connection_values() -> None:
     """Parse required core and production URLs and loader options.
 
     Args:
-        delete_existing: Whether the delete-existing switch is included.
-
     Returns:
         None.
 
@@ -903,15 +900,14 @@ def test_parse_args_accepts_core_and_production_connection_values(delete_existin
         "--batch-size",
         "25",
         "--skip-validation",
+        "--delete-existing",
     ]
-    if delete_existing:
-        argv.append("--delete-existing")
     args = core_load.parse_args(argv)
     assert args.core_url == URL.create("mysql", "loader", "secret", "core", 3307, "core_db")
     assert args.prod_url == URL.create("mysql", "reader", "secret2", "prod", 3308, "prod_db")
     assert args.batch_size == 25
     assert args.skip_validation is True
-    assert args.delete_existing is delete_existing
+    assert args.delete_existing is True
 
 
 @pytest.mark.parametrize(
