@@ -436,6 +436,65 @@ def test_parse_output_adds_consensus_from_library(
     assert consensuses_by_key == {expected_consensus_key: expected_consensus}
 
 
+def test_parse_output_suppresses_consensus_sequence_for_repbase(
+    tmp_path: Path,
+    convert_to_genomio_json_data_dir: Path,
+) -> None:
+    """Test Repbase parsing creates and reuses placeholder consensus records.
+
+    Args:
+        tmp_path: Pytest temporary directory fixture.
+        convert_to_genomio_json_data_dir: Module's test data directory fixture.
+
+    """
+    input_path = convert_to_genomio_json_data_dir / "repeatmasker_out" / "repbase_consensus.out"
+    config = convert_to_genomio_json.GenomioJsonConfig(
+        input_path=input_path,
+        output_path=tmp_path / "out.json",
+        invalid_tool_output_path=tmp_path / "invalid.out",
+        analysis_logic_name="repeatmask_repbase",
+        analysis_display_label="Repbase",
+        analysis_description="Repbase repeats",
+        program="RepeatMasker",
+        program_version="4.0",
+        source_provider="Ensembl",
+        is_primary=False,
+        is_strict_mode=True,
+        program_parameters=None,
+        converter_options=repeatmasker.RepeatMaskerOptions(
+            consensus_lib_path=tmp_path / "missing-consensus.fa"
+        ),
+    )
+
+    features, consensuses_by_key = repeatmasker.parse_output(
+        config, suppress_consensus_sequence=True
+    )
+
+    expected_consensuses = [
+        convert_to_genomio_json.Consensus(
+            name=name,
+            repeat_class=repeat_class,
+            repeat_type=repeat_type,
+            seq="N",
+        )
+        for name, repeat_class, repeat_type in [
+            ("Foo", "LINE", "Type I Transposons/LINE"),
+            ("Bar", "Satellite", "Satellite repeats"),
+            ("Baz", "Unknown", "Unknown"),
+        ]
+    ]
+    expected_consensus_keys = [consensus.sha256_key() for consensus in expected_consensuses]
+    assert [feature["repeat_consensus"] for feature in features] == [
+        expected_consensus_keys[0],
+        expected_consensus_keys[0],
+        expected_consensus_keys[1],
+        expected_consensus_keys[2],
+    ]
+    assert consensuses_by_key == {
+        consensus.sha256_key(): consensus for consensus in expected_consensuses
+    }
+
+
 @pytest.mark.parametrize(
     ("filename", "error_pattern"),
     [
@@ -764,5 +823,5 @@ def test_repeatmasker_converter_parse_features_delegates_to_parser(
     assert convert_to_genomio_json.RepeatMaskerRepbaseConverter.parse_features(config) == expected
     assert mock_parse_output.call_args_list == [
         call(config),
-        call(config),
+        call(config, suppress_consensus_sequence=True),
     ]

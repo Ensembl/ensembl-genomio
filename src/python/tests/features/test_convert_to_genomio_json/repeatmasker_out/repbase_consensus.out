@@ -1,0 +1,4 @@
+100 1.0 0.0 0.0 chr1 10 20 (0) + Foo LINE/L1 1 11 (0) 1
+100 1.0 0.0 0.0 chr1 10 20 (0) + Foo LINE/L1 1 11 (0) 1
+100 1.0 0.0 0.0 chr1 30 40 (0) + Bar Satellite/satellite 1 11 (0) 1
+100 1.0 0.0 0.0 chr1 50 60 (0) + Baz Unknown/unknown 1 11 (0) 1

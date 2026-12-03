@@ -146,7 +146,7 @@ class RepeatMaskerRepbaseConverter(FeatureConverter):
         _options: ConverterOptions | None = None,
     ) -> ParseFeaturesResult:
         """Parse Repbase library RepeatMasker output."""
-        return parse_output(config)
+        return parse_output(config, suppress_consensus_sequence=True)
 
 
 @register_top_level_converter
@@ -368,7 +368,11 @@ def parse_row(input_path: Path, line: str) -> RepeatMaskerParsedRow:
     )
 
 
-def parse_output(config: GenomioJsonConfig) -> ParseFeaturesResult:
+def parse_output(
+    config: GenomioJsonConfig,
+    *,
+    suppress_consensus_sequence: bool = False,
+) -> ParseFeaturesResult:
     """Parse a RepeatMasker .out file into repeat feature dictionaries and consensus records.
 
     If a RepeatMasker consensus library FASTA file is provided, consensus sequences will be
@@ -395,7 +399,7 @@ def parse_output(config: GenomioJsonConfig) -> ParseFeaturesResult:
     else:
         repeatmasker_options = RepeatMaskerOptions()
 
-    if repeatmasker_options.consensus_lib_path is not None:
+    if not suppress_consensus_sequence and repeatmasker_options.consensus_lib_path is not None:
         consensus_keys_by_triplet, consensuses_by_key = parse_repeatmasker_consensus_library(
             repeatmasker_options.consensus_lib_path
         )
@@ -424,9 +428,24 @@ def parse_output(config: GenomioJsonConfig) -> ParseFeaturesResult:
                 errors.append(str(exc))
                 continue
 
-            if parsed_row.consensus_triplet in consensus_keys_by_triplet:
-                consensus_key = consensus_keys_by_triplet[parsed_row.consensus_triplet]
-                parsed_row.feature["repeat_consensus"] = consensus_key
+            triplet = parsed_row.consensus_triplet
+
+            if suppress_consensus_sequence and triplet not in consensus_keys_by_triplet:
+                repeat_name, repeat_class, _repeat_type = triplet
+
+                consensus_obj = Consensus(
+                    name=repeat_name,
+                    repeat_class=repeat_class,
+                    repeat_type=map_repeatmasker_repeat_consensus_type(repeat_class),
+                    seq="N",
+                )
+
+                consensus_key = consensus_obj.sha256_key()
+                consensus_keys_by_triplet[triplet] = consensus_key
+                consensuses_by_key[consensus_key] = consensus_obj
+
+            if triplet in consensus_keys_by_triplet:
+                parsed_row.feature["repeat_consensus"] = consensus_keys_by_triplet[triplet]
 
             features.append(parsed_row.feature)
 
