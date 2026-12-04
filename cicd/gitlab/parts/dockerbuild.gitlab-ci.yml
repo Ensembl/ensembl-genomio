@@ -56,10 +56,12 @@ genomio_docker_build:
     - echo "Building  $CONTAINER_IMAGE_NAME with Docker:"
     - echo "docker build -f ${GENOMIO_DIR}/Dockerfile --build-arg genomio_release_version=$GENOMIO_RELEASE_VERSION -t $CONTAINER_IMAGE_NAME:latest $GENOMIO_DIR"
     - docker build -f ${GENOMIO_DIR}/Dockerfile --build-arg genomio_release_version=$GENOMIO_RELEASE_VERSION -t $CONTAINER_IMAGE_NAME:latest $GENOMIO_DIR
+    - docker save --output $CONTAINER_IMAGE_NAME.tar $CONTAINER_IMAGE_NAME:latest
   
   artifacts:
     paths:
       - $GENOMIO_DIR
+      - $CONTAINER_IMAGE_NAME.tar
 
 ### Phase 2: Tag and push Ensembl Genomio image to GitLab
 genomio_gitlab_register:
@@ -75,6 +77,7 @@ genomio_gitlab_register:
       - $GENOMIO_DIR
     
   script:
+  - docker load --input $CONTAINER_IMAGE_NAME.tar
   - echo -e -n "Logging into Gitlab container registry:\n$CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY\n"
   - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
   
@@ -106,6 +109,7 @@ genomio_dockerhub_register:
       - $GENOMIO_DIR
 
   script:
+  - docker load --input $CONTAINER_IMAGE_NAME.tar
   - echo "Logging into Dockerhub registry:"
   - echo $ENSEMBL_DOCKERHUB_AUTH | docker login -u $ENS_DOCKERHUB_PALADIN --password-stdin $DHUB_REG_URL
 
