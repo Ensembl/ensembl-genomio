@@ -992,7 +992,7 @@ def test_create_genomio_json_assembles_generic_document(
         expected_repeat_features.append({"seq_region": "basic.out"})
     assert doc["repeat_features"] == expected_repeat_features
     if expected_repeat_consensus is None:
-        assert "repeat_consensus" not in doc
+        assert doc["repeat_consensus"] == []
     else:
         assert doc["repeat_consensus"] == expected_repeat_consensus
 

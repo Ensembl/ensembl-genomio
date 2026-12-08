@@ -551,13 +551,13 @@ def create_genomio_json(config: GenomioJsonConfig) -> None:
     else:
         json_doc["repeat_features"] = features
 
+    repeat_consensuses: list[dict[str, str]] = []
     if consensuses_by_key:
         used_consensus_keys = {
             consensus_key
             for feature in features
             if isinstance((consensus_key := feature.get("repeat_consensus")), str)
         }
-        repeat_consensuses: list[dict[str, str]] = []
         for consensus_key, consensus in consensuses_by_key.items():
             if consensus_key not in used_consensus_keys:
                 continue
@@ -570,7 +570,7 @@ def create_genomio_json(config: GenomioJsonConfig) -> None:
                     "repeat_consensus": consensus.seq,
                 }
             )
-        json_doc["repeat_consensus"] = repeat_consensuses
+    json_doc["repeat_consensus"] = repeat_consensuses
 
     config.output_path.parent.mkdir(parents=True, exist_ok=True)
     config.output_path.write_text(json.dumps(json_doc, indent=2) + "\n", encoding="utf-8")
