@@ -75,7 +75,7 @@ class Manifest:
     def get_files_checksums(self) -> ManifestDict:
         """Record all the files in the directory with their checksum."""
         manifest_files: ManifestDict = {}
-        for subfile in self.root_dir.iterdir():
+        for subfile in sorted(self.root_dir.iterdir()):
             logging.debug(f"Check file {subfile} ({subfile.stem}, {subfile.suffix})")
             used_file = False
             if subfile.is_dir():
