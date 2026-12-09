@@ -20,6 +20,10 @@ from typing import Optional
 
 logger = logging.getLogger(__name__)
 
+
+class MissingNCBIScientificNameError(RuntimeError):
+    """Raised when NCBI did not provide the assembly scientific name."""
+
 # ============================================================
 # Section weights
 # ============================================================
@@ -43,7 +47,8 @@ SECTION_WEIGHTS = {
 
 def get_section_weight(section_name: str) -> float:
     """Return the ploidy-evidence weight for a section by matching its name against
-    SECTION_WEIGHTS (0.0 = noise section to skip); defaults to 1.0 if unmatched."""
+    SECTION_WEIGHTS (0.0 = noise section to skip); defaults to 1.0 if unmatched.
+    """
     section_lower = section_name.lower()
     for key, weight in SECTION_WEIGHTS.items():
         if key in section_lower:
@@ -173,7 +178,8 @@ def target_names(scientific_name: str | None, common_name: str | None = None) ->
     """Lower-cased names that identify the assembled organism in text: genus,
     specific epithet and the head noun of the common name (e.g. ["triticum",
     "aestivum", "wheat"]). Only the head noun is used: modifiers such as "common"
-    or "domestic" would match unrelated text."""
+    or "domestic" would match unrelated text.
+    """
     words = (scientific_name or "").split()[:2]
     head = re.split(r"[\s\-]+", (common_name or "").strip())[-1]
     if len(head) > 2:
@@ -183,7 +189,8 @@ def target_names(scientific_name: str | None, common_name: str | None = None) ->
 
 def _names_other_species(context: str, names: list[str]) -> bool:
     """True if `context` names a species but none of the target organism's names,
-    i.e. a nearby ploidy statement most likely describes another organism."""
+    i.e. a nearby ploidy statement most likely describes another organism.
+    """
     if not names:
         return False
     lowered = context.lower()
@@ -264,7 +271,8 @@ def count_haploid_mentions(text: str) -> int:
 
 def _is_anchored(text: str, start: int, end: int, names: list[str]) -> bool:
     """True if a target name occurs within _ANCHOR_WINDOW characters of text[start:end]
-    (always True when there are no names to check against)."""
+    (always True when there are no names to check against).
+    """
     if not names:
         return True
     if _SELF_REF_BEFORE_RE.search(text[max(0, start - 60) : start]) and _SELF_REF_AFTER_RE.search(
@@ -292,7 +300,8 @@ def formula_matches_chromosomes(level: int, two_n: int, chromosome_count: int | 
     multiple of the base number x = M / N (subgenome / haplotype-resolved
     assemblies). Up to two extra organelle "chromosomes" (MT / Pt) are tolerated.
     A formula that fits none of these describes another organism, e.g. a
-    `2n = 4x = 40` Dioscorea formula cited in a paper about A. thaliana (5)."""
+    `2n = 4x = 40` Dioscorea formula cited in a paper about A. thaliana (5).
+    """
     if not chromosome_count:
         return True
     base = two_n / level
@@ -735,51 +744,6 @@ def extract_sex(weighted_sections: dict) -> dict:
 
 
 # ============================================================
-# STEP 5 — Extract species name from text
-# ============================================================
-
-
-# Capitalised sentence words that pattern 2 would otherwise read as a genus ("The genome").
-_NOT_A_GENUS = frozenset(
-    "the this these those that there here its our their we it in on of for from with by as at to "
-    "after during using while when both each all most some such and but however".split()
-)
-
-
-def _first_binomial(pattern: str, text: str) -> Optional[str]:
-    """Return the first match of `pattern` whose first word can be a genus, or None."""
-    for match in re.finditer(pattern, text):
-        if match.group(1).split()[0].lower() not in _NOT_A_GENUS:
-            return match.group(1)
-    return None
-
-
-def extract_species(sections: dict, weighted_sections: dict) -> Optional[str]:
-    """Extract a binomial species name from text, preferring the abstract then
-    high-weight sections; returns "unknown" if no binomial is found. Used only as
-    a fallback when NCBI provides no scientific_name."""
-    pattern1 = r"([A-Z][a-z]+\s+[a-z]+)(?:\s+(?:Borkh\.|L\.|var\.))"
-    pattern2 = r"([A-Z][a-z]{2,15}\s+[a-z]{2,15})"
-
-    abstract = sections.get("Abstract", "")
-    for pat in [pattern1, pattern2]:
-        name = _first_binomial(pat, abstract)
-        if name:
-            return name
-
-    for sec_name, (text, weight) in weighted_sections.items():
-        if weight < 1.5:
-            continue
-        for pat in [pattern1, pattern2]:
-            name = _first_binomial(pat, text)
-            if name:
-                return name
-
-    filtered = " ".join(t for _, (t, w) in weighted_sections.items() if w > 0)
-    return _first_binomial(pattern2, filtered) or "unknown"
-
-
-# ============================================================
 # MAIN FUNCTION — run all steps above in order
 #           input:  parsed dict from parse.py
 #                   assembly dict from fetch.py
@@ -828,13 +792,12 @@ def extract_metadata(parsed: dict, assembly: dict, paper_title: Optional[str] = 
     ncbi_chrom = ncbi["chromosome_number"]
     ncbi_chrom_source = ncbi["chromosome_source"]
 
-    if ncbi_species:
-        species = {"value": ncbi_species, "source": "ncbi"}
-    else:
-        species = {
-            "value": extract_species(sections, weighted_sections),
-            "source": "text_extraction",
-        }
+    if not ncbi_species:
+        raise MissingNCBIScientificNameError(
+            f"NCBI scientific_name is missing for assembly {ncbi_accession!r}"
+        )
+
+    species = {"value": ncbi_species, "source": "ncbi"}
 
     if ncbi_chrom:
         chromosome_number = {"value": str(ncbi_chrom), "source": ncbi_chrom_source}
