@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ensembl.io.genomio.assembly.status &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../../../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ensembl/io/genomio/assembly/status';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../../../../../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../../../../../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../_static/language_data.js"></script>
+    <script src="../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.assembly.status</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ensembl.io.genomio.assembly.status</h1><div class="highlight"><pre>
+<span></span><span class="c1"># See the NOTICE file distributed with this work for additional information</span>
+<span class="c1"># regarding copyright ownership.</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="sd">"""Obtain and record the assembly status for a set of INSDC accession(s) using NCBI's datasets CLI tool."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"extract_assembly_metadata"</span><span class="p">,</span>
+    <span class="s2">"fetch_accessions_from_core_dbs"</span><span class="p">,</span>
+    <span class="s2">"fetch_datasets_reports"</span><span class="p">,</span>
+    <span class="s2">"generate_report_tsv"</span><span class="p">,</span>
+    <span class="s2">"get_assembly_accessions"</span><span class="p">,</span>
+    <span class="s2">"singularity_image_setter"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">spython.main</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">URL</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">text</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ensembl.io.genomio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.utils.json_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">print_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrPath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.database</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBConnection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging_with_args</span>
+
+<span class="n">DATASETS_SINGULARITY</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"datasets_version_url"</span><span class="p">:</span> <span class="s2">"docker://ensemblorg/datasets-cli:latest"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">UnsupportedFormatError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""When a string does not have the expected format."""</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReportStructure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Stores key report meta information."""</span>
+
+    <span class="n">species_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">taxon_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">strain</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"NA"</span>
+    <span class="n">assembly_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">assembly_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">accession</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">paired_assembly</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"NA"</span>
+    <span class="n">last_updated</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">assembly_status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"NA"</span>
+    <span class="n">assembly_notes</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"NA"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return a dictionary representation of this object."""</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"Species Name"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">species_name</span><span class="p">,</span>
+            <span class="s2">"Taxon ID"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">taxon_id</span><span class="p">),</span>
+            <span class="s2">"Isolate/Strain"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">strain</span><span class="p">,</span>
+            <span class="s2">"Asm name"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">assembly_name</span><span class="p">,</span>
+            <span class="s2">"Assembly type"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">assembly_type</span><span class="p">,</span>
+            <span class="s2">"Asm accession"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">accession</span><span class="p">,</span>
+            <span class="s2">"Paired assembly"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">paired_assembly</span><span class="p">,</span>
+            <span class="s2">"Asm last updated"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_updated</span><span class="p">,</span>
+            <span class="s2">"Asm status"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">assembly_status</span><span class="p">,</span>
+            <span class="s2">"Asm notes"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">assembly_notes</span><span class="p">,</span>
+        <span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">header</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the dictionary keys matching each of the properties of the report."""</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">values</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the values of each of the properties of the report."""</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+
+<div class="viewcode-block" id="singularity_image_setter">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.status.singularity_image_setter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">singularity_image_setter</span><span class="p">(</span><span class="n">sif_cache_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">datasets_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse ENV and User specified variables related to `datasets` singularity SIF container.</span>
+
+<span class="sd">    This function defines the version and location of the container.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        sif_cache_dir: Path to locate existing, or download new SIF container image.</span>
+<span class="sd">        datasets_version: URL of singularity container (custom `datasets` version if desired).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        `spython.main.client` instance of singularity container image housing `datasets`.</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># Set singularity cache dir from user defined path or use environment</span>
+    <span class="k">if</span> <span class="n">sif_cache_dir</span> <span class="ow">and</span> <span class="n">sif_cache_dir</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="n">image_dl_path</span> <span class="o">=</span> <span class="n">sif_cache_dir</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using user-defined cache_dir: '</span><span class="si">{</span><span class="n">image_dl_path</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NXF_SINGULARITY_CACHEDIR"</span><span class="p">):</span>
+        <span class="n">image_dl_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NXF_SINGULARITY_CACHEDIR"</span><span class="p">])</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Using preferred nextflow singularity cache dir 'NXF_SINGULARITY_CACHEDIR': </span><span class="si">{</span><span class="n">image_dl_path</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SINGULARITY_CACHEDIR"</span><span class="p">):</span>
+        <span class="n">image_dl_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"SINGULARITY_CACHEDIR"</span><span class="p">])</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Using the default singularity installation cache dir 'SINGULARITY_CACHEDIR': </span><span class="si">{</span><span class="n">image_dl_path</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">image_dl_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">()</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unable to set singularity cache dir properly, using CWD </span><span class="si">{</span><span class="n">image_dl_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># Set the datasets version URL</span>
+    <span class="k">if</span> <span class="n">datasets_version</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">container_url</span> <span class="o">=</span> <span class="n">DATASETS_SINGULARITY</span><span class="p">[</span><span class="s2">"datasets_version_url"</span><span class="p">]</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using default 'ncbi datasets' version '</span><span class="si">{</span><span class="n">container_url</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">container_url</span> <span class="o">=</span> <span class="n">datasets_version</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using user defined 'ncbi datasets' version '</span><span class="si">{</span><span class="n">container_url</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+
+    <span class="c1"># Pull or load pre-existing 'datasets' singularity container image.</span>
+    <span class="k">return</span> <span class="n">Client</span><span class="o">.</span><span class="n">pull</span><span class="p">(</span><span class="n">container_url</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">pull_folder</span><span class="o">=</span><span class="n">image_dl_path</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_assembly_accessions">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.status.get_assembly_accessions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_assembly_accessions</span><span class="p">(</span><span class="n">src_file</span><span class="p">:</span> <span class="n">StrPath</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the list of assembly accessions found in the provided file.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        src_file: Path to file with one line per INSDC assembly accession.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        UnsupportedFormatError: If an accession does not match the INSDC assembly accession format.</span>
+
+<span class="sd">    """</span>
+    <span class="n">query_accessions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">src_file</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fin</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">raw_line</span> <span class="ow">in</span> <span class="n">fin</span><span class="p">:</span>
+            <span class="n">line</span> <span class="o">=</span> <span class="n">raw_line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^GC[AF]_[0-9]</span><span class="si">{9}</span><span class="s2">\.[1-9][0-9]*$"</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">UnsupportedFormatError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not recognize GCA/GCF accession format: </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">query_accessions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">query_accessions</span></div>
+
+
+
+<div class="viewcode-block" id="fetch_accessions_from_core_dbs">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.status.fetch_accessions_from_core_dbs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_accessions_from_core_dbs</span><span class="p">(</span><span class="n">src_file</span><span class="p">:</span> <span class="n">StrPath</span><span class="p">,</span> <span class="n">server_url</span><span class="p">:</span> <span class="n">URL</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Obtain the associated INSDC accession given a set of core database names and a database server URL.</span>
+
+<span class="sd">    The accession information is obtained from the `meta` table's meta key `assembly.accession`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        src_file: File path with list of core database names.</span>
+<span class="sd">        server_url: Database server URL.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Dict of core database names (key) and their corresponding INSDC assembly accession (value).</span>
+
+<span class="sd">    """</span>
+    <span class="n">core_accn_meta</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">database_count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">count_accn_found</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">src_file</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fin</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fin</span><span class="p">:</span>
+            <span class="n">core_db</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="n">database_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">db_connection_url</span> <span class="o">=</span> <span class="n">server_url</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">database</span><span class="o">=</span><span class="n">core_db</span><span class="p">)</span>
+            <span class="n">db_connection</span> <span class="o">=</span> <span class="n">DBConnection</span><span class="p">(</span><span class="n">db_connection_url</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">db_connection</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+                <span class="n">query_result</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+                    <span class="n">text</span><span class="p">(</span><span class="s1">'SELECT meta_value FROM meta WHERE meta_key = "assembly.accession";'</span><span class="p">)</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">query_result</span><span class="p">:</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No accessions found in core: </span><span class="si">{</span><span class="n">core_db</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">query_result</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">count_accn_found</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">asm_accession</span> <span class="o">=</span> <span class="n">query_result</span><span class="o">.</span><span class="n">pop</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">core_db</span><span class="si">}</span><span class="s2"> -&gt; assembly.accession[</span><span class="si">{</span><span class="n">asm_accession</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+                <span class="n">core_accn_meta</span><span class="p">[</span><span class="n">core_db</span><span class="p">]</span> <span class="o">=</span> <span class="n">asm_accession</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Core </span><span class="si">{</span><span class="n">core_db</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">query_result</span><span class="p">)</span><span class="si">}</span><span class="s2"> assembly.accessions"</span><span class="p">)</span>
+
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"From initial input core databases (</span><span class="si">{</span><span class="n">database_count</span><span class="si">}</span><span class="s2">), obtained (</span><span class="si">{</span><span class="n">count_accn_found</span><span class="si">}</span><span class="s2">) accessions"</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">core_accn_meta</span></div>
+
+
+
+<div class="viewcode-block" id="fetch_datasets_reports">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.status.fetch_datasets_reports">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_datasets_reports</span><span class="p">(</span>
+    <span class="n">sif_image</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="n">assembly_accessions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">download_directory</span><span class="p">:</span> <span class="n">StrPath</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Obtain assembly reports in JSON format for each assembly accession via `datasets` CLI.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        sif_image: Instance of `Client.loaded()` singularity image.</span>
+<span class="sd">        assembly_accessions: Dictionary of accession source &lt;&gt; assembly accessions pairs.</span>
+<span class="sd">        download_directory: Directory path to store assembly report JSON files.</span>
+<span class="sd">        batch_size: Number of assembly accessions to batch submit to `datasets`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of accession source and its associated assembly report.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: If result returned by `datasets` is not a string.</span>
+<span class="sd">        RuntimeError: If there was an error raised by `datasets`.</span>
+
+<span class="sd">    """</span>
+    <span class="n">master_accn_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">assembly_accessions</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">combined_asm_reports</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># Setting the number of combined accessions to query in a single call to datasets</span>
+    <span class="n">list_split</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">master_accn_list</span><span class="p">),</span> <span class="n">batch_size</span><span class="p">))</span>
+    <span class="n">accn_subsample</span> <span class="o">=</span> <span class="p">[</span><span class="n">master_accn_list</span><span class="p">[</span><span class="n">ind</span> <span class="p">:</span> <span class="n">ind</span> <span class="o">+</span> <span class="n">batch_size</span><span class="p">]</span> <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">list_split</span><span class="p">]</span>
+
+    <span class="n">datasets_command</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"datasets"</span><span class="p">,</span> <span class="s2">"summary"</span><span class="p">,</span> <span class="s2">"genome"</span><span class="p">,</span> <span class="s2">"accession"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">accessions</span> <span class="ow">in</span> <span class="n">accn_subsample</span><span class="p">:</span>
+        <span class="c1"># Make call to singularity datasets providing a multi-accession query</span>
+        <span class="n">client_return</span> <span class="o">=</span> <span class="n">Client</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+            <span class="n">image</span><span class="o">=</span><span class="n">sif_image</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="n">datasets_command</span> <span class="o">+</span> <span class="n">accessions</span><span class="p">,</span> <span class="n">return_result</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+        <span class="n">raw_result</span> <span class="o">=</span> <span class="n">client_return</span><span class="p">[</span><span class="s2">"message"</span><span class="p">]</span>
+
+        <span class="c1">## Test what result we have obtained following execution of sif image and accession value</span>
+        <span class="c1"># Returned a list, i.e. datasets returned a result to client.execute</span>
+        <span class="c1"># Returned a str, i.e. no datasets result obtained exited with fatal error</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">raw_result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_result</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="n">raw_result</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Result obtained from datasets is not a string"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"^FATAL"</span><span class="p">,</span> <span class="n">result</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Singularity image execution failed! -&gt; '</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+
+        <span class="n">tmp_asm_dict</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">tmp_asm_dict</span><span class="p">[</span><span class="s2">"total_count"</span><span class="p">]:</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No assembly report found for accession(s) </span><span class="si">{</span><span class="n">accessions</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Assembly report obtained for accession(s) </span><span class="si">{</span><span class="n">accessions</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">batch_reports_json</span> <span class="o">=</span> <span class="n">tmp_asm_dict</span><span class="p">[</span><span class="s2">"reports"</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">assembly_report</span> <span class="ow">in</span> <span class="n">batch_reports_json</span><span class="p">:</span>
+            <span class="n">accession</span> <span class="o">=</span> <span class="n">assembly_report</span><span class="p">[</span><span class="s2">"accession"</span><span class="p">]</span>
+            <span class="n">asm_json_outfile</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">download_directory</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="s2">.asm_report.json"</span><span class="p">)</span>
+            <span class="n">print_json</span><span class="p">(</span><span class="n">asm_json_outfile</span><span class="p">,</span> <span class="n">assembly_report</span><span class="p">)</span>
+            <span class="c1"># Save assembly report into source key&lt;&gt;report dict</span>
+            <span class="k">for</span> <span class="n">src_key</span><span class="p">,</span> <span class="n">accession_core</span> <span class="ow">in</span> <span class="n">assembly_accessions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">accession</span> <span class="o">==</span> <span class="n">accession_core</span><span class="p">:</span>
+                    <span class="n">combined_asm_reports</span><span class="p">[</span><span class="n">src_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">assembly_report</span>
+
+    <span class="k">return</span> <span class="n">combined_asm_reports</span></div>
+
+
+
+<div class="viewcode-block" id="extract_assembly_metadata">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.status.extract_assembly_metadata">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_assembly_metadata</span><span class="p">(</span><span class="n">assembly_reports</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ReportStructure</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Parse assembly reports and extract specific key information on status and related fields.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        assembly_reports: Key value pair of source name &lt;&gt; assembly report.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Parsed assembly report meta (source, meta).</span>
+
+<span class="sd">    """</span>
+    <span class="n">parsed_meta</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">asm_report</span> <span class="ow">in</span> <span class="n">assembly_reports</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">asm_meta_info</span> <span class="o">=</span> <span class="n">ReportStructure</span><span class="p">()</span>
+
+        <span class="c1"># Mandatory meta key parsing:</span>
+        <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">accession</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"accession"</span><span class="p">]</span>
+        <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">assembly_name</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"assembly_info"</span><span class="p">][</span><span class="s2">"assembly_name"</span><span class="p">]</span>
+        <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">assembly_type</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"assembly_info"</span><span class="p">][</span><span class="s2">"assembly_type"</span><span class="p">]</span>
+        <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">assembly_status</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"assembly_info"</span><span class="p">][</span><span class="s2">"assembly_status"</span><span class="p">]</span>
+        <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">species_name</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"organism"</span><span class="p">][</span><span class="s2">"organism_name"</span><span class="p">]</span>
+        <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">taxon_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">asm_report</span><span class="p">[</span><span class="s2">"organism"</span><span class="p">][</span><span class="s2">"tax_id"</span><span class="p">])</span>
+
+        <span class="c1">## Non-mandatory meta key parsing:</span>
+        <span class="n">assembly_meta_keys</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"assembly_info"</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+        <span class="n">organism_keys</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"organism"</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+
+        <span class="c1"># check for genome_notes:</span>
+        <span class="k">if</span> <span class="s2">"genome_notes"</span> <span class="ow">in</span> <span class="n">assembly_meta_keys</span><span class="p">:</span>
+            <span class="n">complete_notes</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">asm_report</span><span class="p">[</span><span class="s2">"assembly_info"</span><span class="p">][</span><span class="s2">"genome_notes"</span><span class="p">])</span>
+            <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">assembly_notes</span> <span class="o">=</span> <span class="n">complete_notes</span>
+
+        <span class="c1"># check for biosample:</span>
+        <span class="k">if</span> <span class="s2">"biosample"</span> <span class="ow">in</span> <span class="n">assembly_meta_keys</span><span class="p">:</span>
+            <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">last_updated</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"assembly_info"</span><span class="p">][</span><span class="s2">"biosample"</span><span class="p">][</span><span class="s2">"last_updated"</span><span class="p">]</span>
+
+        <span class="c1"># check for paired assembly:</span>
+        <span class="k">if</span> <span class="s2">"paired_assembly"</span> <span class="ow">in</span> <span class="n">assembly_meta_keys</span><span class="p">:</span>
+            <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">paired_assembly</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"assembly_info"</span><span class="p">][</span><span class="s2">"paired_assembly"</span><span class="p">][</span><span class="s2">"accession"</span><span class="p">]</span>
+
+        <span class="c1"># check for isolate/strain type:</span>
+        <span class="k">if</span> <span class="s2">"infraspecific_names"</span> <span class="ow">in</span> <span class="n">organism_keys</span><span class="p">:</span>
+            <span class="n">organism_type_keys</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"organism"</span><span class="p">][</span><span class="s2">"infraspecific_names"</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+            <span class="k">if</span> <span class="s2">"isolate"</span> <span class="ow">in</span> <span class="n">organism_type_keys</span><span class="p">:</span>
+                <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">strain</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"organism"</span><span class="p">][</span><span class="s2">"infraspecific_names"</span><span class="p">][</span><span class="s2">"isolate"</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="s2">"strain"</span> <span class="ow">in</span> <span class="n">organism_type_keys</span><span class="p">:</span>
+                <span class="n">asm_meta_info</span><span class="o">.</span><span class="n">strain</span> <span class="o">=</span> <span class="n">asm_report</span><span class="p">[</span><span class="s2">"organism"</span><span class="p">][</span><span class="s2">"infraspecific_names"</span><span class="p">][</span><span class="s2">"strain"</span><span class="p">]</span>
+
+        <span class="n">parsed_meta</span><span class="p">[</span><span class="n">source</span><span class="p">]</span> <span class="o">=</span> <span class="n">asm_meta_info</span>
+
+    <span class="k">return</span> <span class="n">parsed_meta</span></div>
+
+
+
+<div class="viewcode-block" id="generate_report_tsv">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.status.generate_report_tsv">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_report_tsv</span><span class="p">(</span>
+    <span class="n">parsed_asm_reports</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ReportStructure</span><span class="p">],</span>
+    <span class="n">query_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">output_directory</span><span class="p">:</span> <span class="n">StrPath</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(),</span>
+    <span class="n">outfile_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"AssemblyStatusReport"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Generate and write the assembly report to a TSV file.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        parsed_asm_reports: Parsed assembly report meta.</span>
+<span class="sd">        query_type: Type of query (either core databases or accessions).</span>
+<span class="sd">        output_directory: Directory to store report TSV file.</span>
+<span class="sd">        outfile_name: Name to give to the output TSV file.</span>
+
+<span class="sd">    """</span>
+    <span class="n">tsv_outfile</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_directory</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">outfile_name</span><span class="si">}</span><span class="s2">.tsv"</span><span class="p">)</span>
+
+    <span class="n">header_list</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">parsed_asm_reports</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span><span class="o">.</span><span class="n">header</span><span class="p">()</span>
+    <span class="n">header_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">query_type</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">),</span> <span class="o">*</span><span class="n">header_list</span><span class="p">]</span>
+
+    <span class="k">with</span> <span class="n">tsv_outfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w+"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tsv_out</span><span class="p">:</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">tsv_out</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">(</span><span class="n">header_list</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">core</span><span class="p">,</span> <span class="n">report_meta</span> <span class="ow">in</span> <span class="n">parsed_asm_reports</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">final_asm_report</span> <span class="o">=</span> <span class="p">[</span><span class="n">core</span><span class="p">,</span> <span class="o">*</span><span class="n">report_meta</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">(</span><span class="n">final_asm_report</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Module's entry-point."""</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--version"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"version"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">ensembl</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">genomio</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+    <span class="c1"># Create parser with common arguments to be used by both subparsers</span>
+    <span class="n">base_parser</span> <span class="o">=</span> <span class="n">ArgumentParser</span><span class="p">(</span><span class="n">add_help</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">base_parser</span><span class="o">.</span><span class="n">add_argument_dst_path</span><span class="p">(</span>
+        <span class="s2">"--reports_dir"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"assembly_report_jsons"</span><span class="p">),</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"path to folder where the assembly report JSON files is stored"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">base_parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--assembly_report_name"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"NAME"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"AssemblyStatusReport"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"file name used for the assembly report TSV output file"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">base_parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--datasets_version_url"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"URL"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"datasets version, e.g. docker://ensemblorg/datasets-cli:latest"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">base_parser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span>
+        <span class="s2">"--cache_dir"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NXF_SINGULARITY_CACHEDIR"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"SINGULARITY_CACHE"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"folder path to user generated singularity container housing NCBI tool 'datasets'"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">base_parser</span><span class="o">.</span><span class="n">add_numeric_argument</span><span class="p">(</span>
+        <span class="s2">"--datasets_batch_size"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">min_value</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"BATCH_SIZE"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"number of accessions requested in one query to datasets"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">base_parser</span><span class="o">.</span><span class="n">add_log_arguments</span><span class="p">(</span><span class="n">add_log_file</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Add subparsers with their parent being the base parser with the common arguments</span>
+    <span class="n">subparsers</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_subparsers</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"report assembly status from"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">"src"</span><span class="p">)</span>
+    <span class="c1"># Specific arguments required when using Ensembl core database names as source</span>
+    <span class="n">core_db_parser</span> <span class="o">=</span> <span class="n">subparsers</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span>
+        <span class="s2">"core_db"</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="p">[</span><span class="n">base_parser</span><span class="p">],</span> <span class="n">help</span><span class="o">=</span><span class="s2">"list of Ensembl core databases"</span>
+    <span class="p">)</span>
+    <span class="n">core_db_parser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span>
+        <span class="s2">"--input"</span><span class="p">,</span>
+        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"file path with list of Ensembl core database(s) to retrieve query accessions from"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">core_db_parser</span><span class="o">.</span><span class="n">add_server_arguments</span><span class="p">()</span>
+    <span class="c1"># Specific arguments required when using assembly accessions as source</span>
+    <span class="n">accessions_parser</span> <span class="o">=</span> <span class="n">subparsers</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span>
+        <span class="s2">"accession"</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="p">[</span><span class="n">base_parser</span><span class="p">],</span> <span class="n">help</span><span class="o">=</span><span class="s2">"list of INSDC accessions"</span>
+    <span class="p">)</span>
+    <span class="n">accessions_parser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span>
+        <span class="s2">"--input"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"file path with list of assembly INSDC query accessions"</span>
+    <span class="p">)</span>
+
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">init_logging_with_args</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+
+    <span class="c1"># Get accessions on cores list or use user accession list directly</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">src</span> <span class="o">==</span> <span class="s2">"core_db"</span><span class="p">:</span>
+        <span class="n">query_accessions</span> <span class="o">=</span> <span class="n">fetch_accessions_from_core_dbs</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">query_accessions</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">get_assembly_accessions</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">)}</span>
+
+    <span class="c1"># Parse singularity setting and define the SIF image for 'datasets'</span>
+    <span class="n">datasets_image</span> <span class="o">=</span> <span class="n">singularity_image_setter</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">cache_dir</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">datasets_version_url</span><span class="p">)</span>
+
+    <span class="c1"># Datasets query implementation for one or more batched accessions</span>
+    <span class="n">assembly_reports</span> <span class="o">=</span> <span class="n">fetch_datasets_reports</span><span class="p">(</span>
+        <span class="n">datasets_image</span><span class="p">,</span> <span class="n">query_accessions</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">reports_dir</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">datasets_batch_size</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Extract the key assembly report meta information for reporting status</span>
+    <span class="n">key_assembly_report_meta</span> <span class="o">=</span> <span class="n">extract_assembly_metadata</span><span class="p">(</span><span class="n">assembly_reports</span><span class="p">)</span>
+
+    <span class="c1"># Produce the finalized assembly status report TSV from set of parsed 'datasets summary report'</span>
+    <span class="n">generate_report_tsv</span><span class="p">(</span><span class="n">key_assembly_report_meta</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">src</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">reports_dir</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">assembly_report_name</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

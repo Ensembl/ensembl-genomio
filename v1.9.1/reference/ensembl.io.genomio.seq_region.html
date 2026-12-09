@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ensembl.io.genomio.seq_region package &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/ensembl.io.genomio.seq_region';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ensembl.io.genomio.utils package" href="ensembl.io.genomio.utils.html" />
+    <link rel="prev" title="ensembl.io.genomio.schemas.json package" href="ensembl.io.genomio.schemas.json.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.annotation.html">ensembl.io.genomio.annotation package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.assembly.html">ensembl.io.genomio.assembly package</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ensembl.io.genomio.data.html">ensembl.io.genomio.data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.data.external_db_map.html">ensembl.io.genomio.data.external_db_map package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.data.gff3.html">ensembl.io.genomio.data.gff3 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.data.schemas.html">ensembl.io.genomio.data.schemas package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.database.html">ensembl.io.genomio.database package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.events.html">ensembl.io.genomio.events package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.external_db.html">ensembl.io.genomio.external_db package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.fasta.html">ensembl.io.genomio.fasta package</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ensembl.io.genomio.features.html">ensembl.io.genomio.features package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.features.convert_to_genomio_json.html">ensembl.io.genomio.features.convert_to_genomio_json package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.features.load.html">ensembl.io.genomio.features.load package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.genbank.html">ensembl.io.genomio.genbank package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.genome_metadata.html">ensembl.io.genomio.genome_metadata package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.genome_stats.html">ensembl.io.genomio.genome_stats package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.gff3.html">ensembl.io.genomio.gff3 package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.manifest.html">ensembl.io.genomio.manifest package</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ensembl.io.genomio.schemas.html">ensembl.io.genomio.schemas package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.schemas.json.html">ensembl.io.genomio.schemas.json package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">ensembl.io.genomio.seq_region package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.utils.html">ensembl.io.genomio.utils package</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="ensembl.io.genomio.html" class="nav-link">ensembl.io.genomio package</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.seq_region package</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-ensembl.io.genomio.seq_region">
+<span id="ensembl-io-genomio-seq-region-package"></span><h1>ensembl.io.genomio.seq_region package<a class="headerlink" href="#module-ensembl.io.genomio.seq_region" title="Link to this heading">#</a></h1>
+<p>Sequence regions handling module.</p>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">#</a></h2>
+</section>
+<section id="module-ensembl.io.genomio.seq_region.collection">
+<span id="ensembl-io-genomio-seq-region-collection-module"></span><h2>ensembl.io.genomio.seq_region.collection module<a class="headerlink" href="#module-ensembl.io.genomio.seq_region.collection" title="Link to this heading">#</a></h2>
+<p>SeqCollection as a collection of seq_regions metadata.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.collection.</span></span><span class="sig-name descname"><span class="pre">SeqCollection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represent a collection of seq_regions metadata.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.add_mitochondrial_codon_table">
+<span class="sig-name descname"><span class="pre">add_mitochondrial_codon_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">taxon_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection.add_mitochondrial_codon_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.add_mitochondrial_codon_table" title="Link to this definition">#</a></dt>
+<dd><p>Add the mitochondrial codon table to each sequence region (when missing) based on the taxon ID.</p>
+<p>If no mitochondrial genetic code can be found for the given taxon ID nothing will be changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>taxon_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – The species taxon ID.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.add_translation_table">
+<span class="sig-name descname"><span class="pre">add_translation_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">location_codon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">mappingproxy({'apicoplast_chromosome':</span> <span class="pre">4})</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection.add_translation_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.add_translation_table" title="Link to this definition">#</a></dt>
+<dd><p>Add the translation codon table to each sequence region (when missing) based on its location.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>location_codon</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="n"><span class="pre">mappingproxy</span></span><span class="p"><span class="pre">({</span></span><span class="s1"><span class="pre">'apicoplast_chromosome'</span></span><span class="p"><span class="pre">:</span></span> <span class="mi"><span class="pre">4</span></span><span class="p"><span class="pre">})</span></span></code></span>) – Map of known codon tables for known locations.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.from_gbff">
+<span class="sig-name descname"><span class="pre">from_gbff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gbff_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection.from_gbff"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.from_gbff" title="Link to this definition">#</a></dt>
+<dd><p>Store seq_regions extracted from a GBFF file.</p>
+<p>If a seq_region with the same ID exists in the collection, it will be replaced.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.from_report">
+<span class="sig-name descname"><span class="pre">from_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_refseq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection.from_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.from_report" title="Link to this definition">#</a></dt>
+<dd><p>Store seq_regions extracted from an INSDC assembly report file.</p>
+<p>If a seq_region with the same id exists in the collection, it will be replaced.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>report_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span>) – Path to the sequence regions report file.</p></li>
+<li><p><strong>is_refseq</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">False</span></span></code></span>) – True if the source of the report is RefSeq, false if INSDC.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.make_seq_region_from_report">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">make_seq_region_from_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_refseq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">synonym_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">mappingproxy({'Assigned-Molecule':</span> <span class="pre">'INSDC',</span> <span class="pre">'GenBank-Accn':</span> <span class="pre">'GenBank',</span> <span class="pre">'RefSeq-Accn':</span> <span class="pre">'RefSeq',</span> <span class="pre">'Sequence-Name':</span> <span class="pre">'INSDC_submitted_name'})</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecule_location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">mappingproxy({'apicoplast':</span> <span class="pre">'apicoplast_chromosome',</span> <span class="pre">'chromosome':</span> <span class="pre">'nuclear_chromosome',</span> <span class="pre">'kinetoplast':</span> <span class="pre">'kinetoplast_chromosome',</span> <span class="pre">'linkage</span> <span class="pre">group':</span> <span class="pre">'linkage_group',</span> <span class="pre">'mitochondrion':</span> <span class="pre">'mitochondrial_chromosome',</span> <span class="pre">'plasmid':</span> <span class="pre">'plasmid'})</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection.make_seq_region_from_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.make_seq_region_from_report" title="Link to this definition">#</a></dt>
+<dd><p>Return a sequence region from the information provided.</p>
+<p>An empty sequence region will be returned if no accession information is found.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seq_data</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]</span>) – Dict from the report representing one line, where the key is the column name.</p></li>
+<li><p><strong>is_refseq</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – True if the source is RefSeq, false if INSDC.</p></li>
+<li><p><strong>synonym_map</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="n"><span class="pre">mappingproxy</span></span><span class="p"><span class="pre">({</span></span><span class="s1"><span class="pre">'Assigned-Molecule'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'INSDC'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'GenBank-Accn'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'GenBank'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'RefSeq-Accn'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'RefSeq'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'Sequence-Name'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'INSDC_submitted_name'</span></span><span class="p"><span class="pre">})</span></span></code></span>) – Map of INSDC report column names to sequence region field names.</p></li>
+<li><p><strong>molecule_location</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="n"><span class="pre">mappingproxy</span></span><span class="p"><span class="pre">({</span></span><span class="s1"><span class="pre">'apicoplast'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'apicoplast_chromosome'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'chromosome'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'nuclear_chromosome'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'kinetoplast'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'kinetoplast_chromosome'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'linkage</span> <span class="pre">group'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'linkage_group'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'mitochondrion'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'mitochondrial_chromosome'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'plasmid'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'plasmid'</span></span><span class="p"><span class="pre">})</span></span></code></span>) – Map of sequence type to SO location.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#ensembl.io.genomio.seq_region.exceptions.UnknownMetadataError" title="ensembl.io.genomio.seq_region.exceptions.UnknownMetadataError"><strong>UnknownMetadataError</strong></a> – If the sequence role or location is not recognised.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.seq_region.collection.SeqRegionDict" title="ensembl.io.genomio.seq_region.collection.SeqRegionDict"><code class="xref py py-type docutils literal notranslate"><span class="pre">SeqRegionDict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.make_seqregion_from_gbff">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">make_seqregion_from_gbff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection.make_seqregion_from_gbff"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.make_seqregion_from_gbff" title="Link to this definition">#</a></dt>
+<dd><p>Return a seq_region dict extracted from a GBFF record.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.seq_region.collection.SeqRegionDict" title="ensembl.io.genomio.seq_region.collection.SeqRegionDict"><code class="xref py py-type docutils literal notranslate"><span class="pre">SeqRegionDict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.mock">
+<span class="sig-name descname"><span class="pre">mock</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.mock" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">to_exclude</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.remove" title="Link to this definition">#</a></dt>
+<dd><p>Remove seq_regions based on a provided list of accessions.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.seqs">
+<span class="sig-name descname"><span class="pre">seqs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.seqs" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqCollection.to_list">
+<span class="sig-name descname"><span class="pre">to_list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/collection.html#SeqCollection.to_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.to_list" title="Link to this definition">#</a></dt>
+<dd><p>Return the sequences as a simple list of <cite>SeqRegionDict</cite> objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<a class="reference internal" href="#ensembl.io.genomio.seq_region.collection.SeqRegionDict" title="ensembl.io.genomio.seq_region.collection.SeqRegionDict"><code class="xref py py-type docutils literal notranslate"><span class="pre">SeqRegionDict</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.collection.SeqRegionDict">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.collection.</span></span><span class="sig-name descname"><span class="pre">SeqRegionDict</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#ensembl.io.genomio.seq_region.collection.SeqRegionDict" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.seq_region.dump">
+<span id="ensembl-io-genomio-seq-region-dump-module"></span><h2>ensembl.io.genomio.seq_region.dump module<a class="headerlink" href="#module-ensembl.io.genomio.seq_region.dump" title="Link to this heading">#</a></h2>
+<p>Fetch all the sequence regions from a core database and print them in JSON format.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.dump.add_attribs">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.dump.</span></span><span class="sig-name descname"><span class="pre">add_attribs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq_region</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq_region_attrib</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/dump.html#add_attribs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.dump.add_attribs" title="Link to this definition">#</a></dt>
+<dd><p>Map seq_regions attribs to a specific name and type defined below.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seq_region</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></span>) – A seq_region dict to modify.</p></li>
+<li><p><strong>seq_region_attrib</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></span>) – The attribs for this seq_region.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.dump.fetch_coord_systems">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.dump.</span></span><span class="sig-name descname"><span class="pre">fetch_coord_systems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/dump.html#fetch_coord_systems"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.dump.fetch_coord_systems" title="Link to this definition">#</a></dt>
+<dd><p>Retrieve the coord_system metadata from the current core.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>session</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Session</span></code></span>) – Session for the current core database.</p>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">CoordSystem</span></code></span> – All default coord_systems in the core database.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.dump.get_karyotype">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.dump.</span></span><span class="sig-name descname"><span class="pre">get_karyotype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq_region</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/dump.html#get_karyotype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.dump.get_karyotype" title="Link to this definition">#</a></dt>
+<dd><p>Extract the karyotype bands, given a sequence region..</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seq_region</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">SeqRegion</span></code></span>) – The seq_region from which the karyotype bands are extracted.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of all karyotype bands as a dict with values ‘start’, ‘end’, ‘name’ ‘stain’, ‘structure’.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.dump.get_seq_regions">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.dump.</span></span><span class="sig-name descname"><span class="pre">get_seq_regions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">external_db_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/dump.html#get_seq_regions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.dump.get_seq_regions" title="Link to this definition">#</a></dt>
+<dd><p>Return all the sequence regions from the current core database.</p>
+<p>Include synonyms, attribs and karyotypes. Only the top level sequences are exported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>session</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Session</span></code></span>) – Session from the current core database.</p></li>
+<li><p><strong>external_db_map</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></span>) – Mapping of external_db names for the synonyms.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">SeqRegion</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.dump.get_synonyms">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.dump.</span></span><span class="sig-name descname"><span class="pre">get_synonyms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq_region</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">external_db_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/dump.html#get_synonyms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.dump.get_synonyms" title="Link to this definition">#</a></dt>
+<dd><p>Get all synonyms for a given seq_region. Use the mapping for synonym source names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seq_region</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">SeqRegion</span></code></span>) – Seq_region from which the synonyms are extracted.</p></li>
+<li><p><strong>external_db_map</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>) – To map the synonym source names.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of all synonyms as a dict with ‘name’ and ‘source’ keys.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.seq_region.exceptions">
+<span id="ensembl-io-genomio-seq-region-exceptions-module"></span><h2>ensembl.io.genomio.seq_region.exceptions module<a class="headerlink" href="#module-ensembl.io.genomio.seq_region.exceptions" title="Link to this heading">#</a></h2>
+<p>Exceptions for sequence regions parsers.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.exceptions.UnknownMetadataError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.exceptions.</span></span><span class="sig-name descname"><span class="pre">UnknownMetadataError</span></span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/exceptions.html#UnknownMetadataError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.exceptions.UnknownMetadataError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>If a metadata is not supported or recognized.</p>
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.seq_region.gbff">
+<span id="ensembl-io-genomio-seq-region-gbff-module"></span><h2>ensembl.io.genomio.seq_region.gbff module<a class="headerlink" href="#module-ensembl.io.genomio.seq_region.gbff" title="Link to this heading">#</a></h2>
+<p>A <cite>SeqRecord</cite> wrapper.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.gbff.GBFFRecord">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.gbff.</span></span><span class="sig-name descname"><span class="pre">GBFFRecord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/gbff.html#GBFFRecord"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Wrapper around a <cite>SeqRecord</cite> object to extract specific data.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.gbff.GBFFRecord.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.__repr__" title="Link to this definition">#</a></dt>
+<dd><p>Return repr(self).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_codon_table">
+<span class="sig-name descname"><span class="pre">get_codon_table</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/gbff.html#GBFFRecord.get_codon_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_codon_table" title="Link to this definition">#</a></dt>
+<dd><p>Return the codon table number from a given a GenBank sequence record (if present).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_genbank_id">
+<span class="sig-name descname"><span class="pre">get_genbank_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/gbff.html#GBFFRecord.get_genbank_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_genbank_id" title="Link to this definition">#</a></dt>
+<dd><p>Return the GenBank accession from a given sequence record (if present).</p>
+<p>Only useful for RefSeq sequence records, where the GenBank accession is stored in a comment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>record</strong> – Sequence record.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_organelle">
+<span class="sig-name descname"><span class="pre">get_organelle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">molecule_location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">mappingproxy({'apicoplast':</span> <span class="pre">'apicoplast_chromosome',</span> <span class="pre">'chromosome':</span> <span class="pre">'nuclear_chromosome',</span> <span class="pre">'kinetoplast':</span> <span class="pre">'kinetoplast_chromosome',</span> <span class="pre">'linkage</span> <span class="pre">group':</span> <span class="pre">'linkage_group',</span> <span class="pre">'mitochondrion':</span> <span class="pre">'mitochondrial_chromosome',</span> <span class="pre">'plasmid':</span> <span class="pre">'plasmid'})</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/gbff.html#GBFFRecord.get_organelle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_organelle" title="Link to this definition">#</a></dt>
+<dd><p>Return the organelle location from the given GenBank record (if present).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record</strong> – GenBank sequence record.</p></li>
+<li><p><strong>molecule_location</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="n"><span class="pre">mappingproxy</span></span><span class="p"><span class="pre">({</span></span><span class="s1"><span class="pre">'apicoplast'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'apicoplast_chromosome'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'chromosome'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'nuclear_chromosome'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'kinetoplast'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'kinetoplast_chromosome'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'linkage</span> <span class="pre">group'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'linkage_group'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'mitochondrion'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'mitochondrial_chromosome'</span></span><span class="p"><span class="pre">,</span></span> <span class="s1"><span class="pre">'plasmid'</span></span><span class="p"><span class="pre">:</span></span> <span class="s1"><span class="pre">'plasmid'</span></span><span class="p"><span class="pre">})</span></span></code></span>) – Map of sequence type to SO location.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#ensembl.io.genomio.seq_region.exceptions.UnknownMetadataError" title="ensembl.io.genomio.seq_region.exceptions.UnknownMetadataError"><strong>UnknownMetadataError</strong></a> – If the location is not part of the controlled vocabulary.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.gbff.GBFFRecord.is_circular">
+<span class="sig-name descname"><span class="pre">is_circular</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/gbff.html#GBFFRecord.is_circular"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.is_circular" title="Link to this definition">#</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> if the record says that the sequence is circular, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.gbff.GBFFRecord.record">
+<span class="sig-name descname"><span class="pre">record</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">SeqRecord</span></span><a class="headerlink" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.record" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.seq_region.mappings">
+<span id="ensembl-io-genomio-seq-region-mappings-module"></span><h2>ensembl.io.genomio.seq_region.mappings module<a class="headerlink" href="#module-ensembl.io.genomio.seq_region.mappings" title="Link to this heading">#</a></h2>
+<p>Seq region mappings.</p>
+</section>
+<section id="module-ensembl.io.genomio.seq_region.prepare">
+<span id="ensembl-io-genomio-seq-region-prepare-module"></span><h2>ensembl.io.genomio.seq_region.prepare module<a class="headerlink" href="#module-ensembl.io.genomio.seq_region.prepare" title="Link to this heading">#</a></h2>
+<p>Construct a seq_region metadata file from INSDC files.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.prepare.main">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.prepare.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/prepare.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.prepare.main" title="Link to this definition">#</a></dt>
+<dd><p>Execute the main script.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.prepare.prepare_seq_region_metadata">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.prepare.</span></span><span class="sig-name descname"><span class="pre">prepare_seq_region_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">genome_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst_file</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">gbff_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_exclude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_run</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/prepare.html#prepare_seq_region_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.prepare.prepare_seq_region_metadata" title="Link to this definition">#</a></dt>
+<dd><p>Prepare the sequence region metadata found in the INSDC/RefSeq report and GBFF files.</p>
+<p>The sequence region information is loaded from both sources and combined. Elements are added/excluded
+as requested, and the final sequence region metadata is dumped in a JSON file that follows the schema
+defined in “src/python/ensembl/io/genomio/data/schemas/seq_region.json”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>genome_file</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>) – Genome metadata JSON file path.</p></li>
+<li><p><strong>report_file</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>) – INSDC/RefSeq sequences report file path to parse.</p></li>
+<li><p><strong>gbff_file</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>] | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>) – INSDC/RefSeq GBFF file path to parse.</p></li>
+<li><p><strong>dst_file</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>) – JSON file output for the processed sequence regions JSON.</p></li>
+<li><p><strong>to_exclude</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>] | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>) – Sequence region names to exclude.</p></li>
+<li><p><strong>mock_run</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">False</span></span></code></span>) – Do not call external taxonomy service.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.seq_region.report">
+<span id="ensembl-io-genomio-seq-region-report-module"></span><h2>ensembl.io.genomio.seq_region.report module<a class="headerlink" href="#module-ensembl.io.genomio.seq_region.report" title="Link to this heading">#</a></h2>
+<p>Object for an INSDC assembly report to expose its data and metadata easily.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.report.ReportRecord">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.seq_region.report.</span></span><span class="sig-name descname"><span class="pre">ReportRecord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/report.html#ReportRecord"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.report.ReportRecord" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents an assembly report file.</p>
+<dl class="simple">
+<dt>Exposes 2 things:</dt><dd><ul class="simple">
+<li><p>Metadata as a dict from the comments.</p></li>
+<li><p>A DictReader that yields all the seq_region lines of the report as dicts.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.seq_region.report.ReportRecord.report_to_csv">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">report_to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/seq_region/report.html#ReportRecord.report_to_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.seq_region.report.ReportRecord.report_to_csv" title="Link to this definition">#</a></dt>
+<dd><p>Return an assembly report as a CSV string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>report_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code></span>) – Path to a seq_region file from INSDC/RefSeq.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The data as a string in CSV format, and the head metadata as a dictionary.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ensembl.io.genomio.schemas.json.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">ensembl.io.genomio.schemas.json package</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ensembl.io.genomio.utils.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ensembl.io.genomio.utils package</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submodules">Submodules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.seq_region.collection">ensembl.io.genomio.seq_region.collection module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection"><code class="docutils literal notranslate"><span class="pre">SeqCollection</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.add_mitochondrial_codon_table"><code class="docutils literal notranslate"><span class="pre">SeqCollection.add_mitochondrial_codon_table()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.add_translation_table"><code class="docutils literal notranslate"><span class="pre">SeqCollection.add_translation_table()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.from_gbff"><code class="docutils literal notranslate"><span class="pre">SeqCollection.from_gbff()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.from_report"><code class="docutils literal notranslate"><span class="pre">SeqCollection.from_report()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.make_seq_region_from_report"><code class="docutils literal notranslate"><span class="pre">SeqCollection.make_seq_region_from_report()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.make_seqregion_from_gbff"><code class="docutils literal notranslate"><span class="pre">SeqCollection.make_seqregion_from_gbff()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.mock"><code class="docutils literal notranslate"><span class="pre">SeqCollection.mock</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.remove"><code class="docutils literal notranslate"><span class="pre">SeqCollection.remove()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.seqs"><code class="docutils literal notranslate"><span class="pre">SeqCollection.seqs</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqCollection.to_list"><code class="docutils literal notranslate"><span class="pre">SeqCollection.to_list()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.collection.SeqRegionDict"><code class="docutils literal notranslate"><span class="pre">SeqRegionDict</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.seq_region.dump">ensembl.io.genomio.seq_region.dump module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.dump.add_attribs"><code class="docutils literal notranslate"><span class="pre">add_attribs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.dump.fetch_coord_systems"><code class="docutils literal notranslate"><span class="pre">fetch_coord_systems()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.dump.get_karyotype"><code class="docutils literal notranslate"><span class="pre">get_karyotype()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.dump.get_seq_regions"><code class="docutils literal notranslate"><span class="pre">get_seq_regions()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.dump.get_synonyms"><code class="docutils literal notranslate"><span class="pre">get_synonyms()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.seq_region.exceptions">ensembl.io.genomio.seq_region.exceptions module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.exceptions.UnknownMetadataError"><code class="docutils literal notranslate"><span class="pre">UnknownMetadataError</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.seq_region.gbff">ensembl.io.genomio.seq_region.gbff module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord"><code class="docutils literal notranslate"><span class="pre">GBFFRecord</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.__repr__"><code class="docutils literal notranslate"><span class="pre">GBFFRecord.__repr__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_codon_table"><code class="docutils literal notranslate"><span class="pre">GBFFRecord.get_codon_table()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_genbank_id"><code class="docutils literal notranslate"><span class="pre">GBFFRecord.get_genbank_id()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.get_organelle"><code class="docutils literal notranslate"><span class="pre">GBFFRecord.get_organelle()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.is_circular"><code class="docutils literal notranslate"><span class="pre">GBFFRecord.is_circular()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.gbff.GBFFRecord.record"><code class="docutils literal notranslate"><span class="pre">GBFFRecord.record</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.seq_region.mappings">ensembl.io.genomio.seq_region.mappings module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.seq_region.prepare">ensembl.io.genomio.seq_region.prepare module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.prepare.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.prepare.prepare_seq_region_metadata"><code class="docutils literal notranslate"><span class="pre">prepare_seq_region_metadata()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.seq_region.report">ensembl.io.genomio.seq_region.report module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.report.ReportRecord"><code class="docutils literal notranslate"><span class="pre">ReportRecord</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.seq_region.report.ReportRecord.report_to_csv"><code class="docutils literal notranslate"><span class="pre">ReportRecord.report_to_csv()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

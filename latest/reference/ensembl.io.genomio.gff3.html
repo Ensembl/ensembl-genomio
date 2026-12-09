@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ensembl.io.genomio.gff3 package &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/ensembl.io.genomio.gff3';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ensembl.io.genomio.manifest package" href="ensembl.io.genomio.manifest.html" />
+    <link rel="prev" title="ensembl.io.genomio.genome_stats package" href="ensembl.io.genomio.genome_stats.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.annotation.html">ensembl.io.genomio.annotation package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.assembly.html">ensembl.io.genomio.assembly package</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ensembl.io.genomio.data.html">ensembl.io.genomio.data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.data.external_db_map.html">ensembl.io.genomio.data.external_db_map package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.data.gff3.html">ensembl.io.genomio.data.gff3 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.data.schemas.html">ensembl.io.genomio.data.schemas package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.database.html">ensembl.io.genomio.database package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.events.html">ensembl.io.genomio.events package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.external_db.html">ensembl.io.genomio.external_db package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.fasta.html">ensembl.io.genomio.fasta package</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ensembl.io.genomio.features.html">ensembl.io.genomio.features package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.features.convert_to_genomio_json.html">ensembl.io.genomio.features.convert_to_genomio_json package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.features.load.html">ensembl.io.genomio.features.load package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.genbank.html">ensembl.io.genomio.genbank package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.genome_metadata.html">ensembl.io.genomio.genome_metadata package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.genome_stats.html">ensembl.io.genomio.genome_stats package</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">ensembl.io.genomio.gff3 package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.manifest.html">ensembl.io.genomio.manifest package</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ensembl.io.genomio.schemas.html">ensembl.io.genomio.schemas package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ensembl.io.genomio.schemas.json.html">ensembl.io.genomio.schemas.json package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.seq_region.html">ensembl.io.genomio.seq_region package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembl.io.genomio.utils.html">ensembl.io.genomio.utils package</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="ensembl.io.genomio.html" class="nav-link">ensembl.io.genomio package</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.gff3 package</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-ensembl.io.genomio.gff3">
+<span id="ensembl-io-genomio-gff3-package"></span><h1>ensembl.io.genomio.gff3 package<a class="headerlink" href="#module-ensembl.io.genomio.gff3" title="Link to this heading">#</a></h1>
+<p>GFF3 files processing module.</p>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">#</a></h2>
+</section>
+<section id="module-ensembl.io.genomio.gff3.exceptions">
+<span id="ensembl-io-genomio-gff3-exceptions-module"></span><h2>ensembl.io.genomio.gff3.exceptions module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.exceptions" title="Link to this heading">#</a></h2>
+<p>GFF parsing exceptions.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.exceptions.GFFParserError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.exceptions.</span></span><span class="sig-name descname"><span class="pre">GFFParserError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/exceptions.html#GFFParserError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Error when parsing a GFF3 file.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.exceptions.GeneSegmentError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.exceptions.</span></span><span class="sig-name descname"><span class="pre">GeneSegmentError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/exceptions.html#GeneSegmentError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.exceptions.GeneSegmentError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="ensembl.io.genomio.gff3.exceptions.GFFParserError"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFParserError</span></code></a></p>
+<p>GFF3 gene segment parsing error.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.exceptions.IgnoredFeatureError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.exceptions.</span></span><span class="sig-name descname"><span class="pre">IgnoredFeatureError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/exceptions.html#IgnoredFeatureError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.exceptions.IgnoredFeatureError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="ensembl.io.genomio.gff3.exceptions.GFFParserError"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFParserError</span></code></a></p>
+<p>GFF3 feature can be ignored.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.exceptions.UnsupportedFeatureError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.exceptions.</span></span><span class="sig-name descname"><span class="pre">UnsupportedFeatureError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/exceptions.html#UnsupportedFeatureError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.exceptions.UnsupportedFeatureError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="ensembl.io.genomio.gff3.exceptions.GFFParserError"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFParserError</span></code></a></p>
+<p>GFF3 feature is not supported.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.gff3.extract_annotation">
+<span id="ensembl-io-genomio-gff3-extract-annotation-module"></span><h2>ensembl.io.genomio.gff3.extract_annotation module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.extract_annotation" title="Link to this heading">#</a></h2>
+<p>Simple representation of gene features functional annotation extracted from a GFF3 file.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.AnnotationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.extract_annotation.</span></span><span class="sig-name descname"><span class="pre">AnnotationError</span></span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#AnnotationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.AnnotationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>If anything wrong happens when recording annotations.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.DuplicateIdError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.extract_annotation.</span></span><span class="sig-name descname"><span class="pre">DuplicateIdError</span></span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#DuplicateIdError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.DuplicateIdError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Trying to add a feature with an ID already in use.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.extract_annotation.</span></span><span class="sig-name descname"><span class="pre">FunctionalAnnotations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">provider_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>List of annotations extracted from a GFF3 file.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.add_feature">
+<span class="sig-name descname"><span class="pre">add_feature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feat_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">all_parent_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.add_feature"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.add_feature" title="Link to this definition">#</a></dt>
+<dd><p>Add annotation for a feature of a given type. If a parent_id is provided, record the relationship.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feature</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – The feature to create an annotation.</p></li>
+<li><p><strong>feat_type</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Type of the feature to annotate.</p></li>
+<li><p><strong>parent_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>) – Parent ID of this feature to keep it linked.</p></li>
+<li><p><strong>all_parent_ids</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>] | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>) – All parent IDs to remove from non-informative descriptions.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.add_parent_link">
+<span class="sig-name descname"><span class="pre">add_parent_link</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.add_parent_link"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.add_parent_link" title="Link to this definition">#</a></dt>
+<dd><p>Record a parent-child IDs relationship for a given parent biotype.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_features">
+<span class="sig-name descname"><span class="pre">get_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feat_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.get_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_features" title="Link to this definition">#</a></dt>
+<dd><p>Get all feature annotations for the requested type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_parent">
+<span class="sig-name descname"><span class="pre">get_parent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.get_parent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_parent" title="Link to this definition">#</a></dt>
+<dd><p>Return the parent ID of a given child for a given parent biotype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_xrefs">
+<span class="sig-name descname"><span class="pre">get_xrefs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.get_xrefs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_xrefs" title="Link to this definition">#</a></dt>
+<dd><p>Get the xrefs from the Dbxref field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.ignored_xrefs">
+<span class="sig-name descname"><span class="pre">ignored_xrefs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'go',</span> <span class="pre">'interpro',</span> <span class="pre">'uniprot'}</span></span><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.ignored_xrefs" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.product_is_informative">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">product_is_informative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feat_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.product_is_informative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.product_is_informative" title="Link to this definition">#</a></dt>
+<dd><p>Return <cite>True</cite> if the product name contains informative words, <cite>False</cite> otherwise.</p>
+<p>It is considered uninformative when the description contains words such as “hypothetical” or
+or “putative”. If feature IDs are provided, consider it uninformative as well (we do not want
+descriptions to be just the ID).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>product</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – A product name.</p></li>
+<li><p><strong>feat_ids</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>] | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>) – List of feature IDs.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.store_gene">
+<span class="sig-name descname"><span class="pre">store_gene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.store_gene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.store_gene" title="Link to this definition">#</a></dt>
+<dd><p>Record the functional_annotations of a gene and its children features.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.to_json" title="Link to this definition">#</a></dt>
+<dd><p>Print out the current annotation list in a json file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>out_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code></span>) – JSON file path where to write the data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.transfer_descriptions">
+<span class="sig-name descname"><span class="pre">transfer_descriptions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#FunctionalAnnotations.transfer_descriptions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.transfer_descriptions" title="Link to this definition">#</a></dt>
+<dd><p>Transfer the feature descriptions.</p>
+<dl class="simple">
+<dt>Transfer occurs in 2 steps:</dt><dd><ul class="simple">
+<li><p>from translations to transcripts (if the transcript description is empty)</p></li>
+<li><p>from transcripts to genes (same case).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.extract_annotation.MissingParentError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.extract_annotation.</span></span><span class="sig-name descname"><span class="pre">MissingParentError</span></span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/extract_annotation.html#MissingParentError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.extract_annotation.MissingParentError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Trying to add a feature without an expected parent.</p>
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.gff3.features">
+<span id="ensembl-io-genomio-gff3-features-module"></span><h2>ensembl.io.genomio.gff3.features module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.features" title="Link to this heading">#</a></h2>
+<p>GFF3 features.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.features.GFFSeqFeature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.features.</span></span><span class="sig-name descname"><span class="pre">GFFSeqFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'&lt;unknown</span> <span class="pre">id&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualifiers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub_features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/features.html#GFFSeqFeature"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">SeqFeature</span></code></p>
+<p>Extends <cite>Bio.SeqFeature.SeqFeature</cite> with sub_features, to be used for typing.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.features.GFFSeqFeature.cast">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/features.html#GFFSeqFeature.cast"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature.cast" title="Link to this definition">#</a></dt>
+<dd><p>Cast a SeqFeature to a GFFSeqFeature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.gff3.gene_merger">
+<span id="ensembl-io-genomio-gff3-gene-merger-module"></span><h2>ensembl.io.genomio.gff3.gene_merger module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.gene_merger" title="Link to this heading">#</a></h2>
+<p>Merge split genes in a GFF file.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.gene_merger.GFFGeneMerger">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.gene_merger.</span></span><span class="sig-name descname"><span class="pre">GFFGeneMerger</span></span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/gene_merger.html#GFFGeneMerger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.gene_merger.GFFGeneMerger" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Specialized class to merge split genes in a GFF3 file, prior to further parsing.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.gene_merger.GFFGeneMerger.merge">
+<span class="sig-name descname"><span class="pre">merge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_gff_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_gff_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/gene_merger.html#GFFGeneMerger.merge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.gene_merger.GFFGeneMerger.merge" title="Link to this definition">#</a></dt>
+<dd><p>Merge genes in a gff that are split in multiple lines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>in_gff_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code></span>) – Input GFF3 that may have split merge.</p></li>
+<li><p><strong>out_gff_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code></span>) – Output GFF3 with those genes merged.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of all merged genes, each represented as a string of the GFF3 lines of all their parts.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.gff3.id_allocator">
+<span id="ensembl-io-genomio-gff3-id-allocator-module"></span><h2>ensembl.io.genomio.gff3.id_allocator module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.id_allocator" title="Link to this heading">#</a></h2>
+<p>Check and allocate IDs for gene features in a GFF3 file.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.InvalidStableIDError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.id_allocator.</span></span><span class="sig-name descname"><span class="pre">InvalidStableIDError</span></span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#InvalidStableIDError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.InvalidStableIDError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>Raised when there is a problem with an stable ID.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.id_allocator.</span></span><span class="sig-name descname"><span class="pre">StableIDAllocator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">skip_gene_id_validation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_id_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_id_number</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">make_missing_stable_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'TMP_'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_loaded_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">set()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Set of tools to check and allocate stable IDs.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.__repr__" title="Link to this definition">#</a></dt>
+<dd><p>Return repr(self).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.current_id_number">
+<span class="sig-name descname"><span class="pre">current_id_number</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.current_id_number" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.generate_gene_id">
+<span class="sig-name descname"><span class="pre">generate_gene_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator.generate_gene_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.generate_gene_id" title="Link to this definition">#</a></dt>
+<dd><p>Return a new unique gene stable_id with a prefix.</p>
+<p>The ID is made up of a prefix and a number, which is auto incremented.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.generate_transcript_id">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">generate_transcript_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator.generate_transcript_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.generate_transcript_id" title="Link to this definition">#</a></dt>
+<dd><p>Return a formatted transcript ID generated from a gene ID and number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gene_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Gene stable ID.</p></li>
+<li><p><strong>number</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Positive number.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the number provided is not greater than zero.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.is_valid">
+<span class="sig-name descname"><span class="pre">is_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stable_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator.is_valid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.is_valid" title="Link to this definition">#</a></dt>
+<dd><p>Check that the format of a stable ID is valid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stable_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Stable ID to validate.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.make_missing_stable_ids">
+<span class="sig-name descname"><span class="pre">make_missing_stable_ids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.make_missing_stable_ids" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.min_id_length">
+<span class="sig-name descname"><span class="pre">min_id_length</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.min_id_length" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_cds_id">
+<span class="sig-name descname"><span class="pre">normalize_cds_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cds_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator.normalize_cds_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_cds_id" title="Link to this definition">#</a></dt>
+<dd><p>Return a normalized version of the provided CDS ID.</p>
+<p>The normalisation implies to remove any unnecessary prefixes around the CDS ID. However, if
+the CDS ID is still not proper, an empty string will be returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cds_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – CDS ID to normalize.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_gene_id">
+<span class="sig-name descname"><span class="pre">normalize_gene_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refseq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator.normalize_gene_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_gene_id" title="Link to this definition">#</a></dt>
+<dd><p>Return a normalized gene stable ID.</p>
+<p>Removes any unnecessary prefixes, but will generate a new stable ID if the normalized one is
+not recognized as valid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gene</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – Gene feature to normalize.</p></li>
+<li><p><strong>refseq</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code> | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">False</span></span></code></span>) – Whether the gene is from RefSeq.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_pseudogene_cds_id">
+<span class="sig-name descname"><span class="pre">normalize_pseudogene_cds_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pseudogene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator.normalize_pseudogene_cds_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_pseudogene_cds_id" title="Link to this definition">#</a></dt>
+<dd><p>Normalize every CDS ID of the provided pseudogene.</p>
+<p>Ensure each CDS from a pseudogene has a proper ID:
+- Different from the gene
+- Derived from the gene if it is not proper</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pseudogene</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – Pseudogene feature.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'TMP_'</span></span><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.prefix" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.remove_prefix">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">remove_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stable_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefixes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator.remove_prefix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.remove_prefix" title="Link to this definition">#</a></dt>
+<dd><p>Return the stable ID after removing its prefix (if any).</p>
+<p>If more than one prefix may be found, only the first one is removed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stable_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Stable ID to process.</p></li>
+<li><p><strong>prefixes</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>) – List of prefixes to search for.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.set_prefix">
+<span class="sig-name descname"><span class="pre">set_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">genome</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/id_allocator.html#StableIDAllocator.set_prefix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.set_prefix" title="Link to this definition">#</a></dt>
+<dd><p>Set the ID prefix using the organism abbrev if it exists in the genome metadata.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.skip_gene_id_validation">
+<span class="sig-name descname"><span class="pre">skip_gene_id_validation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.skip_gene_id_validation" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.gff3.overlaps">
+<span id="ensembl-io-genomio-gff3-overlaps-module"></span><h2>ensembl.io.genomio.gff3.overlaps module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.overlaps" title="Link to this heading">#</a></h2>
+<p>Scan a GFF3 file to detect overlapping SeqFeature objects. Default object level =&gt; gene.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.overlaps.get_intervals">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.overlaps.</span></span><span class="sig-name descname"><span class="pre">get_intervals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genes_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/overlaps.html#get_intervals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.overlaps.get_intervals" title="Link to this definition">#</a></dt>
+<dd><p>Extract start/stop feature coordinates for use in creating intervaltree object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">SeqRecord</span></code></span>) – Individual sequence record.</p></li>
+<li><p><strong>genes_dict</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></span>) – Genes.</p></li>
+<li><p><strong>seq_dict</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></span>) – Sequences.</p></li>
+<li><p><strong>seq_name</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Feature sequence name.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.overlaps.identify_feature_overlaps">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.overlaps.</span></span><span class="sig-name descname"><span class="pre">identify_feature_overlaps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gff_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isolate_feature</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/overlaps.html#identify_feature_overlaps"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.overlaps.identify_feature_overlaps" title="Link to this definition">#</a></dt>
+<dd><p>Detect overlapping GFF3 SeqFeature objects and dump to a report.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gff_in</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span>) – User supplied GFF3 input file.</p></li>
+<li><p><strong>output_file</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span>) – Output file to write feature overlaps.</p></li>
+<li><p><strong>isolate_feature</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Sequence feature type to filter by.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.overlaps.scan_tree">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.overlaps.</span></span><span class="sig-name descname"><span class="pre">scan_tree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature_intervals</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/overlaps.html#scan_tree"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.overlaps.scan_tree" title="Link to this definition">#</a></dt>
+<dd><p>Construct an interval tree using supplied genomic intervals.</p>
+<p>Checks all elements on the tree against itself and return any that hit 2 or more intervals (i.e.
+itself + 1 other).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature_intervals</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></span>) – Genome features to examine for coordinate (start/end) overlaps.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">set</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Set of intervals identified in the input GFF3 file that overlap with 2 or more intervals.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.overlaps.summarize_feature_stats">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.overlaps.</span></span><span class="sig-name descname"><span class="pre">summarize_feature_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gff_in</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/overlaps.html#summarize_feature_stats"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.overlaps.summarize_feature_stats" title="Link to this definition">#</a></dt>
+<dd><p>Analyse a GFF3 file and produce a summary of its feature types.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>gff_in</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span>) – User supplied GFF3 input file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.gff3.process">
+<span id="ensembl-io-genomio-gff3-process-module"></span><h2>ensembl.io.genomio.gff3.process module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.process" title="Link to this heading">#</a></h2>
+<p>Simplify and fix a GFF3 file and returns a cleaned up GFF3 file and a functional annotation JSON file.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.process.main">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.process.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/process.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.process.main" title="Link to this definition">#</a></dt>
+<dd><p>Execute the main function.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.gff3.restructure">
+<span id="ensembl-io-genomio-gff3-restructure-module"></span><h2>ensembl.io.genomio.gff3.restructure module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.restructure" title="Link to this heading">#</a></h2>
+<p>Restructure a gene model to a standard representation: <cite>gene -&gt; [ mRNAs -&gt; [CDSs, exons] ]</cite>.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.restructure.add_transcript_to_naked_gene">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.restructure.</span></span><span class="sig-name descname"><span class="pre">add_transcript_to_naked_gene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/restructure.html#add_transcript_to_naked_gene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.restructure.add_transcript_to_naked_gene" title="Link to this definition">#</a></dt>
+<dd><p>Add an unspecific transcript to a gene without any sub features.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.restructure.move_cds_to_existing_mrna">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.restructure.</span></span><span class="sig-name descname"><span class="pre">move_cds_to_existing_mrna</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/restructure.html#move_cds_to_existing_mrna"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.restructure.move_cds_to_existing_mrna" title="Link to this definition">#</a></dt>
+<dd><p>Move CDS child features of a gene to the mRNA.</p>
+<dl class="simple">
+<dt>This is to fix the case where we have the following structure::</dt><dd><p>gene -&gt; [ mRNA, CDSs ]</p>
+</dd>
+<dt>and change it to::</dt><dd><p>gene -&gt; [ mRNA -&gt; [ CDSs ] ]</p>
+</dd>
+</dl>
+<p>The mRNA itself might have exons, in which case check that they match the CDS coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>gene</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – Gene feature to update.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="ensembl.io.genomio.gff3.exceptions.GFFParserError"><strong>GFFParserError</strong></a> – If the feature structure is not recognized.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.restructure.move_only_cdss_to_new_mrna">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.restructure.</span></span><span class="sig-name descname"><span class="pre">move_only_cdss_to_new_mrna</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/restructure.html#move_only_cdss_to_new_mrna"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.restructure.move_only_cdss_to_new_mrna" title="Link to this definition">#</a></dt>
+<dd><p>Add intermediate mRNAs to a gene with only CDS children.</p>
+<p>Does nothing if some sub-features are not CDS.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.restructure.move_only_exons_to_new_mrna">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.restructure.</span></span><span class="sig-name descname"><span class="pre">move_only_exons_to_new_mrna</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/restructure.html#move_only_exons_to_new_mrna"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.restructure.move_only_exons_to_new_mrna" title="Link to this definition">#</a></dt>
+<dd><p>Add an mRNA for a gene that only has exons and move the exons under the mRNA.</p>
+<p>No change if the gene has other sub_features than exon.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.restructure.remove_cds_from_pseudogene">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.restructure.</span></span><span class="sig-name descname"><span class="pre">remove_cds_from_pseudogene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/restructure.html#remove_cds_from_pseudogene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.restructure.remove_cds_from_pseudogene" title="Link to this definition">#</a></dt>
+<dd><p>Remove the CDSs from a pseudogene.</p>
+<p>This assumes the CDSs are sub features of the transcript or the gene.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.restructure.remove_extra_exons">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.restructure.</span></span><span class="sig-name descname"><span class="pre">remove_extra_exons</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/restructure.html#remove_extra_exons"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.restructure.remove_extra_exons" title="Link to this definition">#</a></dt>
+<dd><p>Remove duplicated exons existing in both the gene and the mRNAs.</p>
+<p>This is a special case where a gene contains proper mRNAs, etc. but also extra exons for the same
+features. Those exons usually have an ID starting with “id-”, so that is what we use to detect them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>gene</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – Gene feature to update.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="ensembl.io.genomio.gff3.exceptions.GFFParserError"><strong>GFFParserError</strong></a> – If not all exons of this gene start with “id-“.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.restructure.restructure_gene">
+<span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.restructure.</span></span><span class="sig-name descname"><span class="pre">restructure_gene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/restructure.html#restructure_gene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.restructure.restructure_gene" title="Link to this definition">#</a></dt>
+<dd><p>Standardize the structure of a gene model.</p>
+<p>Adds a transcript if there are no children. Moves the CDS and exons to an mRNA if they are
+directly under the gene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>gene</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – Gene feature to restructure.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="ensembl.io.genomio.gff3.exceptions.GFFParserError"><strong>GFFParserError</strong></a> – If there are CDSs/exons remaining under the gene after applying the fixes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-ensembl.io.genomio.gff3.simplifier">
+<span id="ensembl-io-genomio-gff3-simplifier-module"></span><h2>ensembl.io.genomio.gff3.simplifier module<a class="headerlink" href="#module-ensembl.io.genomio.gff3.simplifier" title="Link to this heading">#</a></h2>
+<p>Standardize the gene model representation of a GFF3 file, and extract the functional annotation.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.simplifier.</span></span><span class="sig-name descname"><span class="pre">GFFSimplifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">genome_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_unrecognized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_pseudogene_with_cds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Parse a GGF3 file and output a cleaned up GFF3 + annotation json file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="ensembl.io.genomio.gff3.exceptions.GFFParserError"><strong>GFFParserError</strong></a> – If an error cannot be automatically fixed.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.clean_gene">
+<span class="sig-name descname"><span class="pre">clean_gene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.clean_gene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.clean_gene" title="Link to this definition">#</a></dt>
+<dd><p>Return the same gene without qualifiers unrelated to the gene structure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.create_gene_for_lone_cds">
+<span class="sig-name descname"><span class="pre">create_gene_for_lone_cds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.create_gene_for_lone_cds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.create_gene_for_lone_cds" title="Link to this definition">#</a></dt>
+<dd><p>Return a gene created for a lone CDS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feat</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – The CDS for which we want to create a gene.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.create_gene_for_lone_transcript">
+<span class="sig-name descname"><span class="pre">create_gene_for_lone_transcript</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.create_gene_for_lone_transcript"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.create_gene_for_lone_transcript" title="Link to this definition">#</a></dt>
+<dd><p>Return a gene for lone transcripts: ‘gene’ for tRNA/rRNA/mRNA, and ‘ncRNA_gene’ for all others.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feat</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – The transcript for which we want to create a gene.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.format_gene_segments">
+<span class="sig-name descname"><span class="pre">format_gene_segments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transcript</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.format_gene_segments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.format_gene_segments" title="Link to this definition">#</a></dt>
+<dd><p>Return the equivalent Ensembl biotype feature for gene segment transcript features.</p>
+<p>Supported features: “C_gene_segment” and “V_gene_segment”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transcript</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – Gene segment transcript feature.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GeneSegmentError" title="ensembl.io.genomio.gff3.exceptions.GeneSegmentError"><strong>GeneSegmentError</strong></a> – Unable to get the segment type information from the feature.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.get_provider_name">
+<span class="sig-name descname"><span class="pre">get_provider_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.get_provider_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.get_provider_name" title="Link to this definition">#</a></dt>
+<dd><p>Return the provider name for this genome.</p>
+<p>If this information is not available, will try to infer it from the assembly accession. Will
+return “GenBank” otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_gene">
+<span class="sig-name descname"><span class="pre">normalize_gene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.normalize_gene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_gene" title="Link to this definition">#</a></dt>
+<dd><p>Return a normalized gene structure, separate from the functional elements.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gene</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – Gene object to normalize.</p></li>
+<li><p><strong>functional_annotation</strong> – List of feature annotations (appended by this method).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_mirna">
+<span class="sig-name descname"><span class="pre">normalize_mirna</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.normalize_mirna"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_mirna" title="Link to this definition">#</a></dt>
+<dd><p>Return gene representations from a miRNA gene that can be loaded in an Ensembl database.</p>
+<p>Change the representation from the form <cite>gene[ primary_transcript[ exon, miRNA[ exon ] ] ]</cite>
+to <cite>ncRNA_gene[ miRNA_primary_transcript[ exon ] ]</cite> and <cite>gene[ miRNA[ exon ] ]</cite></p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError" title="ensembl.io.genomio.gff3.exceptions.GFFParserError"><strong>GFFParserError</strong></a> – If gene has more than 1 transcript, the transcript was not formatted
+    correctly or there are unknown sub-features.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_non_gene">
+<span class="sig-name descname"><span class="pre">normalize_non_gene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.normalize_non_gene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_non_gene" title="Link to this definition">#</a></dt>
+<dd><p>Return a normalised “non-gene” or <cite>None</cite> if not applicable.</p>
+<p>Only transposable elements supported at the moment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feat</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span>) – Feature to normalise.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – If the feature is a not supported non-gene.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_pseudogene">
+<span class="sig-name descname"><span class="pre">normalize_pseudogene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.normalize_pseudogene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_pseudogene" title="Link to this definition">#</a></dt>
+<dd><p>Normalize CDSs if allowed, otherwise remove them.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_transcripts">
+<span class="sig-name descname"><span class="pre">normalize_transcripts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.normalize_transcripts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_transcripts" title="Link to this definition">#</a></dt>
+<dd><p>Normalize a transcript.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.simpler_gff3">
+<span class="sig-name descname"><span class="pre">simpler_gff3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_gff_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.simpler_gff3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.simpler_gff3" title="Link to this definition">#</a></dt>
+<dd><p>Load a GFF3 from INSDC and rewrites it in a simpler version.</p>
+<p>Also writes a functional annotation file.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.GFFSimplifier.simpler_gff3_feature">
+<span class="sig-name descname"><span class="pre">simpler_gff3_feature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gene</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#GFFSimplifier.simpler_gff3_feature"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.simpler_gff3_feature" title="Link to this definition">#</a></dt>
+<dd><p>Create a simpler version of a GFF3 feature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.IgnoredFeatureError" title="ensembl.io.genomio.gff3.exceptions.IgnoredFeatureError"><strong>IgnoredFeatureError</strong></a> – If the feature type is ignored.</p></li>
+<li><p><a class="reference internal" href="#ensembl.io.genomio.gff3.exceptions.UnsupportedFeatureError" title="ensembl.io.genomio.gff3.exceptions.UnsupportedFeatureError"><strong>UnsupportedFeatureError</strong></a> – If the feature type is not supported.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature" title="ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.Records">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ensembl.io.genomio.gff3.simplifier.</span></span><span class="sig-name descname"><span class="pre">Records</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#Records"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.Records" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
+<p>List of GFF3 SeqRecords.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.Records.from_gff">
+<span class="sig-name descname"><span class="pre">from_gff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_gff_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excluded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#Records.from_gff"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.Records.from_gff" title="Link to this definition">#</a></dt>
+<dd><p>Load records from a GFF3 file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>in_gff_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code></span>) – Input GFF3 file path.</p></li>
+<li><p><strong>excluded</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>] | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span>, default: <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>) – Record IDs to not load from the GFF3 file.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ensembl.io.genomio.gff3.simplifier.Records.to_gff">
+<span class="sig-name descname"><span class="pre">to_gff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_gff_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ensembl/io/genomio/gff3/simplifier.html#Records.to_gff"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ensembl.io.genomio.gff3.simplifier.Records.to_gff" title="Link to this definition">#</a></dt>
+<dd><p>Write the current list of records in a GFF3 file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>out_gff_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathLike</span></code></span>) – Path to GFF3 file where to write the records.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ensembl.io.genomio.genome_stats.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">ensembl.io.genomio.genome_stats package</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ensembl.io.genomio.manifest.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ensembl.io.genomio.manifest package</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submodules">Submodules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.exceptions">ensembl.io.genomio.gff3.exceptions module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.exceptions.GFFParserError"><code class="docutils literal notranslate"><span class="pre">GFFParserError</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.exceptions.GeneSegmentError"><code class="docutils literal notranslate"><span class="pre">GeneSegmentError</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.exceptions.IgnoredFeatureError"><code class="docutils literal notranslate"><span class="pre">IgnoredFeatureError</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.exceptions.UnsupportedFeatureError"><code class="docutils literal notranslate"><span class="pre">UnsupportedFeatureError</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.extract_annotation">ensembl.io.genomio.gff3.extract_annotation module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.AnnotationError"><code class="docutils literal notranslate"><span class="pre">AnnotationError</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.DuplicateIdError"><code class="docutils literal notranslate"><span class="pre">DuplicateIdError</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.add_feature"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.add_feature()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.add_parent_link"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.add_parent_link()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_features"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.get_features()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_parent"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.get_parent()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.get_xrefs"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.get_xrefs()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.ignored_xrefs"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.ignored_xrefs</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.product_is_informative"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.product_is_informative()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.store_gene"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.store_gene()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.to_json"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.to_json()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.FunctionalAnnotations.transfer_descriptions"><code class="docutils literal notranslate"><span class="pre">FunctionalAnnotations.transfer_descriptions()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.extract_annotation.MissingParentError"><code class="docutils literal notranslate"><span class="pre">MissingParentError</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.features">ensembl.io.genomio.gff3.features module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature"><code class="docutils literal notranslate"><span class="pre">GFFSeqFeature</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.features.GFFSeqFeature.cast"><code class="docutils literal notranslate"><span class="pre">GFFSeqFeature.cast()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.gene_merger">ensembl.io.genomio.gff3.gene_merger module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.gene_merger.GFFGeneMerger"><code class="docutils literal notranslate"><span class="pre">GFFGeneMerger</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.gene_merger.GFFGeneMerger.merge"><code class="docutils literal notranslate"><span class="pre">GFFGeneMerger.merge()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.id_allocator">ensembl.io.genomio.gff3.id_allocator module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.InvalidStableIDError"><code class="docutils literal notranslate"><span class="pre">InvalidStableIDError</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.__repr__"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.__repr__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.current_id_number"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.current_id_number</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.generate_gene_id"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.generate_gene_id()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.generate_transcript_id"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.generate_transcript_id()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.is_valid"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.is_valid()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.make_missing_stable_ids"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.make_missing_stable_ids</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.min_id_length"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.min_id_length</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_cds_id"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.normalize_cds_id()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_gene_id"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.normalize_gene_id()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.normalize_pseudogene_cds_id"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.normalize_pseudogene_cds_id()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.prefix"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.prefix</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.remove_prefix"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.remove_prefix()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.set_prefix"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.set_prefix()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.id_allocator.StableIDAllocator.skip_gene_id_validation"><code class="docutils literal notranslate"><span class="pre">StableIDAllocator.skip_gene_id_validation</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.overlaps">ensembl.io.genomio.gff3.overlaps module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.overlaps.get_intervals"><code class="docutils literal notranslate"><span class="pre">get_intervals()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.overlaps.identify_feature_overlaps"><code class="docutils literal notranslate"><span class="pre">identify_feature_overlaps()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.overlaps.scan_tree"><code class="docutils literal notranslate"><span class="pre">scan_tree()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.overlaps.summarize_feature_stats"><code class="docutils literal notranslate"><span class="pre">summarize_feature_stats()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.process">ensembl.io.genomio.gff3.process module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.process.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.restructure">ensembl.io.genomio.gff3.restructure module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.restructure.add_transcript_to_naked_gene"><code class="docutils literal notranslate"><span class="pre">add_transcript_to_naked_gene()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.restructure.move_cds_to_existing_mrna"><code class="docutils literal notranslate"><span class="pre">move_cds_to_existing_mrna()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.restructure.move_only_cdss_to_new_mrna"><code class="docutils literal notranslate"><span class="pre">move_only_cdss_to_new_mrna()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.restructure.move_only_exons_to_new_mrna"><code class="docutils literal notranslate"><span class="pre">move_only_exons_to_new_mrna()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.restructure.remove_cds_from_pseudogene"><code class="docutils literal notranslate"><span class="pre">remove_cds_from_pseudogene()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.restructure.remove_extra_exons"><code class="docutils literal notranslate"><span class="pre">remove_extra_exons()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.restructure.restructure_gene"><code class="docutils literal notranslate"><span class="pre">restructure_gene()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-ensembl.io.genomio.gff3.simplifier">ensembl.io.genomio.gff3.simplifier module</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.clean_gene"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.clean_gene()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.create_gene_for_lone_cds"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.create_gene_for_lone_cds()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.create_gene_for_lone_transcript"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.create_gene_for_lone_transcript()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.format_gene_segments"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.format_gene_segments()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.get_provider_name"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.get_provider_name()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_gene"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.normalize_gene()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_mirna"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.normalize_mirna()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_non_gene"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.normalize_non_gene()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_pseudogene"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.normalize_pseudogene()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_transcripts"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.normalize_transcripts()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.simpler_gff3"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.simpler_gff3()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.simpler_gff3_feature"><code class="docutils literal notranslate"><span class="pre">GFFSimplifier.simpler_gff3_feature()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.Records"><code class="docutils literal notranslate"><span class="pre">Records</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.Records.from_gff"><code class="docutils literal notranslate"><span class="pre">Records.from_gff()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ensembl.io.genomio.gff3.simplifier.Records.to_gff"><code class="docutils literal notranslate"><span class="pre">Records.to_gff()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

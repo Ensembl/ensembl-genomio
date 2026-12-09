@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../../../../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ensembl/io/genomio/features/convert_to_genomio_json/repeatmasker';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../../../../../../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../../../../../../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../../_static/language_data.js"></script>
+    <script src="../../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../../../../../../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker</h1><div class="highlight"><pre>
+<span></span><span class="c1"># See the NOTICE file distributed with this work for additional information</span>
+<span class="c1"># regarding copyright ownership.</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="sd">"""Parse RepeatMasker output into GenomIO repeat feature records."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"RepeatMaskerConverter"</span><span class="p">,</span>
+    <span class="s2">"RepeatMaskerCustomConverter"</span><span class="p">,</span>
+    <span class="s2">"RepeatMaskerOptions"</span><span class="p">,</span>
+    <span class="s2">"RepeatMaskerParsedRow"</span><span class="p">,</span>
+    <span class="s2">"RepeatMaskerRepbaseConverter"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">Bio</span><span class="w"> </span><span class="kn">import</span> <span class="n">SeqIO</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.features.convert_to_genomio_json.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Consensus</span><span class="p">,</span>
+    <span class="n">ConverterOptions</span><span class="p">,</span>
+    <span class="n">FeatureConverter</span><span class="p">,</span>
+    <span class="n">GenomioJsonConfig</span><span class="p">,</span>
+    <span class="n">ParseFeaturesResult</span><span class="p">,</span>
+    <span class="n">handle_parsing_errors</span><span class="p">,</span>
+    <span class="n">parse_token</span><span class="p">,</span>
+    <span class="n">register_converter</span><span class="p">,</span>
+    <span class="n">register_top_level_converter</span><span class="p">,</span>
+    <span class="n">validate_parsed_coordinates</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.archive</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_gz_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span>
+
+<span class="n">REPEATMASKER_MAPPINGS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Low_Comp.*$"</span><span class="p">,</span> <span class="s2">"Low complexity regions"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^LINE.*$"</span><span class="p">,</span> <span class="s2">"Type I Transposons/LINE"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^SINE.*$"</span><span class="p">,</span> <span class="s2">"Type I Transposons/SINE"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^DNA.*$"</span><span class="p">,</span> <span class="s2">"Type II Transposons"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^LTR.*$"</span><span class="p">,</span> <span class="s2">"LTRs"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Other.*$"</span><span class="p">,</span> <span class="s2">"Other repeats"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Satelli.*$"</span><span class="p">,</span> <span class="s2">"Satellite repeats"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Simple.*$"</span><span class="p">,</span> <span class="s2">"Simple repeats"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Tandem.*$"</span><span class="p">,</span> <span class="s2">"Tandem repeats"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^TRF.*$"</span><span class="p">,</span> <span class="s2">"Tandem repeats"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Waterman$"</span><span class="p">,</span> <span class="s2">"Waterman"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Recon$"</span><span class="p">,</span> <span class="s2">"Recon"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Tet_repeat$"</span><span class="p">,</span> <span class="s2">"Tetraodon repeats"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^MaskRegion$"</span><span class="p">,</span> <span class="s2">"Mask region"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^dust.*$"</span><span class="p">,</span> <span class="s2">"Dust"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"^Unknown.*$"</span><span class="p">,</span> <span class="s2">"Unknown"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">".*RNA$"</span><span class="p">,</span> <span class="s2">"RNA repeats"</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="n">REPEATMASKER_COMPILED_MAPPINGS</span> <span class="o">=</span> <span class="p">[(</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">pattern</span><span class="p">),</span> <span class="n">mapped</span><span class="p">)</span> <span class="k">for</span> <span class="n">pattern</span><span class="p">,</span> <span class="n">mapped</span> <span class="ow">in</span> <span class="n">REPEATMASKER_MAPPINGS</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="RepeatMaskerOptions">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerOptions">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RepeatMaskerOptions</span><span class="p">(</span><span class="n">ConverterOptions</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Options supplied to RepeatMasker converters."""</span>
+
+    <span class="n">consensus_lib_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_add_repeatmasker_common_args</span><span class="p">(</span><span class="n">subparser</span><span class="p">:</span> <span class="n">ArgumentParser</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Add arguments shared by RepeatMasker subcommands."""</span>
+    <span class="n">FeatureConverter</span><span class="o">.</span><span class="n">add_common_arguments</span><span class="p">(</span><span class="n">subparser</span><span class="p">)</span>
+    <span class="n">subparser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span>
+        <span class="s2">"--consensus-lib"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"RM_LIB"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">SUPPRESS</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"FASTA file containing consensus sequences for the RepeatMasker library used."</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="RepeatMaskerCustomConverter">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerCustomConverter">[docs]</a>
+<span class="nd">@register_converter</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RepeatMaskerCustomConverter</span><span class="p">(</span><span class="n">FeatureConverter</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Converter for RepeatMasker output generated with a custom library."""</span>
+
+    <span class="n">analysis_logic_name</span> <span class="o">=</span> <span class="s2">"repeatmask_customlib"</span>
+    <span class="n">program</span> <span class="o">=</span> <span class="s2">"RepeatMasker"</span>
+
+<div class="viewcode-block" id="RepeatMaskerCustomConverter.add_parser">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerCustomConverter.add_parser">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_parser</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">subparsers</span><span class="p">:</span> <span class="n">argparse</span><span class="o">.</span><span class="n">_SubParsersAction</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add the custom-library RepeatMasker mode parser."""</span>
+        <span class="n">custom_parser</span> <span class="o">=</span> <span class="n">subparsers</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span>
+            <span class="s2">"custom"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Convert RepeatMasker output generated using a custom library."</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">_add_repeatmasker_common_args</span><span class="p">(</span><span class="n">custom_parser</span><span class="p">)</span>
+        <span class="n">custom_parser</span><span class="o">.</span><span class="n">set_defaults</span><span class="p">(</span><span class="n">analysis_logic_name</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">analysis_logic_name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RepeatMaskerCustomConverter.options_from_args">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerCustomConverter.options_from_args">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">options_from_args</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepeatMaskerOptions</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build RepeatMasker options from parsed command-line arguments."""</span>
+        <span class="k">return</span> <span class="n">RepeatMaskerOptions</span><span class="p">(</span><span class="n">consensus_lib_path</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="s2">"consensus_lib"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="RepeatMaskerCustomConverter.parse_features">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerCustomConverter.parse_features">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_features</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">GenomioJsonConfig</span><span class="p">,</span>
+        <span class="n">_options</span><span class="p">:</span> <span class="n">ConverterOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ParseFeaturesResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Parse custom-library RepeatMasker output."""</span>
+        <span class="k">return</span> <span class="n">parse_output</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RepeatMaskerRepbaseConverter">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerRepbaseConverter">[docs]</a>
+<span class="nd">@register_converter</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RepeatMaskerRepbaseConverter</span><span class="p">(</span><span class="n">FeatureConverter</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Converter for RepeatMasker output generated with Repbase."""</span>
+
+    <span class="n">analysis_logic_name</span> <span class="o">=</span> <span class="s2">"repeatmask_repbase"</span>
+    <span class="n">program</span> <span class="o">=</span> <span class="s2">"RepeatMasker"</span>
+
+<div class="viewcode-block" id="RepeatMaskerRepbaseConverter.add_parser">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerRepbaseConverter.add_parser">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_parser</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">subparsers</span><span class="p">:</span> <span class="n">argparse</span><span class="o">.</span><span class="n">_SubParsersAction</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add the Repbase RepeatMasker mode parser."""</span>
+        <span class="n">repbase_parser</span> <span class="o">=</span> <span class="n">subparsers</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span>
+            <span class="s2">"repbase"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Convert RepeatMasker output generated using Repbase."</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">_add_repeatmasker_common_args</span><span class="p">(</span><span class="n">repbase_parser</span><span class="p">)</span>
+        <span class="n">repbase_parser</span><span class="o">.</span><span class="n">set_defaults</span><span class="p">(</span><span class="n">analysis_logic_name</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">analysis_logic_name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RepeatMaskerRepbaseConverter.options_from_args">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerRepbaseConverter.options_from_args">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">options_from_args</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepeatMaskerOptions</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build RepeatMasker options from parsed command-line arguments."""</span>
+        <span class="k">return</span> <span class="n">RepeatMaskerOptions</span><span class="p">(</span><span class="n">consensus_lib_path</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="s2">"consensus_lib"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="RepeatMaskerRepbaseConverter.parse_features">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerRepbaseConverter.parse_features">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_features</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">GenomioJsonConfig</span><span class="p">,</span>
+        <span class="n">_options</span><span class="p">:</span> <span class="n">ConverterOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ParseFeaturesResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Parse Repbase library RepeatMasker output."""</span>
+        <span class="k">return</span> <span class="n">parse_output</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">suppress_consensus_sequence</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RepeatMaskerConverter">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerConverter">[docs]</a>
+<span class="nd">@register_top_level_converter</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RepeatMaskerConverter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Top-level RepeatMasker CLI converter."""</span>
+
+    <span class="n">command</span> <span class="o">=</span> <span class="s2">"repeatmasker"</span>
+
+<div class="viewcode-block" id="RepeatMaskerConverter.add_parser">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerConverter.add_parser">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_parser</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">subparsers</span><span class="p">:</span> <span class="n">argparse</span><span class="o">.</span><span class="n">_SubParsersAction</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add the RepeatMasker subcommand parser."""</span>
+        <span class="n">repeatmasker_parser</span> <span class="o">=</span> <span class="n">subparsers</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">command</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Convert RepeatMasker output to GenomIO JSON."</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">repeatmasker_parser</span><span class="o">.</span><span class="n">set_defaults</span><span class="p">(</span><span class="n">program</span><span class="o">=</span><span class="s2">"RepeatMasker"</span><span class="p">)</span>
+        <span class="n">repeatmasker_subparsers</span> <span class="o">=</span> <span class="n">repeatmasker_parser</span><span class="o">.</span><span class="n">add_subparsers</span><span class="p">(</span><span class="n">dest</span><span class="o">=</span><span class="s2">"repeatmasker_mode"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">RepeatMaskerCustomConverter</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span><span class="n">repeatmasker_subparsers</span><span class="p">)</span>
+        <span class="n">RepeatMaskerRepbaseConverter</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span><span class="n">repeatmasker_subparsers</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RepeatMaskerParsedRow">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.convert_to_genomio_json.html#ensembl.io.genomio.features.convert_to_genomio_json.repeatmasker.RepeatMaskerParsedRow">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RepeatMaskerParsedRow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parsed RepeatMasker row and its consensus lookup triplet."""</span>
+
+    <span class="n">feature</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span>
+    <span class="n">consensus_triplet</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">map_repeatmasker_repeat_consensus_type</span><span class="p">(</span><span class="n">repeat_class</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Map a raw RepeatMasker repeat class to a GenomIO repeat category.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        repeat_class: Raw repeat class string extracted from RepeatMasker output.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Mapped repeat type category. Returns "Unknown" when no mapping matches.</span>
+
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">regex</span><span class="p">,</span> <span class="n">mapped</span> <span class="ow">in</span> <span class="n">REPEATMASKER_COMPILED_MAPPINGS</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">regex</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">repeat_class</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">mapped</span>
+    <span class="k">return</span> <span class="s2">"Unknown"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_repeatmasker_consensus_library</span><span class="p">(</span>
+    <span class="n">consensus_lib_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Consensus</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Parse a RepeatMasker consensus library FASTA file into a dictionary of Consensus records.</span>
+
+<span class="sd">    The parser expects FASTA headers in the format:</span>
+<span class="sd">        &gt;consensus_name#repeat_class/repeat_type</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        consensus_lib_path: Path to the RepeatMasker consensus library FASTA file.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A tuple containing:</span>
+<span class="sd">            - A dictionary mapping (consensus_name, repeat_class, repeat_type) tuples to SHA256 digests.</span>
+<span class="sd">            - A dictionary of Consensus records keyed by SHA256 digest.</span>
+
+<span class="sd">    """</span>
+    <span class="n">consensus_keys_by_triplet</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">consensuses_by_key</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Consensus</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">with</span> <span class="n">open_gz_file</span><span class="p">(</span><span class="n">consensus_lib_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">SeqIO</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">fh</span><span class="p">,</span> <span class="s2">"fasta"</span><span class="p">):</span>
+            <span class="n">repeat_name</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">id</span>
+            <span class="n">repeat_class</span> <span class="o">=</span> <span class="s2">"Unknown"</span>
+            <span class="n">repeat_type</span> <span class="o">=</span> <span class="s2">"Unknown"</span>
+
+            <span class="k">if</span> <span class="s2">"#"</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">id</span><span class="p">:</span>
+                <span class="n">repeat_name</span><span class="p">,</span> <span class="n">class_type_part</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"#"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">in</span> <span class="n">class_type_part</span><span class="p">:</span>
+                    <span class="n">repeat_class</span><span class="p">,</span> <span class="n">repeat_type</span> <span class="o">=</span> <span class="n">class_type_part</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">repeat_class</span> <span class="o">=</span> <span class="n">class_type_part</span>
+
+            <span class="n">consensus_obj</span> <span class="o">=</span> <span class="n">Consensus</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">repeat_name</span><span class="p">,</span>
+                <span class="n">repeat_class</span><span class="o">=</span><span class="n">repeat_class</span><span class="p">,</span>
+                <span class="n">repeat_type</span><span class="o">=</span><span class="n">map_repeatmasker_repeat_consensus_type</span><span class="p">(</span><span class="n">repeat_class</span><span class="p">),</span>
+                <span class="n">seq</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">seq</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">consensus_key</span> <span class="o">=</span> <span class="n">consensus_obj</span><span class="o">.</span><span class="n">sha256_key</span><span class="p">()</span>
+            <span class="n">consensus_keys_by_triplet</span><span class="p">[(</span><span class="n">repeat_name</span><span class="p">,</span> <span class="n">repeat_class</span><span class="p">,</span> <span class="n">repeat_type</span><span class="p">)]</span> <span class="o">=</span> <span class="n">consensus_key</span>
+            <span class="n">consensuses_by_key</span><span class="p">[</span><span class="n">consensus_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">consensus_obj</span>
+    <span class="k">return</span> <span class="n">consensus_keys_by_triplet</span><span class="p">,</span> <span class="n">consensuses_by_key</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_repeat_class_field</span><span class="p">(</span>
+    <span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">repeat_class_field</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Parse a RepeatMasker repeat class/family field into class and raw repeat type.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        input_path: Input RepeatMasker output path used for error messages.</span>
+<span class="sd">        repeat_class_field: Raw class/family field from a RepeatMasker row.</span>
+<span class="sd">        line: Original input line.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Repeat class and raw repeat type.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If a slash-delimited class/family field is malformed.</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">repeat_class_field</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">repeat_class_field</span><span class="p">,</span> <span class="s2">"Unknown"</span>
+
+    <span class="n">repeat_class</span><span class="p">,</span> <span class="n">repeat_type</span> <span class="o">=</span> <span class="n">repeat_class_field</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">repeat_class</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">repeat_type</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Malformed repeat_class/family in </span><span class="si">{</span><span class="n">input_path</span><span class="si">}</span><span class="s2">: value=</span><span class="si">{</span><span class="n">repeat_class_field</span><span class="si">}</span><span class="s2">, line=</span><span class="si">{</span><span class="n">line</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">repeat_class</span><span class="p">,</span> <span class="n">repeat_type</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_strand_coordinates</span><span class="p">(</span>
+    <span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Parse RepeatMasker strand and repeat coordinates.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        input_path: Input RepeatMasker output path used for error messages.</span>
+<span class="sd">        columns: Split RepeatMasker row columns.</span>
+<span class="sd">        line: Original input line.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Sequence-region strand, repeat start, and repeat end.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the strand token or coordinate tokens are invalid.</span>
+
+<span class="sd">    """</span>
+    <span class="n">strand_token</span> <span class="o">=</span> <span class="n">columns</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">strand_token</span> <span class="o">==</span> <span class="s2">"+"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"+"</span><span class="p">,</span>
+            <span class="n">parse_token</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="s2">"repeat_start"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">),</span>
+            <span class="n">parse_token</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="s2">"repeat_end"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">strand_token</span> <span class="o">==</span> <span class="s2">"C"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"-"</span><span class="p">,</span>
+            <span class="n">parse_token</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">13</span><span class="p">],</span> <span class="s2">"repeat_start"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">),</span>
+            <span class="n">parse_token</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="s2">"repeat_end"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unexpected strand token in </span><span class="si">{</span><span class="n">input_path</span><span class="si">}</span><span class="s2">: token=</span><span class="si">{</span><span class="n">strand_token</span><span class="si">!r}</span><span class="s2">, line=</span><span class="si">{</span><span class="n">line</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_row</span><span class="p">(</span><span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepeatMaskerParsedRow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse a single RepeatMasker data row.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        input_path: Input RepeatMasker output path used for error messages.</span>
+<span class="sd">        line: Raw RepeatMasker row without surrounding whitespace.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Parsed row containing feature data and consensus.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the row is malformed or contains invalid sequence-region coordinates.</span>
+
+<span class="sd">    """</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">columns</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"*"</span><span class="p">:</span>
+        <span class="n">columns</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">14</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">15</span><span class="p">:</span>  <span class="c1"># noqa: PLR2004  -- ignore ruff "magic value" rule</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected 14 or 15 columns in </span><span class="si">{</span><span class="n">input_path</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">: line=</span><span class="si">{</span><span class="n">line</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">score</span> <span class="o">=</span> <span class="n">parse_token</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"score"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">)</span>
+    <span class="n">perc_div</span> <span class="o">=</span> <span class="n">parse_token</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"perc_div"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">)</span>
+    <span class="n">perc_del</span> <span class="o">=</span> <span class="n">parse_token</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">"perc_del"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">)</span>
+    <span class="n">perc_ins</span> <span class="o">=</span> <span class="n">parse_token</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"perc_ins"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">)</span>
+
+    <span class="n">seq_region</span> <span class="o">=</span> <span class="n">columns</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+    <span class="n">seq_region_start</span> <span class="o">=</span> <span class="n">parse_token</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="s2">"seq_region_start"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">)</span>
+    <span class="n">seq_region_end</span> <span class="o">=</span> <span class="n">parse_token</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span> <span class="s2">"seq_region_end"</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">input_path</span><span class="p">)</span>
+    <span class="n">seq_region_strand</span><span class="p">,</span> <span class="n">repeat_start</span><span class="p">,</span> <span class="n">repeat_end</span> <span class="o">=</span> <span class="n">parse_strand_coordinates</span><span class="p">(</span>
+        <span class="n">input_path</span><span class="p">,</span>
+        <span class="n">columns</span><span class="p">,</span>
+        <span class="n">line</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">repeat_name</span> <span class="o">=</span> <span class="n">columns</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span>
+    <span class="n">repeat_class</span><span class="p">,</span> <span class="n">repeat_type</span> <span class="o">=</span> <span class="n">parse_repeat_class_field</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="n">columns</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">line</span><span class="p">)</span>
+
+    <span class="n">validate_parsed_coordinates</span><span class="p">(</span>
+        <span class="n">input_path</span><span class="p">,</span>
+        <span class="n">seq_region_start</span><span class="o">=</span><span class="n">seq_region_start</span><span class="p">,</span>
+        <span class="n">seq_region_end</span><span class="o">=</span><span class="n">seq_region_end</span><span class="p">,</span>
+        <span class="n">seq_region_strand</span><span class="o">=</span><span class="n">seq_region_strand</span><span class="p">,</span>
+        <span class="n">feature_start</span><span class="o">=</span><span class="n">repeat_start</span><span class="p">,</span>
+        <span class="n">feature_end</span><span class="o">=</span><span class="n">repeat_end</span><span class="p">,</span>
+        <span class="n">line</span><span class="o">=</span><span class="n">line</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">RepeatMaskerParsedRow</span><span class="p">(</span>
+        <span class="n">feature</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"seq_region"</span><span class="p">:</span> <span class="n">seq_region</span><span class="p">,</span>
+            <span class="s2">"seq_region_start"</span><span class="p">:</span> <span class="n">seq_region_start</span><span class="p">,</span>
+            <span class="s2">"seq_region_end"</span><span class="p">:</span> <span class="n">seq_region_end</span><span class="p">,</span>
+            <span class="s2">"seq_region_strand"</span><span class="p">:</span> <span class="n">seq_region_strand</span><span class="p">,</span>
+            <span class="s2">"repeat_start"</span><span class="p">:</span> <span class="n">repeat_start</span><span class="p">,</span>
+            <span class="s2">"repeat_end"</span><span class="p">:</span> <span class="n">repeat_end</span><span class="p">,</span>
+            <span class="s2">"score"</span><span class="p">:</span> <span class="n">score</span><span class="p">,</span>
+            <span class="s2">"attributes"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"perc_div"</span><span class="p">:</span> <span class="n">perc_div</span><span class="p">,</span>
+                <span class="s2">"perc_del"</span><span class="p">:</span> <span class="n">perc_del</span><span class="p">,</span>
+                <span class="s2">"perc_ins"</span><span class="p">:</span> <span class="n">perc_ins</span><span class="p">,</span>
+                <span class="s2">"repeatmasker_repeat_type"</span><span class="p">:</span> <span class="n">repeat_type</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">},</span>
+        <span class="n">consensus_triplet</span><span class="o">=</span><span class="p">(</span><span class="n">repeat_name</span><span class="p">,</span> <span class="n">repeat_class</span><span class="p">,</span> <span class="n">repeat_type</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_output</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">GenomioJsonConfig</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">suppress_consensus_sequence</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ParseFeaturesResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse a RepeatMasker .out file into repeat feature dictionaries and consensus records.</span>
+
+<span class="sd">    If a RepeatMasker consensus library FASTA file is provided, consensus sequences will be</span>
+<span class="sd">    extracted from the library and associated with features based on their repeat names.</span>
+<span class="sd">    Otherwise, an empty consensus dictionary will be returned.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        config: Configuration describing the input, output, analysis metadata, source metadata,</span>
+<span class="sd">            and converter-specific options.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A tuple containing:</span>
+<span class="sd">            - repeat feature dictionaries</span>
+<span class="sd">            - repeat consensus dictionary keyed by consensus SHA256 digest</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the RepeatMasker output contains malformed rows or invalid coordinate values.</span>
+
+<span class="sd">    """</span>
+    <span class="n">consensus_keys_by_triplet</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">consensuses_by_key</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Consensus</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">converter_options</span><span class="p">,</span> <span class="n">RepeatMaskerOptions</span><span class="p">):</span>
+        <span class="n">repeatmasker_options</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">converter_options</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">repeatmasker_options</span> <span class="o">=</span> <span class="n">RepeatMaskerOptions</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">suppress_consensus_sequence</span> <span class="ow">and</span> <span class="n">repeatmasker_options</span><span class="o">.</span><span class="n">consensus_lib_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">consensus_keys_by_triplet</span><span class="p">,</span> <span class="n">consensuses_by_key</span> <span class="o">=</span> <span class="n">parse_repeatmasker_consensus_library</span><span class="p">(</span>
+            <span class="n">repeatmasker_options</span><span class="o">.</span><span class="n">consensus_lib_path</span>
+        <span class="p">)</span>
+
+    <span class="n">features</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">with</span> <span class="n">open_gz_file</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">input_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">raw_line</span> <span class="ow">in</span> <span class="n">fh</span><span class="p">:</span>
+            <span class="n">line</span> <span class="o">=</span> <span class="n">raw_line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="n">lower_line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="s2">"no repetitive sequences detected"</span> <span class="ow">in</span> <span class="n">lower_line</span>
+                <span class="ow">or</span> <span class="s2">"only contains ambiguous bases"</span> <span class="ow">in</span> <span class="n">lower_line</span>
+            <span class="p">):</span>
+                <span class="k">break</span>
+
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"SW"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">,</span> <span class="s2">"There were"</span><span class="p">)):</span>
+                <span class="k">continue</span>
+
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">parsed_row</span> <span class="o">=</span> <span class="n">parse_row</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">input_path</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>
+                <span class="k">continue</span>
+
+            <span class="n">triplet</span> <span class="o">=</span> <span class="n">parsed_row</span><span class="o">.</span><span class="n">consensus_triplet</span>
+
+            <span class="k">if</span> <span class="n">suppress_consensus_sequence</span> <span class="ow">and</span> <span class="n">triplet</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">consensus_keys_by_triplet</span><span class="p">:</span>
+                <span class="n">repeat_name</span><span class="p">,</span> <span class="n">repeat_class</span><span class="p">,</span> <span class="n">_repeat_type</span> <span class="o">=</span> <span class="n">triplet</span>
+
+                <span class="n">consensus_obj</span> <span class="o">=</span> <span class="n">Consensus</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">repeat_name</span><span class="p">,</span>
+                    <span class="n">repeat_class</span><span class="o">=</span><span class="n">repeat_class</span><span class="p">,</span>
+                    <span class="n">repeat_type</span><span class="o">=</span><span class="n">map_repeatmasker_repeat_consensus_type</span><span class="p">(</span><span class="n">repeat_class</span><span class="p">),</span>
+                    <span class="n">seq</span><span class="o">=</span><span class="s2">"N"</span><span class="p">,</span>
+                <span class="p">)</span>
+
+                <span class="n">consensus_key</span> <span class="o">=</span> <span class="n">consensus_obj</span><span class="o">.</span><span class="n">sha256_key</span><span class="p">()</span>
+                <span class="n">consensus_keys_by_triplet</span><span class="p">[</span><span class="n">triplet</span><span class="p">]</span> <span class="o">=</span> <span class="n">consensus_key</span>
+                <span class="n">consensuses_by_key</span><span class="p">[</span><span class="n">consensus_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">consensus_obj</span>
+
+            <span class="k">if</span> <span class="n">triplet</span> <span class="ow">in</span> <span class="n">consensus_keys_by_triplet</span><span class="p">:</span>
+                <span class="n">parsed_row</span><span class="o">.</span><span class="n">feature</span><span class="p">[</span><span class="s2">"repeat_consensus"</span><span class="p">]</span> <span class="o">=</span> <span class="n">consensus_keys_by_triplet</span><span class="p">[</span><span class="n">triplet</span><span class="p">]</span>
+
+            <span class="n">features</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">parsed_row</span><span class="o">.</span><span class="n">feature</span><span class="p">)</span>
+
+    <span class="n">handle_parsing_errors</span><span class="p">(</span><span class="s2">"RepeatMasker output"</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">errors</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">features</span><span class="p">,</span> <span class="n">consensuses_by_key</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

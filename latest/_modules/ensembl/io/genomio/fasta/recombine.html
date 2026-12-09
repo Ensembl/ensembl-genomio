@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ensembl.io.genomio.fasta.recombine &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../../../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ensembl/io/genomio/fasta/recombine';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../../../../../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../../../../../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../_static/language_data.js"></script>
+    <script src="../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.fasta.recombine</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ensembl.io.genomio.fasta.recombine</h1><div class="highlight"><pre>
+<span></span><span class="c1"># See the NOTICE file distributed with this work for additional information</span>
+<span class="c1"># regarding copyright ownership.</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+
+<span class="sd">"""Recombines split/chunked FASTA outputs back into a single FASTA, optionally using an AGP."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"FastaRecordCache"</span><span class="p">,</span> <span class="s2">"RecordLocation"</span><span class="p">,</span> <span class="s2">"recombine_fasta"</span><span class="p">]</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">Bio</span><span class="w"> </span><span class="kn">import</span> <span class="n">SeqIO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Bio.Seq</span><span class="w"> </span><span class="kn">import</span> <span class="n">Seq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Bio.SeqRecord</span><span class="w"> </span><span class="kn">import</span> <span class="n">SeqRecord</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ensembl.io.genomio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.utils.agp_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgpEntry</span><span class="p">,</span> <span class="n">parse_agp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.utils.chunk_utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">get_paths_from_manifest</span><span class="p">,</span>
+    <span class="n">seq_description_without_id</span><span class="p">,</span>
+    <span class="n">validate_regex</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.archive</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_gz_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span><span class="p">,</span> <span class="n">StrPath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging_with_args</span>
+
+<span class="n">_CHUNK_RE_STRING</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"^(?P&lt;base&gt;.+)_chunk_start_(?P&lt;start&gt;\d+)$"</span>
+
+
+<div class="viewcode-block" id="RecordLocation">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.fasta.html#ensembl.io.genomio.fasta.recombine.RecordLocation">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RecordLocation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Location and metadata for a FASTA record discovered during header indexing."""</span>
+
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span></div>
+
+
+
+<div class="viewcode-block" id="FastaRecordCache">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.fasta.html#ensembl.io.genomio.fasta.recombine.FastaRecordCache">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FastaRecordCache</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cache for FASTA records keyed by file path.</span>
+
+<span class="sd">    Only one input FASTA is loaded into memory at a time. When a requested record is in a</span>
+<span class="sd">    different file, the cache is replaced by indexing that file's records.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_current_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_records</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SeqRecord</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+<div class="viewcode-block" id="FastaRecordCache.get_record">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.fasta.html#ensembl.io.genomio.fasta.recombine.FastaRecordCache.get_record">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">loc</span><span class="p">:</span> <span class="n">RecordLocation</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SeqRecord</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a record by ID from the file indicated by ``loc``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            record_id: FASTA record identifier to retrieve.</span>
+<span class="sd">            loc: Location/metadata for the file containing the record.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The requested ``SeqRecord``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            KeyError: If the record ID is not found in the indexed file.</span>
+<span class="sd">            ValueError: If the file contains duplicate record IDs.</span>
+<span class="sd">            OSError: If the file cannot be opened/read.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_path</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_path</span> <span class="o">!=</span> <span class="n">loc</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Loading FASTA records from </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">loc</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+            <span class="n">records</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SeqRecord</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">with</span> <span class="n">open_gz_file</span><span class="p">(</span><span class="n">loc</span><span class="o">.</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">SeqIO</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">fh</span><span class="p">,</span> <span class="s2">"fasta"</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Duplicate record id '</span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">' within file '</span><span class="si">{</span><span class="n">loc</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+                    <span class="n">records</span><span class="p">[</span><span class="n">record</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">record</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_current_path</span> <span class="o">=</span> <span class="n">loc</span><span class="o">.</span><span class="n">path</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_records</span> <span class="o">=</span> <span class="n">records</span>
+
+        <span class="n">record</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_records</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">record_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Record '</span><span class="si">{</span><span class="n">record_id</span><span class="si">}</span><span class="s2">' not found in indexed file '</span><span class="si">{</span><span class="n">loc</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">record</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_fasta_headers</span><span class="p">(</span><span class="n">file_path</span><span class="p">:</span> <span class="n">StrPath</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Iterate over FASTA headers, yielding (record_id, description) tuples.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        Tuples of (record_id, description_without_id).</span>
+
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">open_gz_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">headers</span> <span class="o">=</span> <span class="p">[(</span><span class="n">record</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">seq_description_without_id</span><span class="p">(</span><span class="n">record</span><span class="p">))</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">SeqIO</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">fh</span><span class="p">,</span> <span class="s2">"fasta"</span><span class="p">)]</span>
+    <span class="k">yield from</span> <span class="n">headers</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_index</span><span class="p">(</span>
+    <span class="n">chunk_re</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">fasta_paths</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RecordLocation</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]]:</span>
+<span class="w">    </span><span class="sd">"""Build lightweight indices from FASTA headers across the manifest files.</span>
+
+<span class="sd">    The function scans each FASTA file and records:</span>
+<span class="sd">    - ``locations``: mapping of every record ID to its source file path and description.</span>
+<span class="sd">    - ``first_seen``: stable ordering of base IDs based on first appearance across inputs</span>
+<span class="sd">      (used to keep output order deterministic in header-driven mode).</span>
+<span class="sd">    - ``chunks``: mapping of base ID to a list of (start, chunk_record_id) pairs extracted</span>
+<span class="sd">      from record IDs that match ``chunk_re``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        chunk_re: Regex that identifies chunk records and defines named groups:</span>
+<span class="sd">            - ``base``: original (unchunked) record ID</span>
+<span class="sd">            - ``start``: 0-based chunk start coordinate used for ordering/contiguity checks.</span>
+<span class="sd">        fasta_paths: Paths to FASTA files to index (may be gzipped).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A tuple ``(locations, first_seen, chunks)``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If no FASTA headers are found, or if duplicate record IDs are encountered.</span>
+
+<span class="sd">    """</span>
+    <span class="n">locations</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RecordLocation</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">first_seen</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">chunks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">for</span> <span class="n">input_fasta</span> <span class="ow">in</span> <span class="n">fasta_paths</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Indexing headers in </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">input_fasta</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">record_id</span><span class="p">,</span> <span class="n">desc</span> <span class="ow">in</span> <span class="n">_parse_fasta_headers</span><span class="p">(</span><span class="n">input_fasta</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">record_id</span> <span class="ow">in</span> <span class="n">locations</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Duplicate FASTA record id encountered during indexing: </span><span class="si">{</span><span class="n">record_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">locations</span><span class="p">[</span><span class="n">record_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">RecordLocation</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">input_fasta</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="n">desc</span><span class="p">)</span>
+
+            <span class="n">m</span> <span class="o">=</span> <span class="n">chunk_re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">record_id</span><span class="p">)</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"base"</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="n">record_id</span>
+            <span class="k">if</span> <span class="n">base</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">first_seen</span><span class="p">:</span>
+                <span class="n">first_seen</span><span class="p">[</span><span class="n">base</span><span class="p">]</span> <span class="o">=</span> <span class="n">order</span>
+                <span class="n">order</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+                <span class="n">start</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"start"</span><span class="p">))</span>
+                <span class="n">chunks</span><span class="p">[</span><span class="n">base</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">start</span><span class="p">,</span> <span class="n">record_id</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">locations</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No FASTA headers found in the manifest files."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">locations</span><span class="p">,</span> <span class="n">first_seen</span><span class="p">,</span> <span class="n">chunks</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_agp_component_seq</span><span class="p">(</span>
+    <span class="n">component_record</span><span class="p">:</span> <span class="n">SeqRecord</span><span class="p">,</span>
+    <span class="n">comp_beg</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">comp_end</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">orientation</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">allow_revcomp</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Seq</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Extract the component subsequence described by AGP coordinates.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        component_record: The component sequence record (AGP ``component_id``).</span>
+<span class="sd">        comp_beg: 1-based inclusive start on the component.</span>
+<span class="sd">        comp_end: 1-based inclusive end on the component.</span>
+<span class="sd">        orientation: '+' or '-' orientation from AGP.</span>
+<span class="sd">        allow_revcomp: Whether reverse-complementing is permitted for '-' orientation.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The extracted component sequence (possibly reverse-complemented).</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the component record has no sequence, orientation is invalid, or orientation is '-'</span>
+<span class="sd">            when ``allow_revcomp`` is False.</span>
+
+<span class="sd">    """</span>
+    <span class="n">component_seq</span> <span class="o">=</span> <span class="n">component_record</span><span class="o">.</span><span class="n">seq</span>
+    <span class="k">if</span> <span class="n">component_seq</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Component record '</span><span class="si">{</span><span class="n">component_record</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">' has no sequence"</span><span class="p">)</span>
+    <span class="n">subsequence</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Seq"</span><span class="p">,</span> <span class="n">component_seq</span><span class="p">[</span><span class="n">comp_beg</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">comp_end</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">orientation</span> <span class="o">==</span> <span class="s2">"+"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">subsequence</span>
+
+    <span class="k">if</span> <span class="n">orientation</span> <span class="o">==</span> <span class="s2">"-"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">allow_revcomp</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"AGP has '-' orientation for component '</span><span class="si">{</span><span class="n">component_record</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">', "</span>
+                <span class="s2">"but 'allow-revcomp' is not enabled."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">subsequence</span><span class="o">.</span><span class="n">reverse_complement</span><span class="p">()</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid AGP orientation '</span><span class="si">{</span><span class="n">orientation</span><span class="si">}</span><span class="s2">' for component '</span><span class="si">{</span><span class="n">component_record</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_records_from_agp</span><span class="p">(</span>
+    <span class="n">agp_entries</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgpEntry</span><span class="p">]],</span>
+    <span class="n">locations</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RecordLocation</span><span class="p">],</span>
+    <span class="n">cache</span><span class="p">:</span> <span class="n">FastaRecordCache</span><span class="p">,</span>
+    <span class="n">allow_revcomp</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">SeqRecord</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Yield recombined records using AGP-driven reconstruction.</span>
+
+<span class="sd">    For each AGP object, components are ordered by (record_start, part_number) and concatenated.</span>
+<span class="sd">    Contiguity is enforced on the AGP object coordinates.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        agp_entries: Mapping of AGP object ID -&gt; list of component entries.</span>
+<span class="sd">        locations: Mapping of record ID -&gt; source path/description from header indexing.</span>
+<span class="sd">        cache: Record cache used to load component sequences on demand.</span>
+<span class="sd">        allow_revcomp: Whether reverse-complementing is permitted for '-' orientation.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        Reconstructed ``SeqRecord`` objects, one per AGP object.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        KeyError: If the AGP references a component ID not present in ``locations``.</span>
+<span class="sd">        ValueError: If a component record has no sequence, AGP parts are non-contiguous, or extracted</span>
+<span class="sd">            component lengths do not match AGP spans.</span>
+
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">record_id</span><span class="p">,</span> <span class="n">parts</span> <span class="ow">in</span> <span class="n">agp_entries</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">sorted_parts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">part_start</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">part_number</span><span class="p">))</span>
+
+        <span class="n">sequence_parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Seq</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">expected_next</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">sorted_parts</span><span class="p">:</span>
+            <span class="n">loc</span> <span class="o">=</span> <span class="n">locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">part_id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">loc</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"AGP references component_id '</span><span class="si">{</span><span class="n">part</span><span class="o">.</span><span class="n">part_id</span><span class="si">}</span><span class="s2">' not found in indexed FASTA headers."</span>
+                <span class="p">)</span>
+
+            <span class="n">rec</span> <span class="o">=</span> <span class="n">cache</span><span class="o">.</span><span class="n">get_record</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">part_id</span><span class="p">,</span> <span class="n">loc</span><span class="p">)</span>
+            <span class="n">sequence_part</span> <span class="o">=</span> <span class="n">_agp_component_seq</span><span class="p">(</span>
+                <span class="n">rec</span><span class="p">,</span> <span class="n">part</span><span class="o">.</span><span class="n">part_start</span><span class="p">,</span> <span class="n">part</span><span class="o">.</span><span class="n">part_end</span><span class="p">,</span> <span class="n">part</span><span class="o">.</span><span class="n">orientation</span><span class="p">,</span> <span class="n">allow_revcomp</span>
+            <span class="p">)</span>
+            <span class="n">expected_len</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">part_end</span> <span class="o">-</span> <span class="n">part</span><span class="o">.</span><span class="n">part_start</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sequence_part</span><span class="p">)</span> <span class="o">!=</span> <span class="n">expected_len</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Length mismatch for object '</span><span class="si">{</span><span class="n">record_id</span><span class="si">}</span><span class="s2">' component '</span><span class="si">{</span><span class="n">part</span><span class="o">.</span><span class="n">part_id</span><span class="si">}</span><span class="s2">': "</span>
+                    <span class="sa">f</span><span class="s2">"AGP object span=</span><span class="si">{</span><span class="n">expected_len</span><span class="si">}</span><span class="s2">, extracted component length=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sequence_part</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">expected_next</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">expected_next</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">record_start</span>
+            <span class="k">if</span> <span class="n">part</span><span class="o">.</span><span class="n">record_start</span> <span class="o">!=</span> <span class="n">expected_next</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Non-contiguous AGP for '</span><span class="si">{</span><span class="n">record_id</span><span class="si">}</span><span class="s2">': expected next start </span><span class="si">{</span><span class="n">expected_next</span><span class="si">}</span><span class="s2">, "</span>
+                    <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">part</span><span class="o">.</span><span class="n">record_start</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+            <span class="n">expected_next</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">record_end</span> <span class="o">+</span> <span class="mi">1</span>
+
+            <span class="n">sequence_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sequence_part</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">description</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">description</span> <span class="o">=</span> <span class="n">loc</span><span class="o">.</span><span class="n">description</span>
+
+        <span class="n">assembled_sequence</span> <span class="o">=</span> <span class="n">Seq</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">sequence_parts</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">SeqRecord</span><span class="p">(</span><span class="n">assembled_sequence</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">record_id</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="n">description</span> <span class="ow">or</span> <span class="n">record_id</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_records_from_headers</span><span class="p">(</span>
+    <span class="n">locations</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RecordLocation</span><span class="p">],</span>
+    <span class="n">first_seen</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
+    <span class="n">chunks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]],</span>
+    <span class="n">cache</span><span class="p">:</span> <span class="n">FastaRecordCache</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">SeqRecord</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Yield recombined records using header-driven reconstruction.</span>
+
+<span class="sd">    If a base ID has chunk records, chunk sequences are concatenated in increasing start order and</span>
+<span class="sd">    contiguity is enforced (each chunk start must equal the previous end). If a base ID has no</span>
+<span class="sd">    chunks, the record is passed through unchanged.</span>
+
+<span class="sd">    Output order is stable based on first appearance of each base ID during indexing.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        locations: Mapping of record ID -&gt; source path/description.</span>
+<span class="sd">        first_seen: Stable ordering index for each base ID.</span>
+<span class="sd">        chunks: Mapping of base ID -&gt; list of (start, chunk_record_id).</span>
+<span class="sd">        cache: Record cache used to load sequences on demand.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        Reconstructed ``SeqRecord`` objects.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        KeyError: If a referenced base/chunk record is missing from ``locations``.</span>
+<span class="sd">        ValueError: If a referenced base/chunk record has no sequence, or if chunk coordinates are</span>
+<span class="sd">            non-contiguous.</span>
+
+<span class="sd">    """</span>
+    <span class="n">all_bases</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">first_seen</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">b</span><span class="p">:</span> <span class="n">first_seen</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+
+    <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="n">all_bases</span><span class="p">:</span>
+        <span class="n">chunk_list</span> <span class="o">=</span> <span class="n">chunks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">chunk_list</span><span class="p">:</span>
+            <span class="n">loc</span> <span class="o">=</span> <span class="n">locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">loc</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Base record '</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">' not found in indexed headers."</span><span class="p">)</span>
+            <span class="n">rec</span> <span class="o">=</span> <span class="n">cache</span><span class="o">.</span><span class="n">get_record</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">loc</span><span class="p">)</span>
+            <span class="n">sequence</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">seq</span>
+            <span class="k">if</span> <span class="n">sequence</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Base record '</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">' has no sequence"</span><span class="p">)</span>
+            <span class="k">yield</span> <span class="n">SeqRecord</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">rec</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="n">loc</span><span class="o">.</span><span class="n">description</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+        <span class="n">chunk_list_sorted</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">chunk_list</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Seq</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">prev_end</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">chunk_id</span> <span class="ow">in</span> <span class="n">chunk_list_sorted</span><span class="p">:</span>
+            <span class="n">loc</span> <span class="o">=</span> <span class="n">locations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">chunk_id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">loc</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chunk record '</span><span class="si">{</span><span class="n">chunk_id</span><span class="si">}</span><span class="s2">' not found in indexed headers."</span><span class="p">)</span>
+            <span class="n">rec</span> <span class="o">=</span> <span class="n">cache</span><span class="o">.</span><span class="n">get_record</span><span class="p">(</span><span class="n">chunk_id</span><span class="p">,</span> <span class="n">loc</span><span class="p">)</span>
+            <span class="n">sequence</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">seq</span>
+            <span class="k">if</span> <span class="n">sequence</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chunk record '</span><span class="si">{</span><span class="n">chunk_id</span><span class="si">}</span><span class="s2">' has no sequence"</span><span class="p">)</span>
+            <span class="n">sequence</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Seq"</span><span class="p">,</span> <span class="n">sequence</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">prev_end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sequence</span><span class="p">)</span>
+                <span class="n">prev_end</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">sequence</span><span class="p">)</span>
+                <span class="n">description</span> <span class="o">=</span> <span class="n">loc</span><span class="o">.</span><span class="n">description</span>
+                <span class="k">continue</span>
+
+            <span class="k">if</span> <span class="n">start</span> <span class="o">!=</span> <span class="n">prev_end</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Non-contiguous chunks for '</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">': expected start </span><span class="si">{</span><span class="n">prev_end</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="sa">f</span><span class="s2">"(chunk id=</span><span class="si">{</span><span class="n">chunk_id</span><span class="si">}</span><span class="s2">)"</span>
+                <span class="p">)</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sequence</span><span class="p">)</span>
+            <span class="n">prev_end</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">sequence</span><span class="p">)</span>
+
+        <span class="n">assembled</span> <span class="o">=</span> <span class="n">Seq</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">SeqRecord</span><span class="p">(</span><span class="n">assembled</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">base</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="n">description</span> <span class="ow">or</span> <span class="n">base</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="recombine_fasta">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.fasta.html#ensembl.io.genomio.fasta.recombine.recombine_fasta">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">recombine_fasta</span><span class="p">(</span>
+    <span class="n">fasta_manifest</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">out_fasta</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">chunk_re</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">_CHUNK_RE_STRING</span><span class="p">),</span>
+    <span class="n">agp_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">allow_revcomp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Recombine split/chunked FASTA files listed in a manifest into a single FASTA.</span>
+
+<span class="sd">    Inputs may be plain FASTA or gzipped FASTA. Reconstruction uses one of two modes:</span>
+
+<span class="sd">    1) AGP-driven (recommended):</span>
+<span class="sd">       Assembles output sequences per AGP object using component coordinates and ordering.</span>
+
+<span class="sd">    2) Header-driven (no AGP):</span>
+<span class="sd">       Detects chunk records by matching ``chunk_re`` against record IDs, groups by ``base``, sorts by</span>
+<span class="sd">       ``start``, enforces contiguity, and concatenates chunks. Unchunked records pass through unchanged.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        fasta_manifest: Path to a text file containing one FASTA path per line.</span>
+<span class="sd">        out_fasta: Destination path for the recombined FASTA output.</span>
+<span class="sd">        chunk_re: Regex used for header-driven mode; must define named groups ``base`` and ``start``.</span>
+<span class="sd">        agp_file: Optional AGP file. If provided, AGP-driven reconstruction is used.</span>
+<span class="sd">        allow_revcomp: Allow reverse-complementing components when AGP orientation is '-'.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If inputs contain no records, contain duplicate IDs, or chunk/AGP coordinates are invalid.</span>
+<span class="sd">        KeyError: If AGP references a component ID that is not present in the FASTA inputs.</span>
+
+<span class="sd">    """</span>
+    <span class="n">fasta_paths</span> <span class="o">=</span> <span class="n">get_paths_from_manifest</span><span class="p">(</span><span class="n">fasta_manifest</span><span class="p">)</span>
+
+    <span class="c1"># Build lightweight index (headers only)</span>
+    <span class="n">locations</span><span class="p">,</span> <span class="n">first_seen</span><span class="p">,</span> <span class="n">chunks</span> <span class="o">=</span> <span class="n">_build_index</span><span class="p">(</span><span class="n">chunk_re</span><span class="p">,</span> <span class="n">fasta_paths</span><span class="p">)</span>
+
+    <span class="n">cache</span> <span class="o">=</span> <span class="n">FastaRecordCache</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">agp_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">agp_records</span> <span class="o">=</span> <span class="n">parse_agp</span><span class="p">(</span><span class="n">agp_file</span><span class="p">,</span> <span class="n">allow_revcomp</span><span class="p">)</span>
+        <span class="n">record_iter</span> <span class="o">=</span> <span class="n">_records_from_agp</span><span class="p">(</span><span class="n">agp_records</span><span class="p">,</span> <span class="n">locations</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">allow_revcomp</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">record_iter</span> <span class="o">=</span> <span class="n">_records_from_headers</span><span class="p">(</span><span class="n">locations</span><span class="p">,</span> <span class="n">first_seen</span><span class="p">,</span> <span class="n">chunks</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+
+    <span class="n">out_fasta</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">out_fasta</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">out_fh</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">rec</span> <span class="ow">in</span> <span class="n">record_iter</span><span class="p">:</span>
+            <span class="n">SeqIO</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">rec</span><span class="p">,</span> <span class="n">out_fh</span><span class="p">,</span> <span class="s2">"fasta"</span><span class="p">)</span>
+            <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Wrote </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> records to </span><span class="si">{</span><span class="n">out_fasta</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse command-line arguments for the FASTA recombination CLI."""</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span>
+        <span class="s2">"--fasta-manifest"</span><span class="p">,</span>
+        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Manifest file containing paths of FASTA files (which may be gzipped) to be combined."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_dst_path</span><span class="p">(</span>
+        <span class="s2">"--out-fasta"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"FASTA"</span><span class="p">,</span>
+        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Path for recombined FASTA file."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span>
+        <span class="s2">"--agp-file"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"AGP"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">SUPPRESS</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Optional AGP file; if provided, reconstruction uses AGP ordering."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--allow-revcomp"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Allow reverse-complementing components if AGP orientation is '-'."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--chunk-id-regex"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"REGEX"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">_CHUNK_RE_STRING</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Regex used to identify chunked records and extract coordinates. "</span>
+            <span class="s2">"Must define named groups 'base' and 'start', "</span>
+            <span class="s2">"e.g. --chunk-id-regex '^(?P&lt;base&gt;.+)_(?P&lt;start&gt;</span><span class="se">\\</span><span class="s2">d+)$'."</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--version"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"version"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">ensembl</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">genomio</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_log_arguments</span><span class="p">()</span>
+
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">init_logging_with_args</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">args</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Execute the FASTA recombination function."""</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">chunk_re</span> <span class="o">=</span> <span class="n">validate_regex</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">chunk_id_regex</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">recombine_fasta</span><span class="p">(</span>
+            <span class="n">fasta_manifest</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">fasta_manifest</span><span class="p">,</span>
+            <span class="n">out_fasta</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">out_fasta</span><span class="p">,</span>
+            <span class="n">agp_file</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="s2">"agp_file"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">allow_revcomp</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">allow_revcomp</span><span class="p">,</span>
+            <span class="n">chunk_re</span><span class="o">=</span><span class="n">chunk_re</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error recombining FASTA from files in </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">fasta_manifest</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

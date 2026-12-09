@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ensembl.io.genomio.assembly.download &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../../../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ensembl/io/genomio/assembly/download';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../../../../../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../../../../../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../_static/language_data.js"></script>
+    <script src="../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.assembly.download</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ensembl.io.genomio.assembly.download</h1><div class="highlight"><pre>
+<span></span><span class="c1"># See the NOTICE file distributed with this work for additional information</span>
+<span class="c1"># regarding copyright ownership.</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="sd">"""Download an assembly data files from INSDC or RefSeq."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"FTPConnectionError"</span><span class="p">,</span>
+    <span class="s2">"FileDownloadError"</span><span class="p">,</span>
+    <span class="s2">"UnsupportedFormatError"</span><span class="p">,</span>
+    <span class="s2">"download_files"</span><span class="p">,</span>
+    <span class="s2">"establish_ftp"</span><span class="p">,</span>
+    <span class="s2">"get_checksums"</span><span class="p">,</span>
+    <span class="s2">"get_files_selection"</span><span class="p">,</span>
+    <span class="s2">"get_root_name"</span><span class="p">,</span>
+    <span class="s2">"md5_files"</span><span class="p">,</span>
+    <span class="s2">"retrieve_assembly_data"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ftplib</span><span class="w"> </span><span class="kn">import</span> <span class="n">FTP</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ensembl.io.genomio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging_with_args</span>
+
+<span class="n">_FILE_ENDS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"assembly_report.txt"</span><span class="p">:</span> <span class="s2">"report"</span><span class="p">,</span>
+    <span class="s2">"genomic.fna.gz"</span><span class="p">:</span> <span class="s2">"fasta_dna"</span><span class="p">,</span>
+    <span class="s2">"protein.faa.gz"</span><span class="p">:</span> <span class="s2">"fasta_pep"</span><span class="p">,</span>
+    <span class="s2">"genomic.gff.gz"</span><span class="p">:</span> <span class="s2">"gff3_raw"</span><span class="p">,</span>
+    <span class="s2">"genomic.gbff.gz"</span><span class="p">:</span> <span class="s2">"gbff"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="FileDownloadError">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.FileDownloadError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FileDownloadError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""When a file download fails or there is a problem with that file."""</span></div>
+
+
+
+<div class="viewcode-block" id="FTPConnectionError">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.FTPConnectionError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FTPConnectionError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Error while initialising an FTP connection."""</span></div>
+
+
+
+<div class="viewcode-block" id="UnsupportedFormatError">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.UnsupportedFormatError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnsupportedFormatError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""When a string does not have the expected format."""</span></div>
+
+
+
+<div class="viewcode-block" id="establish_ftp">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.establish_ftp">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">establish_ftp</span><span class="p">(</span><span class="n">ftp_conn</span><span class="p">:</span> <span class="n">FTP</span><span class="p">,</span> <span class="n">ftp_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">accession</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FTP</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return an FTP connection based on the provided `accession` and `sub_dir`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ftp_conn: FTP class object.</span>
+<span class="sd">        ftp_url: Specific FTP URL in connection request.</span>
+<span class="sd">        accession: Genome accession required data for download.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        UnsupportedFormatError: If `accession` does not follow INSDC's accession format.</span>
+
+<span class="sd">    """</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^(GC[AF])_([0-9]</span><span class="si">{3}</span><span class="s2">)([0-9]</span><span class="si">{3}</span><span class="s2">)([0-9]</span><span class="si">{3}</span><span class="s2">)(\.[0-9]+)?$"</span><span class="p">,</span> <span class="n">accession</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">UnsupportedFormatError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not recognize GCA accession format: </span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">gca</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">part1</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">part2</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">part3</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="n">sub_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"genomes"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">,</span> <span class="n">gca</span><span class="p">,</span> <span class="n">part1</span><span class="p">,</span> <span class="n">part2</span><span class="p">,</span> <span class="n">part3</span><span class="p">)</span>
+
+    <span class="c1"># Try now to establish connection to remote FTP server</span>
+    <span class="n">ftp_conn</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">ftp_url</span><span class="p">)</span>
+    <span class="n">ftp_conn</span><span class="o">.</span><span class="n">login</span><span class="p">()</span>
+    <span class="n">ftp_conn</span><span class="o">.</span><span class="n">cwd</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">sub_dir</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">ftp_conn</span></div>
+
+
+
+<div class="viewcode-block" id="md5_files">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.md5_files">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">md5_files</span><span class="p">(</span><span class="n">dl_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">md5_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">md5_filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"md5checksums.txt"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check all files checksums with the sums listed in a checksum file, if available.</span>
+
+<span class="sd">    Return False if there is no checksum file, or a file is missing, or has a wrong checksum.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        dl_dir: Path location to containing downloaded FTP files.</span>
+<span class="sd">        md5_path: Full path to an MD5 checksum file.</span>
+<span class="sd">        md5_filename: Name of a checksum file in the `dl_dir` (used if no `md5_path` is given).</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># Get or set md5 file to user or default setting</span>
+    <span class="k">if</span> <span class="n">md5_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">md5_path</span> <span class="o">=</span> <span class="n">dl_dir</span> <span class="o">/</span> <span class="n">md5_filename</span>
+
+    <span class="c1"># Get checksums and compare</span>
+    <span class="n">sums</span> <span class="o">=</span> <span class="n">get_checksums</span><span class="p">(</span><span class="n">md5_path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sums</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">" File sums from </span><span class="si">{</span><span class="n">md5_path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sums</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">dl_file</span><span class="p">,</span> <span class="n">checksum</span> <span class="ow">in</span> <span class="n">sums</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">_FILE_ENDS</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">dl_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">end</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">dl_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"_from_</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">"</span><span class="p">):</span>
+                <span class="n">file_path</span> <span class="o">=</span> <span class="n">dl_dir</span> <span class="o">/</span> <span class="n">dl_file</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">" No file </span><span class="si">{</span><span class="n">file_path</span><span class="si">}</span><span class="s2"> found"</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="kc">False</span>
+                <span class="c1"># Check the file checksum</span>
+                <span class="k">with</span> <span class="n">file_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                    <span class="n">content</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+                    <span class="n">file_sum</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="n">content</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">file_sum</span> <span class="o">!=</span> <span class="n">checksum</span><span class="p">:</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">" File </span><span class="si">{</span><span class="n">file_path</span><span class="si">}</span><span class="s2"> checksum doesn't match"</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="kc">False</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">" File checksum ok </span><span class="si">{</span><span class="n">file_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">" All checksums OK"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+
+<div class="viewcode-block" id="get_checksums">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.get_checksums">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_checksums</span><span class="p">(</span><span class="n">checksum_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Get a dict of checksums from a file, with file names as keys and sums as values.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        checksum_path: Path location to MD5 checksum file.</span>
+
+<span class="sd">    """</span>
+    <span class="n">sums</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">checksum_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">sums</span>
+    <span class="k">with</span> <span class="n">checksum_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fh</span><span class="p">:</span>
+            <span class="n">checksum</span><span class="p">,</span> <span class="n">file_path</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"  "</span><span class="p">)</span>
+            <span class="n">file_path</span> <span class="o">=</span> <span class="n">file_path</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">sums</span><span class="p">[</span><span class="n">file_path</span><span class="p">]</span> <span class="o">=</span> <span class="n">checksum</span>
+    <span class="k">return</span> <span class="n">sums</span></div>
+
+
+
+<div class="viewcode-block" id="download_files">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.download_files">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">download_files</span><span class="p">(</span><span class="n">ftp_connection</span><span class="p">:</span> <span class="n">FTP</span><span class="p">,</span> <span class="n">accession</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dl_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">max_redo</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Given an INSDC accession, download all available files from the ftp to the download dir.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ftp_connection: An open FTP connection object</span>
+<span class="sd">        accession: Genome assembly accession.</span>
+<span class="sd">        dl_dir: Path to downloaded FTP files.</span>
+<span class="sd">        max_redo: Maximum FTP connection retry attempts.</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># Get the list of assemblies for this accession</span>
+    <span class="k">for</span> <span class="n">ftp_dir</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">ftp_connection</span><span class="o">.</span><span class="n">mlsd</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">accession</span><span class="p">,</span> <span class="n">ftp_dir</span><span class="p">):</span>
+            <span class="n">ftp_connection</span><span class="o">.</span><span class="n">cwd</span><span class="p">(</span><span class="n">ftp_dir</span><span class="p">)</span>
+
+            <span class="c1"># First, get the md5sum file</span>
+            <span class="n">md5_file</span> <span class="o">=</span> <span class="s2">"md5checksums.txt"</span>
+            <span class="n">md5_path</span> <span class="o">=</span> <span class="n">dl_dir</span> <span class="o">/</span> <span class="n">md5_file</span>
+            <span class="k">with</span> <span class="n">md5_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+                <span class="n">ftp_connection</span><span class="o">.</span><span class="n">retrbinary</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RETR </span><span class="si">{</span><span class="n">md5_file</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">)</span>
+            <span class="n">md5_sums</span> <span class="o">=</span> <span class="n">get_checksums</span><span class="p">(</span><span class="n">md5_path</span><span class="p">)</span>
+
+            <span class="c1"># Get all the files</span>
+            <span class="k">for</span> <span class="n">ftp_file</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">ftp_connection</span><span class="o">.</span><span class="n">mlsd</span><span class="p">():</span>
+                <span class="k">for</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">_FILE_ENDS</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">ftp_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">end</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">ftp_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"_from_</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">"</span><span class="p">):</span>
+                        <span class="n">_download_file</span><span class="p">(</span><span class="n">ftp_connection</span><span class="p">,</span> <span class="n">ftp_file</span><span class="p">,</span> <span class="n">md5_sums</span><span class="p">,</span> <span class="n">dl_dir</span><span class="p">,</span> <span class="n">max_redo</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Could not find accession '</span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="s2">' from ftp </span><span class="si">{</span><span class="n">ftp_dir</span><span class="si">}</span><span class="s2"> in open FTP connection"</span>
+            <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_download_file</span><span class="p">(</span>
+    <span class="n">ftp_connection</span><span class="p">:</span> <span class="n">FTP</span><span class="p">,</span> <span class="n">ftp_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">md5_sums</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">dl_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">max_redo</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Download individual files from FTP server.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ftp_connection: Established connection FTP object.</span>
+<span class="sd">        ftp_file: Name of ftp file to download.</span>
+<span class="sd">        md5_sums: Dictionary of key value pairs filename - md5_checksums.</span>
+<span class="sd">        dl_dir: Path to downloaded FTP files.</span>
+<span class="sd">        max_redo: Maximum number of connection retry attempts.</span>
+
+<span class="sd">    """</span>
+    <span class="n">has_md5</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">expected_sum</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">ftp_file</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">md5_sums</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">" File not in the md5 checksums: </span><span class="si">{</span><span class="n">ftp_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">has_md5</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">expected_sum</span> <span class="o">=</span> <span class="n">md5_sums</span><span class="p">[</span><span class="n">ftp_file</span><span class="p">]</span>
+    <span class="n">local_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">dl_dir</span><span class="p">,</span> <span class="n">ftp_file</span><span class="p">)</span>
+
+    <span class="c1"># File exists? Check md5sum before anything else</span>
+    <span class="k">if</span> <span class="n">local_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">has_md5</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">local_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+                <span class="n">file_sum</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="n">content</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">file_sum</span> <span class="o">==</span> <span class="n">expected_sum</span><span class="p">:</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">" File </span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2"> is already downloaded properly"</span><span class="p">)</span>
+                    <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Can't check file (no md5sum), using it as is: </span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">file_sum</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">redo</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">while</span> <span class="p">(</span><span class="n">file_sum</span> <span class="o">!=</span> <span class="n">expected_sum</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">redo</span> <span class="o">&lt;=</span> <span class="n">max_redo</span><span class="p">):</span>
+        <span class="n">redo</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">redo</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+        <span class="c1"># Download the file</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Downloading file </span><span class="si">{</span><span class="n">ftp_file</span><span class="si">}</span><span class="s2">, try </span><span class="si">{</span><span class="n">redo</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">local_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+                <span class="n">ftp_connection</span><span class="o">.</span><span class="n">retrbinary</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RETR </span><span class="si">{</span><span class="n">ftp_file</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">EOFError</span><span class="p">:</span>
+            <span class="k">continue</span>
+
+        <span class="c1"># Compute checksum</span>
+        <span class="k">with</span> <span class="n">local_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+            <span class="n">content</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+            <span class="n">file_sum</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="n">content</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">expected_sum</span> <span class="o">==</span> <span class="n">file_sum</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Downloaded file properly to </span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">FileDownloadError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not download file </span><span class="si">{</span><span class="n">ftp_file</span><span class="si">}</span><span class="s2"> after </span><span class="si">{</span><span class="n">redo</span><span class="si">}</span><span class="s2"> tries"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="get_files_selection">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.get_files_selection">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_files_selection</span><span class="p">(</span><span class="n">dl_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return a dictionary with the relevant downloaded files classified.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        dl_dir: Local path to downloaded FTP files.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of file type (e.g.`"report"`) as keys and the relative file path (from `dl_dir`) as values.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        FileDownloadError: If `dl_dir` tree does not include a file named `*_assembly_report.txt`.</span>
+
+<span class="sd">    """</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">root_name</span> <span class="o">=</span> <span class="n">get_root_name</span><span class="p">(</span><span class="n">dl_dir</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">root_name</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">FileDownloadError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not determine the files root name in </span><span class="si">{</span><span class="n">dl_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">dl_file</span> <span class="ow">in</span> <span class="n">dl_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">end</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_FILE_ENDS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">file_with_end</span> <span class="o">=</span> <span class="n">dl_file</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">end</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">dl_file</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"_from_</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">root_name</span> <span class="ow">and</span> <span class="n">dl_file</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">root_name</span> <span class="o">+</span> <span class="n">end</span><span class="p">)</span> <span class="ow">or</span> <span class="n">file_with_end</span><span class="p">:</span>
+                <span class="n">files</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">dl_file</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">files</span></div>
+
+
+
+<div class="viewcode-block" id="get_root_name">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.get_root_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_root_name</span><span class="p">(</span><span class="n">dl_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the root name, i.e. shared files basename prefix, using the assembly report file as base.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        dl_dir: Path location of downloaded FTP files.</span>
+
+<span class="sd">    """</span>
+    <span class="n">root_name</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">for</span> <span class="n">dl_file</span> <span class="ow">in</span> <span class="n">dl_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">():</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"^(.+_)assembly_report.txt"</span><span class="p">,</span> <span class="n">dl_file</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">matches</span><span class="p">:</span>
+            <span class="n">root_name</span> <span class="o">=</span> <span class="n">matches</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">root_name</span></div>
+
+
+
+<div class="viewcode-block" id="retrieve_assembly_data">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.assembly.html#ensembl.io.genomio.assembly.download.retrieve_assembly_data">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">retrieve_assembly_data</span><span class="p">(</span>
+    <span class="n">accession</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">download_dir</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span>
+    <span class="n">max_increment</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">max_redo</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Download a predefined subset of assembly data files from either INSDC or RefSeq via FTP.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        accession: Genome assembly accession.</span>
+<span class="sd">        download_dir: Path to where to download FTP files.</span>
+<span class="sd">        max_increment: If you want to allow assembly versions.</span>
+<span class="sd">        max_redo: Maximum FTP connection retry attempts.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        FileDownloadError: If no files are downloaded or if any does not match its MD5 checksum.</span>
+
+<span class="sd">    """</span>
+    <span class="n">download_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">download_dir</span><span class="p">)</span>
+
+    <span class="c1"># Set and create dedicated dir for download</span>
+    <span class="n">download_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Download if files don't exist or fail checksum</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">md5_files</span><span class="p">(</span><span class="n">download_dir</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">" Download the files"</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">increment</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_increment</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">increment</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Increment accession version once from </span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="n">accession_id</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">version_str</span> <span class="o">=</span> <span class="n">accession</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+                <span class="n">version</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">version_str</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">accession</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">accession_id</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2">"</span>
+                <span class="n">download_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">ftp_url</span> <span class="o">=</span> <span class="s2">"ftp.ncbi.nlm.nih.gov"</span>
+            <span class="n">ftp_instance</span> <span class="o">=</span> <span class="n">FTP</span><span class="p">()</span>
+            <span class="n">open_ftp_connection</span> <span class="o">=</span> <span class="n">establish_ftp</span><span class="p">(</span><span class="n">ftp_instance</span><span class="p">,</span> <span class="n">ftp_url</span><span class="p">,</span> <span class="n">accession</span><span class="p">)</span>
+            <span class="n">download_files</span><span class="p">(</span><span class="n">open_ftp_connection</span><span class="p">,</span> <span class="n">accession</span><span class="p">,</span> <span class="n">download_dir</span><span class="p">,</span> <span class="n">max_redo</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">md5_files</span><span class="p">(</span><span class="n">download_dir</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">FileDownloadError</span><span class="p">(</span><span class="s2">"Failed md5sum of downloaded files"</span><span class="p">)</span>
+
+    <span class="c1"># Select specific files and give them a name</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="n">get_files_selection</span><span class="p">(</span><span class="n">download_dir</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">FileDownloadError</span><span class="p">(</span><span class="s2">"No file downloaded"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Execute the main script."""</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Download an assembly data files from INSDC or RefSeq."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--accession"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Genome assembly accession"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_dst_path</span><span class="p">(</span>
+        <span class="s2">"--download_dir"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Folder where the data will be downloaded"</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--version"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"version"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">ensembl</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">genomio</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_log_arguments</span><span class="p">()</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">init_logging_with_args</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+
+    <span class="n">retrieve_assembly_data</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">accession</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">download_dir</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

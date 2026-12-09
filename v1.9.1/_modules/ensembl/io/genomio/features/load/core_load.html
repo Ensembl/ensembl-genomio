@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ensembl.io.genomio.features.load.core_load &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../../../../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ensembl/io/genomio/features/load/core_load';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../../../../../../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../../../../../../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../../_static/language_data.js"></script>
+    <script src="../../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../../../../../../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.features.load.core_load</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ensembl.io.genomio.features.load.core_load</h1><div class="highlight"><pre>
+<span></span><span class="c1"># See the NOTICE file distributed with this work for additional information</span>
+<span class="c1"># regarding copyright ownership.</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="sd">"""Load GenomIO repeat and ncRNA feature JSON into an Ensembl core database."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">UTC</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span><span class="p">,</span> <span class="n">cast</span>
+
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ijson</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">delete</span><span class="p">,</span> <span class="n">select</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">URL</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.orm</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.core.models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Analysis</span><span class="p">,</span>
+    <span class="n">AnalysisDescription</span><span class="p">,</span>
+    <span class="n">AttribType</span><span class="p">,</span>
+    <span class="n">DNAAlignFeatureAttrib</span><span class="p">,</span>
+    <span class="n">DnaAlignFeature</span><span class="p">,</span>
+    <span class="n">ExternalDb</span><span class="p">,</span>
+    <span class="n">RepeatConsensus</span><span class="p">,</span>
+    <span class="n">RepeatFeature</span><span class="p">,</span>
+    <span class="n">SeqRegion</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ensembl.io.genomio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.database</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_production_analysis_description</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.schemas.json.validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">schema_validator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.database</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBConnection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging_with_args</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"load_features"</span><span class="p">,</span> <span class="s2">"main"</span><span class="p">,</span> <span class="s2">"parse_args"</span><span class="p">]</span>
+
+<span class="n">JsonValue</span> <span class="o">=</span> <span class="nb">bool</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="s2">"JsonValue"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="s2">"JsonValue"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+
+<span class="n">MAX_ATTRIB_TYPE_CODE_LENGTH</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">MAX_NCRNA_HIT_NAME_LENGTH</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="n">TOOL_EXTERNAL_DB_MAP</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"cmscan"</span><span class="p">:</span> <span class="s2">"RFAM"</span><span class="p">,</span>
+    <span class="s2">"mirbase"</span><span class="p">:</span> <span class="s2">"miRBase"</span><span class="p">,</span>
+    <span class="s2">"trnascan"</span><span class="p">:</span> <span class="s2">"TRNASCAN_SE"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeatureLoadCaches</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Caches of database IDs used during a feature loading operation."""</span>
+
+    <span class="n">seq_region_ids</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">consensus_ids</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">external_db_ids</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">attrib_type_ids</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DnaAlignFeatureRow</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Values stored in a dna_align_feature row."""</span>
+
+    <span class="n">seq_region_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_strand</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">hit_start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">hit_end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">hit_strand</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">hit_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">evalue</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">perc_ident</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">cigar_line</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">external_db_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">hcoverage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">align_type</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RepeatFeatureRow</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Values stored in a repeat_feature row."""</span>
+
+    <span class="n">seq_region_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_strand</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">repeat_start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">repeat_end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">repeat_consensus_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalise_strand</span><span class="p">(</span><span class="n">strand</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert a GenomIO strand into the Ensembl integer representation."""</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"+"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"."</span><span class="p">:</span> <span class="mi">0</span><span class="p">}[</span><span class="n">strand</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ncrna_hit_name</span><span class="p">(</span><span class="n">feature</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="n">tool</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Select and validate the Ensembl hit name for an ncRNA feature.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        feature: One validated ncRNA feature object.</span>
+<span class="sd">        tool: Producing tool that determines the source field.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A hit name no longer than the core column limit.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the selected name exceeds the core column length.</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">tool</span> <span class="o">==</span> <span class="s2">"cmscan"</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"target_name"</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">tool</span> <span class="o">==</span> <span class="s2">"mirbase"</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"mirna_name"</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"display_label"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"isotype"</span><span class="p">]</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"str"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_NCRNA_HIT_NAME_LENGTH</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ncRNA hit_name must be at most </span><span class="si">{</span><span class="n">MAX_NCRNA_HIT_NAME_LENGTH</span><span class="si">}</span><span class="s2"> characters: </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">name</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_ncrna_attributes</span><span class="p">(</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">feature</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="n">tool</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the attribute values for one ncRNA feature.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        feature: One validated ncRNA feature object.</span>
+<span class="sd">        tool: Producing tool that determines the source field.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A mapping of core attribute type IDs to their text values.</span>
+
+<span class="sd">    """</span>
+    <span class="n">attributes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">tool</span> <span class="o">==</span> <span class="s2">"cmscan"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"target_accession"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"rfam_accession"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span>
+                <span class="n">feature</span><span class="p">[</span><span class="s2">"target_accession"</span><span class="p">]</span>
+            <span class="p">)</span>
+        <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"rna_gene_biotype"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"biotype"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"description"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"description"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"bias"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"cmscan_bias"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"bias"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gc"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"cmscan_gc"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"gc"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"truncation"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"cmscan_truncated"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span>
+                <span class="n">feature</span><span class="p">[</span><span class="s2">"truncation"</span><span class="p">]</span>
+            <span class="p">)</span>
+        <span class="n">significant_value</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"is_significant"</span><span class="p">]</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"cmscan_significant"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">significant_value</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">tool</span> <span class="o">==</span> <span class="s2">"trnascan"</span><span class="p">:</span>
+        <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"rna_gene_biotype"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"biotype"</span><span class="p">])</span>
+        <span class="n">description</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"tRNA-</span><span class="si">{</span><span class="n">feature</span><span class="p">[</span><span class="s1">'isotype'</span><span class="p">]</span><span class="si">!s}</span><span class="s2"> for anticodon </span><span class="si">{</span><span class="n">feature</span><span class="p">[</span><span class="s1">'anticodon'</span><span class="p">]</span><span class="si">!s}</span><span class="s2">"</span>
+        <span class="n">attributes</span><span class="p">[</span><span class="n">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">,</span> <span class="n">caches</span><span class="p">)]</span> <span class="o">=</span> <span class="n">description</span>
+
+    <span class="k">return</span> <span class="n">attributes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ncrna_row</span><span class="p">(</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span>
+    <span class="n">feature</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span>
+    <span class="n">tool</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">seq_region_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">external_db_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DnaAlignFeatureRow</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Map one schema ncRNA object to a row and its feature attributes.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        feature: One validated ncRNA feature object.</span>
+<span class="sd">        tool: Producing tool, used to select hit-name and coordinate rules.</span>
+<span class="sd">        seq_region_id: Database identifier resolved from ``feature["seq_region"]``.</span>
+<span class="sd">        analysis_id: Database identifier for the owning analysis.</span>
+<span class="sd">        external_db_id: Database identifier for the external database, or None if not applicable.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The ``dna_align_feature`` values and serialized attribute values.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the selected hit name exceeds the core column length.</span>
+
+<span class="sd">    """</span>
+    <span class="n">seq_region_start</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_start"</span><span class="p">])</span>
+    <span class="n">seq_region_end</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_end"</span><span class="p">])</span>
+    <span class="n">genomic_length</span> <span class="o">=</span> <span class="p">(</span><span class="n">seq_region_end</span> <span class="o">-</span> <span class="n">seq_region_start</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">hit_start</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">hit_end</span> <span class="o">=</span> <span class="n">genomic_length</span>
+    <span class="n">hit_strand</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">tool</span> <span class="o">==</span> <span class="s2">"cmscan"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"model_start"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">hit_start</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">,</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"model_start"</span><span class="p">))</span>
+            <span class="n">hit_end</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">,</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"model_end"</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"model_strand"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">hit_strand</span> <span class="o">=</span> <span class="n">_normalise_strand</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"model_strand"</span><span class="p">]))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">hit_strand</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">hit_start</span> <span class="o">&gt;</span> <span class="n">hit_end</span> <span class="k">else</span> <span class="mi">1</span>
+
+    <span class="n">cigar_line</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">genomic_length</span><span class="si">}</span><span class="s2">M"</span> <span class="k">if</span> <span class="n">tool</span> <span class="o">==</span> <span class="s2">"trnascan"</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="n">attributes</span> <span class="o">=</span> <span class="n">_get_ncrna_attributes</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">feature</span><span class="p">,</span> <span class="n">tool</span><span class="p">,</span> <span class="n">caches</span><span class="p">)</span>
+
+    <span class="n">row</span><span class="p">:</span> <span class="n">DnaAlignFeatureRow</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"seq_region_id"</span><span class="p">:</span> <span class="n">seq_region_id</span><span class="p">,</span>
+        <span class="s2">"seq_region_start"</span><span class="p">:</span> <span class="n">seq_region_start</span><span class="p">,</span>
+        <span class="s2">"seq_region_end"</span><span class="p">:</span> <span class="n">seq_region_end</span><span class="p">,</span>
+        <span class="s2">"seq_region_strand"</span><span class="p">:</span> <span class="n">_normalise_strand</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_strand"</span><span class="p">])),</span>
+        <span class="s2">"hit_start"</span><span class="p">:</span> <span class="n">hit_start</span><span class="p">,</span>
+        <span class="s2">"hit_end"</span><span class="p">:</span> <span class="n">hit_end</span><span class="p">,</span>
+        <span class="s2">"hit_strand"</span><span class="p">:</span> <span class="n">hit_strand</span><span class="p">,</span>
+        <span class="s2">"hit_name"</span><span class="p">:</span> <span class="n">_ncrna_hit_name</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">tool</span><span class="p">),</span>
+        <span class="s2">"analysis_id"</span><span class="p">:</span> <span class="n">analysis_id</span><span class="p">,</span>
+        <span class="s2">"score"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cast</span><span class="p">(</span><span class="s2">"int | float"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"score"</span><span class="p">]))</span> <span class="k">if</span> <span class="s2">"score"</span> <span class="ow">in</span> <span class="n">feature</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"evalue"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cast</span><span class="p">(</span><span class="s2">"int | float"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"evalue"</span><span class="p">]))</span> <span class="k">if</span> <span class="s2">"evalue"</span> <span class="ow">in</span> <span class="n">feature</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"perc_ident"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"cigar_line"</span><span class="p">:</span> <span class="n">cigar_line</span><span class="p">,</span>
+        <span class="s2">"external_db_id"</span><span class="p">:</span> <span class="n">external_db_id</span><span class="p">,</span>
+        <span class="s2">"hcoverage"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"align_type"</span><span class="p">:</span> <span class="s2">"ensembl"</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">row</span><span class="p">,</span> <span class="n">attributes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_run_date</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse an ISO run date and normalize it to UTC-naive form.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        value: ISO-8601 date or datetime string.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A naive UTC ``datetime`` suitable for the core ``analysis.created`` column.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If ``value`` is not a valid ISO-8601 datetime.</span>
+
+<span class="sd">    """</span>
+    <span class="n">parsed</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">parsed</span><span class="o">.</span><span class="n">tzinfo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">parsed</span>
+    <span class="k">return</span> <span class="n">parsed</span><span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">UTC</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_repeat_row</span><span class="p">(</span>
+    <span class="n">feature</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span>
+    <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">seq_region_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">consensus_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepeatFeatureRow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Map one schema repeat object to a ``repeat_feature`` row.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        feature: One validated repeat feature object.</span>
+<span class="sd">        analysis_id: Database identifier for the owning analysis.</span>
+<span class="sd">        seq_region_id: Database identifier for the feature's sequence region.</span>
+<span class="sd">        consensus_id: Database identifier for the repeat consensus.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Values for one ``repeat_feature`` insert.</span>
+
+<span class="sd">    """</span>
+    <span class="n">row</span><span class="p">:</span> <span class="n">RepeatFeatureRow</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"seq_region_id"</span><span class="p">:</span> <span class="n">seq_region_id</span><span class="p">,</span>
+        <span class="s2">"seq_region_start"</span><span class="p">:</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_start"</span><span class="p">]),</span>
+        <span class="s2">"seq_region_end"</span><span class="p">:</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_end"</span><span class="p">]),</span>
+        <span class="s2">"seq_region_strand"</span><span class="p">:</span> <span class="n">_normalise_strand</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_strand"</span><span class="p">])),</span>
+        <span class="s2">"repeat_start"</span><span class="p">:</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"repeat_start"</span><span class="p">]),</span>
+        <span class="s2">"repeat_end"</span><span class="p">:</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"repeat_end"</span><span class="p">]),</span>
+        <span class="s2">"repeat_consensus_id"</span><span class="p">:</span> <span class="n">consensus_id</span><span class="p">,</span>
+        <span class="s2">"analysis_id"</span><span class="p">:</span> <span class="n">analysis_id</span><span class="p">,</span>
+        <span class="s2">"score"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">cast</span><span class="p">(</span><span class="s2">"int | float"</span><span class="p">,</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"score"</span><span class="p">]))</span> <span class="k">if</span> <span class="s2">"score"</span> <span class="ow">in</span> <span class="n">feature</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="n">row</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_analysis_values</span><span class="p">(</span><span class="n">analysis</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the values persisted in the ``analysis`` table.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        analysis: Validated analysis metadata from the input document.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Core ``analysis`` column values.</span>
+
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"created"</span><span class="p">:</span> <span class="n">_parse_run_date</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">analysis</span><span class="p">[</span><span class="s2">"run_date"</span><span class="p">])),</span>
+        <span class="s2">"logic_name"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">analysis</span><span class="p">[</span><span class="s2">"logic_name"</span><span class="p">]),</span>
+        <span class="s2">"db"</span><span class="p">:</span> <span class="n">analysis</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"db"</span><span class="p">),</span>
+        <span class="s2">"db_version"</span><span class="p">:</span> <span class="n">analysis</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"db_version"</span><span class="p">),</span>
+        <span class="s2">"program"</span><span class="p">:</span> <span class="n">analysis</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"program"</span><span class="p">),</span>
+        <span class="s2">"program_version"</span><span class="p">:</span> <span class="n">analysis</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"program_version"</span><span class="p">),</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="n">analysis</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"program_parameters"</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_delete_repeat_features</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Delete repeat features linked to an analysis.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        analysis_id:  Row ID in core database for the analysis.</span>
+
+<span class="sd">    """</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">delete</span><span class="p">(</span><span class="n">RepeatFeature</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">RepeatFeature</span><span class="o">.</span><span class="n">analysis_id</span> <span class="o">==</span> <span class="n">analysis_id</span><span class="p">))</span>
+
+    <span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+        <span class="n">delete</span><span class="p">(</span><span class="n">RepeatConsensus</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+            <span class="n">RepeatConsensus</span><span class="o">.</span><span class="n">repeat_consensus_id</span><span class="o">.</span><span class="n">not_in</span><span class="p">(</span><span class="n">select</span><span class="p">(</span><span class="n">RepeatFeature</span><span class="o">.</span><span class="n">repeat_consensus_id</span><span class="p">))</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_delete_ncrna_features</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Delete ncRNA features linked to an analysis.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        analysis_id:  Row ID in core database for the analysis.</span>
+
+<span class="sd">    """</span>
+    <span class="n">feature_ids</span> <span class="o">=</span> <span class="n">select</span><span class="p">(</span><span class="n">DnaAlignFeature</span><span class="o">.</span><span class="n">dna_align_feature_id</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+        <span class="n">DnaAlignFeature</span><span class="o">.</span><span class="n">analysis_id</span> <span class="o">==</span> <span class="n">analysis_id</span>
+    <span class="p">)</span>
+
+    <span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+        <span class="n">delete</span><span class="p">(</span><span class="n">DNAAlignFeatureAttrib</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">DNAAlignFeatureAttrib</span><span class="o">.</span><span class="n">dna_align_feature_id</span><span class="o">.</span><span class="n">in_</span><span class="p">(</span><span class="n">feature_ids</span><span class="p">))</span>
+    <span class="p">)</span>
+
+    <span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">delete</span><span class="p">(</span><span class="n">DnaAlignFeature</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">DnaAlignFeature</span><span class="o">.</span><span class="n">analysis_id</span> <span class="o">==</span> <span class="n">analysis_id</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_delete_analysis_and_features</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Delete an analysis and its features from the core database.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        kind: Type of features contained in JSON document, either ``"repeat"`` or ``"ncrna"``.</span>
+
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"repeat"</span><span class="p">:</span>
+        <span class="n">_delete_repeat_features</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">analysis_id</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">_delete_ncrna_features</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">analysis_id</span><span class="p">)</span>
+
+    <span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">delete</span><span class="p">(</span><span class="n">AnalysisDescription</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">AnalysisDescription</span><span class="o">.</span><span class="n">analysis_id</span> <span class="o">==</span> <span class="n">analysis_id</span><span class="p">))</span>
+
+    <span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">delete</span><span class="p">(</span><span class="n">Analysis</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Analysis</span><span class="o">.</span><span class="n">analysis_id</span> <span class="o">==</span> <span class="n">analysis_id</span><span class="p">))</span>
+
+    <span class="n">session</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_or_create_analysis</span><span class="p">(</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">analysis</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">delete_existing</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">prod_url</span><span class="p">:</span> <span class="n">URL</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Create or verify the analysis and its description.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        analysis: Validated analysis metadata from the input document.</span>
+<span class="sd">        kind: Type of features contained in JSON document, either ``"repeat"`` or ``"ncrna"``.</span>
+<span class="sd">        delete_existing: Whether to delete an existing matching analysis and its associated features</span>
+<span class="sd">            from the core database before loading.</span>
+<span class="sd">        prod_url: URL for the production database.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The existing or newly created analysis ID.</span>
+
+<span class="sd">    """</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">_analysis_values</span><span class="p">(</span><span class="n">analysis</span><span class="p">)</span>
+    <span class="n">existing</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">scalar</span><span class="p">(</span><span class="n">select</span><span class="p">(</span><span class="n">Analysis</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Analysis</span><span class="o">.</span><span class="n">logic_name</span> <span class="o">==</span> <span class="n">values</span><span class="p">[</span><span class="s2">"logic_name"</span><span class="p">]))</span>
+    <span class="k">if</span> <span class="n">existing</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">existing_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">existing</span><span class="o">.</span><span class="n">analysis_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">delete_existing</span><span class="p">:</span>
+            <span class="n">_delete_analysis_and_features</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">existing_id</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">existing_id</span>
+
+    <span class="n">prod_analysis_description_values</span> <span class="o">=</span> <span class="n">get_production_analysis_description</span><span class="p">(</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="s2">"logic_name"</span><span class="p">]),</span> <span class="n">prod_url</span>
+    <span class="p">)</span>
+    <span class="n">created</span> <span class="o">=</span> <span class="n">Analysis</span><span class="p">(</span><span class="o">**</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">created</span><span class="p">)</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+        <span class="n">AnalysisDescription</span><span class="p">(</span>
+            <span class="n">analysis_id</span><span class="o">=</span><span class="n">created</span><span class="o">.</span><span class="n">analysis_id</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="n">prod_analysis_description_values</span><span class="p">[</span><span class="s2">"description"</span><span class="p">],</span>
+            <span class="n">display_label</span><span class="o">=</span><span class="n">prod_analysis_description_values</span><span class="p">[</span><span class="s2">"display_label"</span><span class="p">],</span>
+            <span class="n">displayable</span><span class="o">=</span><span class="n">prod_analysis_description_values</span><span class="p">[</span><span class="s2">"displayable"</span><span class="p">],</span>
+            <span class="n">web_data</span><span class="o">=</span><span class="n">prod_analysis_description_values</span><span class="p">[</span><span class="s2">"web_data"</span><span class="p">],</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">created</span><span class="o">.</span><span class="n">analysis_id</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_consensus_values</span><span class="p">(</span><span class="n">consensus</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return values persisted in ``repeat_consensus``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        consensus: Validated repeat consensus object.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Core ``repeat_consensus`` column values.</span>
+
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"repeat_name"</span><span class="p">:</span> <span class="n">consensus</span><span class="p">[</span><span class="s2">"repeat_name"</span><span class="p">],</span>
+        <span class="s2">"repeat_class"</span><span class="p">:</span> <span class="n">consensus</span><span class="p">[</span><span class="s2">"repeat_class"</span><span class="p">],</span>
+        <span class="s2">"repeat_type"</span><span class="p">:</span> <span class="n">consensus</span><span class="p">[</span><span class="s2">"repeat_type"</span><span class="p">],</span>
+        <span class="s2">"repeat_consensus"</span><span class="p">:</span> <span class="n">consensus</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"repeat_consensus"</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_or_create_repeat_consensus_id</span><span class="p">(</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span>
+    <span class="n">consensus</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span>
+    <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Create or retrieve a repeat consesus entry and return its ID.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        consensus: Repeat consensus object containing its input key.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The existing or newly created repeat consensus ID.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If one input key is associated with conflicting data.</span>
+
+<span class="sd">    """</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">consensus</span><span class="p">[</span><span class="s2">"repeat_consensus_key"</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">caches</span><span class="o">.</span><span class="n">consensus_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">caches</span><span class="o">.</span><span class="n">consensus_ids</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+
+    <span class="n">values</span> <span class="o">=</span> <span class="n">_consensus_values</span><span class="p">(</span><span class="n">consensus</span><span class="p">)</span>
+
+    <span class="n">filters</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span>
+            <span class="nb">getattr</span><span class="p">(</span><span class="n">RepeatConsensus</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span><span class="o">.</span><span class="n">is_</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">RepeatConsensus</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span> <span class="o">==</span> <span class="n">value</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">]</span>
+    <span class="n">existing</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">scalar</span><span class="p">(</span><span class="n">select</span><span class="p">(</span><span class="n">RepeatConsensus</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">*</span><span class="n">filters</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">existing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">existing</span> <span class="o">=</span> <span class="n">RepeatConsensus</span><span class="p">(</span><span class="o">**</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">existing</span><span class="p">)</span>
+        <span class="n">session</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+
+    <span class="n">consensus_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">existing</span><span class="o">.</span><span class="n">repeat_consensus_id</span><span class="p">)</span>
+    <span class="n">caches</span><span class="o">.</span><span class="n">consensus_ids</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">consensus_id</span>
+
+    <span class="k">return</span> <span class="n">consensus_id</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_seq_region_id</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Resolve and cache one exact sequence-region name to its database ID.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        name: Sequence region name.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The unique matching sequence-region ID.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If no unique sequence region matches ``name``.</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">caches</span><span class="o">.</span><span class="n">seq_region_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">caches</span><span class="o">.</span><span class="n">seq_region_ids</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">scalars</span><span class="p">(</span><span class="n">select</span><span class="p">(</span><span class="n">SeqRegion</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">SeqRegion</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sequence region not found: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sequence region name is ambiguous: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">seq_region_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">seq_region_id</span><span class="p">)</span>
+    <span class="n">caches</span><span class="o">.</span><span class="n">seq_region_ids</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">seq_region_id</span>
+    <span class="k">return</span> <span class="n">seq_region_id</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_external_db_id</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">db_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Resolve and cache one exact external database name to its database ID.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        db_name: External database name.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The unique matching external database ID.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If no unique external database matches ``name``.</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">caches</span><span class="o">.</span><span class="n">external_db_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">db_name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">caches</span><span class="o">.</span><span class="n">external_db_ids</span><span class="p">[</span><span class="n">db_name</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">scalars</span><span class="p">(</span><span class="n">select</span><span class="p">(</span><span class="n">ExternalDb</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ExternalDb</span><span class="o">.</span><span class="n">db_name</span> <span class="o">==</span> <span class="n">db_name</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"External database not found: </span><span class="si">{</span><span class="n">db_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"External database name is ambiguous: </span><span class="si">{</span><span class="n">db_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">external_db_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">external_db_id</span><span class="p">)</span>
+    <span class="n">caches</span><span class="o">.</span><span class="n">external_db_ids</span><span class="p">[</span><span class="n">db_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">external_db_id</span>
+    <span class="k">return</span> <span class="n">external_db_id</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_attrib_type_id</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Resolve and cache one exact attribute type code to its database ID.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        code: Attribute type code.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The unique matching attribute type ID.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If no unique attribute type matches ``code``.</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">caches</span><span class="o">.</span><span class="n">attrib_type_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">code</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">caches</span><span class="o">.</span><span class="n">attrib_type_ids</span><span class="p">[</span><span class="n">code</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">scalars</span><span class="p">(</span><span class="n">select</span><span class="p">(</span><span class="n">AttribType</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">AttribType</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="n">code</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Attribute type not found: </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Attribute type code is ambiguous: </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">attrib_type_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">attrib_type_id</span><span class="p">)</span>
+    <span class="n">caches</span><span class="o">.</span><span class="n">attrib_type_ids</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">=</span> <span class="n">attrib_type_id</span>
+    <span class="k">return</span> <span class="n">attrib_type_id</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_insert_repeat_feature</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Insert one repeat feature from the source document.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        values: ``repeat_feature`` column values.</span>
+
+<span class="sd">    """</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">RepeatFeature</span><span class="p">(</span><span class="o">**</span><span class="n">values</span><span class="p">))</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_insert_ncrna_feature</span><span class="p">(</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="n">attributes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Insert one ncRNA alignment and its source attributes.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        values: ``dna_align_feature`` column values.</span>
+<span class="sd">        attributes: Attribute type ID/value pairs to store with the feature.</span>
+
+<span class="sd">    """</span>
+    <span class="n">feature</span> <span class="o">=</span> <span class="n">DnaAlignFeature</span><span class="p">(</span><span class="o">**</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">feature</span><span class="p">)</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">attrib_type_id</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+            <span class="n">DNAAlignFeatureAttrib</span><span class="p">(</span>
+                <span class="n">dna_align_feature_id</span><span class="o">=</span><span class="n">feature</span><span class="o">.</span><span class="n">dna_align_feature_id</span><span class="p">,</span>
+                <span class="n">attrib_type_id</span><span class="o">=</span><span class="n">attrib_type_id</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_iter_items</span><span class="p">(</span><span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Yield objects from one top-level JSON array without retaining the array.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        input_path: Input JSON path.</span>
+<span class="sd">        prefix: Top-level array name to stream.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        One decoded array item at a time.</span>
+
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">input_path</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">input_handle</span><span class="p">:</span>
+        <span class="k">yield from</span> <span class="n">ijson</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="n">input_handle</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">.item"</span><span class="p">,</span> <span class="n">use_float</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_value</span><span class="p">(</span><span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read one small top-level JSON value from a streaming parser.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        input_path: Input JSON path.</span>
+<span class="sd">        prefix: Top-level value name to read.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The decoded value.</span>
+
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">input_path</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">input_handle</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="n">ijson</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="n">input_handle</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">use_float</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_document_kind</span><span class="p">(</span><span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return whether a document contains repeat or ncRNA features.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        input_path: Input JSON path.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``"repeat"`` or ``"ncrna"``.</span>
+
+<span class="sd">    """</span>
+    <span class="n">feature_keys</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">input_path</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">input_handle</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ijson</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">input_handle</span><span class="p">,</span> <span class="n">use_float</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">prefix</span> <span class="o">==</span> <span class="s2">""</span> <span class="ow">and</span> <span class="n">event</span> <span class="o">==</span> <span class="s2">"map_key"</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"repeat_features"</span><span class="p">,</span> <span class="s2">"ncrna_features"</span><span class="p">}:</span>
+                <span class="n">feature_keys</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s2">"repeat"</span> <span class="k">if</span> <span class="s2">"repeat_features"</span> <span class="ow">in</span> <span class="n">feature_keys</span> <span class="k">else</span> <span class="s2">"ncrna"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_repeat_consensus_id</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Retrieve a repeat consensus ID from the cache.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        key: Input repeat consensus key.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The corresponding core repeat consensus ID.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If ``key`` has not been loaded.</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">caches</span><span class="o">.</span><span class="n">consensus_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Repeat consensus key not found: </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">caches</span><span class="o">.</span><span class="n">consensus_ids</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_iter_repeat_rows</span><span class="p">(</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span>
+    <span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Yield mapped repeat rows while resolving their consensus IDs.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        input_path: Input JSON path.</span>
+<span class="sd">        analysis_id: Database identifier for the owning analysis.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        Repeat feature values paired with ``None`` attribute values.</span>
+
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">_iter_items</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="s2">"repeat_features"</span><span class="p">):</span>
+        <span class="n">seq_region_id</span> <span class="o">=</span> <span class="n">_resolve_seq_region_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region"</span><span class="p">]),</span> <span class="n">caches</span><span class="p">)</span>
+        <span class="n">consensus_key</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"repeat_consensus"</span><span class="p">)</span>
+        <span class="n">consensus_id</span> <span class="o">=</span> <span class="n">_get_repeat_consensus_id</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">consensus_key</span><span class="p">),</span> <span class="n">caches</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">_repeat_row</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">analysis_id</span><span class="p">,</span> <span class="n">seq_region_id</span><span class="p">,</span> <span class="n">consensus_id</span><span class="p">),</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_iter_ncrna_rows</span><span class="p">(</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span>
+    <span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">tool</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">analysis_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">caches</span><span class="p">:</span> <span class="n">FeatureLoadCaches</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">"""Yield mapped ncRNA rows and their attribute values.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Active core database session.</span>
+<span class="sd">        input_path: Input JSON path.</span>
+<span class="sd">        tool: Producing ncRNA tool.</span>
+<span class="sd">        analysis_id: Database identifier for the owning analysis.</span>
+<span class="sd">        caches: Per-load caches of database IDs.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        Alignment values paired with their attribute code/value pairs.</span>
+
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">_iter_items</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="s2">"ncrna_features"</span><span class="p">):</span>
+        <span class="n">seq_region_id</span> <span class="o">=</span> <span class="n">_resolve_seq_region_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region"</span><span class="p">]),</span> <span class="n">caches</span><span class="p">)</span>
+        <span class="n">external_db_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="n">external_db_name</span> <span class="o">=</span> <span class="n">TOOL_EXTERNAL_DB_MAP</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tool</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">external_db_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">external_db_id</span> <span class="o">=</span> <span class="n">_resolve_external_db_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">external_db_name</span><span class="p">,</span> <span class="n">caches</span><span class="p">)</span>
+
+        <span class="n">values</span><span class="p">,</span> <span class="n">attributes</span> <span class="o">=</span> <span class="n">_ncrna_row</span><span class="p">(</span>
+            <span class="n">session</span><span class="p">,</span>
+            <span class="n">feature</span><span class="p">,</span>
+            <span class="n">tool</span><span class="p">,</span>
+            <span class="n">seq_region_id</span><span class="o">=</span><span class="n">seq_region_id</span><span class="p">,</span>
+            <span class="n">analysis_id</span><span class="o">=</span><span class="n">analysis_id</span><span class="p">,</span>
+            <span class="n">external_db_id</span><span class="o">=</span><span class="n">external_db_id</span><span class="p">,</span>
+            <span class="n">caches</span><span class="o">=</span><span class="n">caches</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">yield</span> <span class="n">values</span><span class="p">,</span> <span class="n">attributes</span>
+
+
+<div class="viewcode-block" id="load_features">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.load.html#ensembl.io.genomio.features.load.core_load.load_features">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_features</span><span class="p">(</span>
+    <span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">core_url</span><span class="p">:</span> <span class="n">URL</span><span class="p">,</span>
+    <span class="n">prod_url</span><span class="p">:</span> <span class="n">URL</span><span class="p">,</span>
+    <span class="n">delete_existing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">skip_validation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Stream source-of-truth feature rows into an Ensembl core database.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        input_path: JSON document conforming to ``load_features.json``.</span>
+<span class="sd">        core_url: SQLAlchemy URL for the target MySQL core database.</span>
+<span class="sd">        prod_url: SQLAlchemy URL for the production database.</span>
+<span class="sd">        delete_existing: Whether to delete an existing matching analysis and its associated features</span>
+<span class="sd">            from the core database before loading.</span>
+<span class="sd">        skip_validation: Whether to skip validation of a document already validated by the caller.</span>
+<span class="sd">        batch_size: Number of input features between explicit commits.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the batch size is not positive.</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">batch_size</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"batch_size must be positive"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">skip_validation</span><span class="p">:</span>
+        <span class="n">schema_validator</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="s2">"load_features"</span><span class="p">)</span>
+
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">_document_kind</span><span class="p">(</span><span class="n">input_path</span><span class="p">)</span>
+    <span class="n">analysis</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Mapping[str, JsonValue]"</span><span class="p">,</span> <span class="n">_read_value</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="s2">"analysis"</span><span class="p">))</span>
+    <span class="n">tool</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"ncrna"</span><span class="p">:</span>
+        <span class="n">tool</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"str"</span><span class="p">,</span> <span class="n">_read_value</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="s2">"ncrna_tool"</span><span class="p">))</span>
+
+    <span class="n">database</span> <span class="o">=</span> <span class="n">DBConnection</span><span class="p">(</span><span class="n">core_url</span><span class="p">,</span> <span class="n">reflect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">database</span><span class="o">.</span><span class="n">session_scope</span><span class="p">()</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+        <span class="n">caches</span> <span class="o">=</span> <span class="n">FeatureLoadCaches</span><span class="p">()</span>
+
+        <span class="n">analysis_id</span> <span class="o">=</span> <span class="n">_get_or_create_analysis</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">analysis</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">delete_existing</span><span class="p">,</span> <span class="n">prod_url</span><span class="p">)</span>
+        <span class="n">rows</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"repeat"</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">consensus</span> <span class="ow">in</span> <span class="n">_iter_items</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="s2">"repeat_consensus"</span><span class="p">):</span>
+                <span class="n">_get_or_create_repeat_consensus_id</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">consensus</span><span class="p">,</span> <span class="n">caches</span><span class="p">)</span>
+
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">_iter_repeat_rows</span><span class="p">(</span>
+                <span class="n">session</span><span class="o">=</span><span class="n">session</span><span class="p">,</span>
+                <span class="n">input_path</span><span class="o">=</span><span class="n">input_path</span><span class="p">,</span>
+                <span class="n">analysis_id</span><span class="o">=</span><span class="n">analysis_id</span><span class="p">,</span>
+                <span class="n">caches</span><span class="o">=</span><span class="n">caches</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">_iter_ncrna_rows</span><span class="p">(</span>
+                <span class="n">session</span><span class="o">=</span><span class="n">session</span><span class="p">,</span>
+                <span class="n">input_path</span><span class="o">=</span><span class="n">input_path</span><span class="p">,</span>
+                <span class="n">tool</span><span class="o">=</span><span class="n">tool</span><span class="p">,</span>
+                <span class="n">analysis_id</span><span class="o">=</span><span class="n">analysis_id</span><span class="p">,</span>
+                <span class="n">caches</span><span class="o">=</span><span class="n">caches</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">feature_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">values</span><span class="p">,</span> <span class="n">attributes</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">attributes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">_insert_repeat_feature</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">_insert_ncrna_feature</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">attributes</span><span class="p">)</span>
+            <span class="n">feature_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">feature_count</span> <span class="o">%</span> <span class="n">batch_size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">session</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">feature_count</span> <span class="o">%</span> <span class="n">batch_size</span> <span class="ow">or</span> <span class="n">feature_count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">session</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">password_warning</span><span class="p">(</span><span class="n">parameter</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">env_var</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Generate help string warning about passing passwords via the command line.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        parameter: Name of the optional command line parameter for supplying password.</span>
+<span class="sd">        env_var: Name of the environmental variable used as the default value.</span>
+
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="s2">"Passing passwords via the command line is unsafe and should be avoided. The value for "</span>
+        <span class="sa">f</span><span class="s2">"--</span><span class="si">{</span><span class="n">parameter</span><span class="si">}</span><span class="s2"> will default to the environmental variable </span><span class="si">{</span><span class="n">env_var</span><span class="si">}</span><span class="s2">, or None if "</span>
+        <span class="s2">"this is not set."</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="parse_args">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.load.html#ensembl.io.genomio.features.load.core_load.parse_args">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse CLI arguments using required command-line database values.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        argv: Optional argument list; defaults to the process command line.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Parsed command-line options, including the constructed database URL.</span>
+
+<span class="sd">    """</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Load GenomIO features into an Ensembl core database."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span><span class="s2">"--input-file"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"load_features JSON document."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--skip-validation"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Skip JSON schema validation."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--delete-existing"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Delete all existing entries in the core database for the submitted analysis."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_numeric_argument</span><span class="p">(</span>
+        <span class="s2">"--batch-size"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">min_value</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Number of features to commit per batch."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_server_arguments</span><span class="p">(</span>
+        <span class="n">prefix</span><span class="o">=</span><span class="s2">"core-"</span><span class="p">,</span>
+        <span class="n">include_database</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Core database connection for loading features. "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">password_warning</span><span class="p">(</span><span class="s1">'core-password'</span><span class="p">,</span><span class="w"> </span><span class="s1">'CORE_DB_PASSWORD'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_server_arguments</span><span class="p">(</span>
+        <span class="n">prefix</span><span class="o">=</span><span class="s2">"prod-"</span><span class="p">,</span>
+        <span class="n">include_database</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Production database connection for retrieving analysis metadata. "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">password_warning</span><span class="p">(</span><span class="s1">'prod-password'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PROD_DB_PASSWORD'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--version"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"version"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">ensembl</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">genomio</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_log_arguments</span><span class="p">()</span>
+
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span>
+        <span class="n">argv</span><span class="p">,</span>
+        <span class="n">namespace</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">(</span>
+            <span class="n">core_password</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"CORE_DB_PASSWORD"</span><span class="p">),</span>
+            <span class="n">prod_password</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"PROD_DB_PASSWORD"</span><span class="p">),</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">init_logging_with_args</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">args</span></div>
+
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../../../../../../reference/ensembl.io.genomio.features.load.html#ensembl.io.genomio.features.load.core_load.main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run the features loader CLI.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        argv: Optional list of command-line arguments; defaults to the process command line.</span>
+
+<span class="sd">    """</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Loading features into </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">core_url</span><span class="o">.</span><span class="n">render_as_string</span><span class="p">(</span><span class="n">hide_password</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">load_features</span><span class="p">(</span>
+            <span class="n">args</span><span class="o">.</span><span class="n">input_file</span><span class="p">,</span>
+            <span class="n">core_url</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">core_url</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">drivername</span><span class="o">=</span><span class="s2">"mysql+mysqlconnector"</span><span class="p">),</span>
+            <span class="n">prod_url</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">prod_url</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">drivername</span><span class="o">=</span><span class="s2">"mysql+mysqlconnector"</span><span class="p">),</span>
+            <span class="n">skip_validation</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">skip_validation</span><span class="p">,</span>
+            <span class="n">delete_existing</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">delete_existing</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error occurred while loading features from </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">input_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

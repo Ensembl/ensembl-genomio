@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ensembl.io.genomio.gff3.simplifier &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../../../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ensembl/io/genomio/gff3/simplifier';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../../../../../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../../../../../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../_static/language_data.js"></script>
+    <script src="../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.gff3.simplifier</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ensembl.io.genomio.gff3.simplifier</h1><div class="highlight"><pre>
+<span></span><span class="c1"># See the NOTICE file distributed with this work for additional information</span>
+<span class="c1"># regarding copyright ownership.</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="sd">"""Standardize the gene model representation of a GFF3 file, and extract the functional annotation."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"GFFSimplifier"</span><span class="p">,</span>
+    <span class="s2">"Records"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_file</span><span class="p">,</span> <span class="n">files</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">BCBio</span><span class="w"> </span><span class="kn">import</span> <span class="n">GFF</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Bio.SeqRecord</span><span class="w"> </span><span class="kn">import</span> <span class="n">SeqRecord</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ensembl.io.genomio.data.gff3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.utils.json_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.extract_annotation</span><span class="w"> </span><span class="kn">import</span> <span class="n">FunctionalAnnotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.id_allocator</span><span class="w"> </span><span class="kn">import</span> <span class="n">StableIDAllocator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.restructure</span><span class="w"> </span><span class="kn">import</span> <span class="n">restructure_gene</span><span class="p">,</span> <span class="n">remove_cds_from_pseudogene</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeneSegmentError</span><span class="p">,</span> <span class="n">GFFParserError</span><span class="p">,</span> <span class="n">IgnoredFeatureError</span><span class="p">,</span> <span class="n">UnsupportedFeatureError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">GFFSeqFeature</span>
+
+
+<div class="viewcode-block" id="Records">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.Records">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Records</span><span class="p">(</span><span class="nb">list</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""List of GFF3 SeqRecords."""</span>
+
+<div class="viewcode-block" id="Records.from_gff">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.Records.from_gff">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_gff</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">in_gff_path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">excluded</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load records from a GFF3 file.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            in_gff_path: Input GFF3 file path.</span>
+<span class="sd">            excluded: Record IDs to not load from the GFF3 file.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">excluded</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">excluded</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">in_gff_path</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">in_gff_fh</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">GFF</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">in_gff_fh</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">excluded</span><span class="p">:</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skip seq_region </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> - in exclusion list"</span><span class="p">)</span>
+                    <span class="k">continue</span>
+                <span class="n">clean_record</span> <span class="o">=</span> <span class="n">SeqRecord</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">seq</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+                <span class="n">clean_record</span><span class="o">.</span><span class="n">features</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">features</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">clean_record</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Records.to_gff">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.Records.to_gff">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_gff</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">out_gff_path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write the current list of records in a GFF3 file.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            out_gff_path: Path to GFF3 file where to write the records.</span>
+
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">out_gff_path</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">out_gff_fh</span><span class="p">:</span>
+            <span class="n">GFF</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">out_gff_fh</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="GFFSimplifier">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GFFSimplifier</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse a GGF3 file and output a cleaned up GFF3 + annotation json file.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        GFFParserError: If an error cannot be automatically fixed.</span>
+
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">genome_path</span><span class="p">:</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">skip_unrecognized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">allow_pseudogene_with_cds</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create an object that simplifies `SeqFeature` objects.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            genome_path: Genome metadata file.</span>
+<span class="sd">            skip_unrecognized: Do not include unknown biotypes instead of raising an exception.</span>
+<span class="sd">            allow_pseudogene_with_cds: Keep CDSs under pseudogenes that have them. Delete them otherwise.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            GFFParserError: If a biotype is unknown and `skip_unrecognized` is False.</span>
+
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skip_unrecognized</span> <span class="o">=</span> <span class="n">skip_unrecognized</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">allow_pseudogene_with_cds</span> <span class="o">=</span> <span class="n">allow_pseudogene_with_cds</span>
+
+        <span class="c1"># Load biotypes</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">files</span><span class="p">(</span><span class="n">ensembl</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">genomio</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">gff3</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"biotypes.json"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">as_file</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="k">as</span> <span class="n">biotypes_json</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_biotypes</span> <span class="o">=</span> <span class="n">get_json</span><span class="p">(</span><span class="n">biotypes_json</span><span class="p">)</span>
+
+        <span class="c1"># Load genome metadata</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">genome</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">genome_path</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">genome_path</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">genome_fh</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">genome</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">genome_fh</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">refseq</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">genome</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">genome</span><span class="p">[</span><span class="s2">"assembly"</span><span class="p">][</span><span class="s2">"accession"</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"GCF"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">refseq</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># Other preparations</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span> <span class="o">=</span> <span class="n">StableIDAllocator</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">set_prefix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">genome</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exclude_seq_regions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fail_types</span><span class="p">:</span> <span class="nb">set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+        <span class="c1"># Init the actual data we will store</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span> <span class="o">=</span> <span class="n">Records</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span> <span class="o">=</span> <span class="n">FunctionalAnnotations</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_provider_name</span><span class="p">())</span>
+
+<div class="viewcode-block" id="GFFSimplifier.get_provider_name">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.get_provider_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_provider_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the provider name for this genome.</span>
+
+<span class="sd">        If this information is not available, will try to infer it from the assembly accession. Will</span>
+<span class="sd">        return "GenBank" otherwise.</span>
+<span class="sd">        """</span>
+        <span class="n">provider_name</span> <span class="o">=</span> <span class="s2">"GenBank"</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">genome</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">provider_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">genome</span><span class="p">[</span><span class="s2">"assembly"</span><span class="p">][</span><span class="s2">"provider_name"</span><span class="p">]</span>
+            <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">genome</span><span class="p">[</span><span class="s2">"assembly"</span><span class="p">][</span><span class="s2">"accession"</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"GCF"</span><span class="p">):</span>
+                    <span class="n">provider_name</span> <span class="o">=</span> <span class="s2">"RefSeq"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No genome file, using the default provider_name: </span><span class="si">{</span><span class="n">provider_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">provider_name</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.simpler_gff3">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.simpler_gff3">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">simpler_gff3</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">in_gff_path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load a GFF3 from INSDC and rewrites it in a simpler version.</span>
+
+<span class="sd">        Also writes a functional annotation file.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">from_gff</span><span class="p">(</span><span class="n">in_gff_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">exclude_seq_regions</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">:</span>
+            <span class="n">cleaned_features</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">features</span><span class="p">:</span>
+                <span class="n">split_genes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize_mirna</span><span class="p">(</span><span class="n">feature</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">split_genes</span><span class="p">:</span>
+                    <span class="n">cleaned_features</span> <span class="o">+=</span> <span class="n">split_genes</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">clean_feature</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">simpler_gff3_feature</span><span class="p">(</span><span class="n">feature</span><span class="p">)</span>
+                        <span class="n">cleaned_features</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">clean_feature</span><span class="p">)</span>
+                    <span class="k">except</span> <span class="p">(</span><span class="n">UnsupportedFeatureError</span><span class="p">,</span> <span class="n">IgnoredFeatureError</span><span class="p">)</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+                        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">features</span> <span class="o">=</span> <span class="n">cleaned_features</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fail_types</span><span class="p">:</span>
+            <span class="n">fail_errors</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">   "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fail_types</span><span class="p">))</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unrecognized types found:</span><span class="se">\n</span><span class="s2">   </span><span class="si">{</span><span class="n">fail_errors</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">skip_unrecognized</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">GFFParserError</span><span class="p">(</span><span class="s2">"Unrecognized types found, abort"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.simpler_gff3_feature">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.simpler_gff3_feature">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">simpler_gff3_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create a simpler version of a GFF3 feature.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IgnoredFeatureError: If the feature type is ignored.</span>
+<span class="sd">            UnsupportedFeatureError: If the feature type is not supported.</span>
+
+<span class="sd">        """</span>
+        <span class="c1"># Special cases</span>
+        <span class="n">non_gene</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize_non_gene</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">non_gene</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">non_gene</span>
+        <span class="k">if</span> <span class="n">gene</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_biotypes</span><span class="p">[</span><span class="s2">"gene"</span><span class="p">][</span><span class="s2">"ignored"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="n">IgnoredFeatureError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ignored type </span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Synonym</span>
+        <span class="k">if</span> <span class="n">gene</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"protein_coding_gene"</span><span class="p">:</span>
+            <span class="n">gene</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s2">"gene"</span>
+
+        <span class="c1"># Lone sub-gene features, create a gene</span>
+        <span class="n">gene</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_gene_for_lone_transcript</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+        <span class="n">gene</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_gene_for_lone_cds</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+
+        <span class="c1"># What to do with unsupported gene types</span>
+        <span class="k">if</span> <span class="n">gene</span><span class="o">.</span><span class="n">type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_biotypes</span><span class="p">[</span><span class="s2">"gene"</span><span class="p">][</span><span class="s2">"supported"</span><span class="p">]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail_types</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gene=</span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">UnsupportedFeatureError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported type </span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Normalize and store</span>
+        <span class="n">gene</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize_gene</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span><span class="o">.</span><span class="n">store_gene</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">clean_gene</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.create_gene_for_lone_transcript">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.create_gene_for_lone_transcript">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_gene_for_lone_transcript</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feat</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a gene for lone transcripts: 'gene' for tRNA/rRNA/mRNA, and 'ncRNA_gene' for all others.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            feat: The transcript for which we want to create a gene.</span>
+
+<span class="sd">        """</span>
+        <span class="n">transcript_types</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_biotypes</span><span class="p">[</span><span class="s2">"transcript"</span><span class="p">][</span><span class="s2">"supported"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">transcript_types</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">feat</span>
+
+        <span class="n">new_type</span> <span class="o">=</span> <span class="s2">"ncRNA_gene"</span>
+        <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tRNA"</span><span class="p">,</span> <span class="s2">"rRNA"</span><span class="p">,</span> <span class="s2">"mRNA"</span><span class="p">):</span>
+            <span class="n">new_type</span> <span class="o">=</span> <span class="s2">"gene"</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Put the transcript </span><span class="si">{</span><span class="n">feat</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> in a </span><span class="si">{</span><span class="n">new_type</span><span class="si">}</span><span class="s2"> parent feature"</span><span class="p">)</span>
+        <span class="n">new_gene</span> <span class="o">=</span> <span class="n">GFFSeqFeature</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">location</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">new_type</span><span class="p">)</span>
+        <span class="n">new_gene</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span>
+        <span class="n">new_gene</span><span class="o">.</span><span class="n">sub_features</span> <span class="o">=</span> <span class="p">[</span><span class="n">feat</span><span class="p">]</span>
+
+        <span class="c1"># Use the transcript ID for the gene, and generate a sub ID for the transcript</span>
+        <span class="n">new_gene</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">id</span>
+        <span class="n">new_gene</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_gene</span><span class="o">.</span><span class="n">id</span>
+        <span class="n">feat</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">generate_transcript_id</span><span class="p">(</span><span class="n">new_gene</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">id</span>
+
+        <span class="c1"># Remove the exon/CDS parent so it is properly updated</span>
+        <span class="k">for</span> <span class="n">subfeat</span> <span class="ow">in</span> <span class="n">feat</span><span class="o">.</span><span class="n">sub_features</span><span class="p">:</span>
+            <span class="k">del</span> <span class="n">subfeat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"Parent"</span><span class="p">]</span>
+
+        <span class="c1"># Check if it's a pseudogene</span>
+        <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"mRNA"</span><span class="p">:</span>
+            <span class="n">is_pseudo</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">for</span> <span class="n">subfeat</span> <span class="ow">in</span> <span class="n">feat</span><span class="o">.</span><span class="n">sub_features</span><span class="p">:</span>
+                <span class="n">pseudo_qual</span> <span class="o">=</span> <span class="n">subfeat</span><span class="o">.</span><span class="n">qualifiers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pseudo"</span><span class="p">,</span> <span class="p">[</span><span class="s2">""</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">subfeat</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"CDS"</span> <span class="ow">and</span> <span class="n">pseudo_qual</span> <span class="o">==</span> <span class="s2">"true"</span><span class="p">:</span>
+                    <span class="n">is_pseudo</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">del</span> <span class="n">subfeat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"pseudo"</span><span class="p">]</span>
+                    <span class="k">break</span>
+            <span class="k">if</span> <span class="n">is_pseudo</span><span class="p">:</span>
+                <span class="n">new_gene</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s2">"pseudogene"</span>
+
+        <span class="k">return</span> <span class="n">new_gene</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.create_gene_for_lone_cds">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.create_gene_for_lone_cds">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_gene_for_lone_cds</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feat</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a gene created for a lone CDS.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            feat: The CDS for which we want to create a gene.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="o">!=</span> <span class="s2">"CDS"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">feat</span>
+
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Put the lone CDS in gene-mRNA parent features for </span><span class="si">{</span><span class="n">feat</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Create a transcript, add the CDS</span>
+        <span class="n">transcript</span> <span class="o">=</span> <span class="n">GFFSeqFeature</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">location</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"mRNA"</span><span class="p">)</span>
+        <span class="n">transcript</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span>
+        <span class="n">transcript</span><span class="o">.</span><span class="n">sub_features</span> <span class="o">=</span> <span class="p">[</span><span class="n">feat</span><span class="p">]</span>
+
+        <span class="c1"># Add an exon too</span>
+        <span class="n">exon</span> <span class="o">=</span> <span class="n">GFFSeqFeature</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">location</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"exon"</span><span class="p">)</span>
+        <span class="n">exon</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span>
+        <span class="n">transcript</span><span class="o">.</span><span class="n">sub_features</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">exon</span><span class="p">)</span>
+
+        <span class="c1"># Create a gene, add the transcript</span>
+        <span class="n">gene_type</span> <span class="o">=</span> <span class="s2">"gene"</span>
+        <span class="k">if</span> <span class="p">(</span><span class="s2">"pseudo"</span> <span class="ow">in</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"pseudo"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"true"</span><span class="p">):</span>
+            <span class="n">gene_type</span> <span class="o">=</span> <span class="s2">"pseudogene"</span>
+            <span class="k">del</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"pseudo"</span><span class="p">]</span>
+        <span class="n">new_gene</span> <span class="o">=</span> <span class="n">GFFSeqFeature</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">location</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">gene_type</span><span class="p">)</span>
+        <span class="n">new_gene</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span>
+        <span class="n">new_gene</span><span class="o">.</span><span class="n">sub_features</span> <span class="o">=</span> <span class="p">[</span><span class="n">transcript</span><span class="p">]</span>
+        <span class="n">new_gene</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">generate_gene_id</span><span class="p">()</span>
+        <span class="n">new_gene</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_gene</span><span class="o">.</span><span class="n">id</span>
+        <span class="n">transcript</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">generate_transcript_id</span><span class="p">(</span><span class="n">new_gene</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">transcript</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">transcript</span><span class="o">.</span><span class="n">id</span>
+
+        <span class="k">return</span> <span class="n">new_gene</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.normalize_non_gene">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_non_gene">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">normalize_non_gene</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feat</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a normalised "non-gene" or `None` if not applicable.</span>
+
+<span class="sd">        Only transposable elements supported at the moment.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            feat: Feature to normalise.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            NotImplementedError: If the feature is a not supported non-gene.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_biotypes</span><span class="p">[</span><span class="s2">"non_gene"</span><span class="p">][</span><span class="s2">"supported"</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"mobile_genetic_element"</span><span class="p">,</span> <span class="s2">"transposable_element"</span><span class="p">):</span>
+            <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s2">"transposable_element"</span>
+            <span class="n">feat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalize_mobile_genetic_element</span><span class="p">(</span><span class="n">feat</span><span class="p">)</span>
+            <span class="c1"># Generate ID if needed</span>
+            <span class="n">feat</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">normalize_gene_id</span><span class="p">(</span><span class="n">feat</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">refseq</span><span class="p">)</span>
+            <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">id</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">feat</span><span class="p">,</span> <span class="s2">"transposable_element"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">clean_gene</span><span class="p">(</span><span class="n">feat</span><span class="p">)</span>
+        <span class="c1"># This is a failsafe in case you add supported non-genes</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported non-gene: </span><span class="si">{</span><span class="n">feat</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">feat</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize_mobile_genetic_element</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feat</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Normalize a mobile element if it has a mobile_element_type field."""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">mobile_element_type</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"mobile_element_type"</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"No 'mobile_element_type' tag found"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">feat</span>
+
+        <span class="c1"># Get the type (and name) from the attrib</span>
+        <span class="n">element_type</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">element_name</span> <span class="o">=</span> <span class="n">mobile_element_type</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+        <span class="n">description</span> <span class="o">=</span> <span class="n">element_type</span>
+        <span class="k">if</span> <span class="n">element_name</span><span class="p">:</span>
+            <span class="n">description</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" (</span><span class="si">{</span><span class="n">element_name</span><span class="si">}</span><span class="s2">)"</span>
+
+        <span class="c1"># Keep the metadata in the description if the type is known</span>
+        <span class="k">if</span> <span class="n">element_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"transposon"</span><span class="p">,</span> <span class="s2">"retrotransposon"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"product"</span><span class="p">):</span>
+                <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"product"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">description</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">feat</span>
+        <span class="k">raise</span> <span class="n">GFFParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'mobile_element_type' is not a transposon: </span><span class="si">{</span><span class="n">element_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="GFFSimplifier.clean_gene">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.clean_gene">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean_gene</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the same gene without qualifiers unrelated to the gene structure."""</span>
+        <span class="n">old_gene_qualifiers</span> <span class="o">=</span> <span class="n">gene</span><span class="o">.</span><span class="n">qualifiers</span>
+        <span class="n">gene</span><span class="o">.</span><span class="n">qualifiers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ID"</span><span class="p">:</span> <span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">:</span> <span class="n">old_gene_qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]}</span>
+        <span class="k">for</span> <span class="n">transcript</span> <span class="ow">in</span> <span class="n">gene</span><span class="o">.</span><span class="n">sub_features</span><span class="p">:</span>
+            <span class="c1"># Replace qualifiers</span>
+            <span class="n">old_transcript_qualifiers</span> <span class="o">=</span> <span class="n">transcript</span><span class="o">.</span><span class="n">qualifiers</span>
+            <span class="n">transcript</span><span class="o">.</span><span class="n">qualifiers</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"ID"</span><span class="p">:</span> <span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                <span class="s2">"Parent"</span><span class="p">:</span> <span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                <span class="s2">"source"</span><span class="p">:</span> <span class="n">old_transcript_qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span>
+            <span class="p">}</span>
+
+            <span class="k">for</span> <span class="n">feat</span> <span class="ow">in</span> <span class="n">transcript</span><span class="o">.</span><span class="n">sub_features</span><span class="p">:</span>
+                <span class="n">old_qualifiers</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span>
+                <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="s2">"ID"</span><span class="p">:</span> <span class="n">feat</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                    <span class="s2">"Parent"</span><span class="p">:</span> <span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                    <span class="s2">"source"</span><span class="p">:</span> <span class="n">old_qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span>
+                <span class="p">}</span>
+                <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"CDS"</span><span class="p">:</span>
+                    <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"phase"</span><span class="p">]</span> <span class="o">=</span> <span class="n">old_qualifiers</span><span class="p">[</span><span class="s2">"phase"</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">gene</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.normalize_gene">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_gene">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">normalize_gene</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a normalized gene structure, separate from the functional elements.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            gene: Gene object to normalize.</span>
+<span class="sd">            functional_annotation: List of feature annotations (appended by this method).</span>
+
+<span class="sd">        """</span>
+        <span class="n">gene</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">normalize_gene_id</span><span class="p">(</span><span class="n">gene</span><span class="p">,</span> <span class="n">refseq</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">refseq</span><span class="p">)</span>
+        <span class="n">restructure_gene</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">normalize_transcripts</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">normalize_pseudogene</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">gene</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.normalize_pseudogene">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_pseudogene">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">normalize_pseudogene</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Normalize CDSs if allowed, otherwise remove them."""</span>
+        <span class="k">if</span> <span class="n">gene</span><span class="o">.</span><span class="n">type</span> <span class="o">!=</span> <span class="s2">"pseudogene"</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_pseudogene_with_cds</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">normalize_pseudogene_cds_id</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">remove_cds_from_pseudogene</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.normalize_transcripts">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_transcripts">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">normalize_transcripts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Normalize a transcript."""</span>
+        <span class="n">allowed_transcript_types</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_biotypes</span><span class="p">[</span><span class="s2">"transcript"</span><span class="p">][</span><span class="s2">"supported"</span><span class="p">]</span>
+        <span class="n">ignored_transcript_types</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_biotypes</span><span class="p">[</span><span class="s2">"transcript"</span><span class="p">][</span><span class="s2">"ignored"</span><span class="p">]</span>
+
+        <span class="n">transcripts_to_delete</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">count</span><span class="p">,</span> <span class="n">transcript</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">gene</span><span class="o">.</span><span class="n">sub_features</span><span class="p">):</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">transcript</span><span class="o">.</span><span class="n">type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_transcript_types</span>
+                <span class="ow">and</span> <span class="n">transcript</span><span class="o">.</span><span class="n">type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ignored_transcript_types</span>
+            <span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail_types</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="sa">f</span><span class="s2">"transcript=</span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Unrecognized transcript type: </span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">)"</span>
+                <span class="p">)</span>
+                <span class="n">transcripts_to_delete</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+                <span class="k">continue</span>
+
+            <span class="c1"># New transcript ID</span>
+            <span class="n">transcript_number</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">transcript</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">generate_transcript_id</span><span class="p">(</span><span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">transcript_number</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">format_gene_segments</span><span class="p">(</span><span class="n">transcript</span><span class="p">)</span>
+
+            <span class="c1"># EXONS AND CDS</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_normalize_transcript_subfeatures</span><span class="p">(</span><span class="n">gene</span><span class="p">,</span> <span class="n">transcript</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">transcripts_to_delete</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">elt</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">transcripts_to_delete</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="n">gene</span><span class="o">.</span><span class="n">sub_features</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">elt</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="GFFSimplifier.format_gene_segments">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.format_gene_segments">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">format_gene_segments</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">transcript</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the equivalent Ensembl biotype feature for gene segment transcript features.</span>
+
+<span class="sd">        Supported features: "C_gene_segment" and "V_gene_segment".</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            transcript: Gene segment transcript feature.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            GeneSegmentError: Unable to get the segment type information from the feature.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">transcript</span><span class="o">.</span><span class="n">type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"C_gene_segment"</span><span class="p">,</span> <span class="s2">"V_gene_segment"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">transcript</span>
+
+        <span class="c1"># Guess the segment type from the transcript attribs</span>
+        <span class="n">seg_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_segment_type</span><span class="p">(</span><span class="n">transcript</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">seg_type</span><span class="p">:</span>
+            <span class="c1"># Get the information from a CDS instead</span>
+            <span class="n">sub_feats</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">GFFSeqFeature</span><span class="p">]</span> <span class="o">=</span> <span class="n">transcript</span><span class="o">.</span><span class="n">sub_features</span>
+            <span class="n">cdss</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">GFFSeqFeature</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"CDS"</span><span class="p">,</span> <span class="n">sub_feats</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">cdss</span><span class="p">:</span>
+                <span class="n">seg_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_segment_type</span><span class="p">(</span><span class="n">cdss</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">seg_type</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">GeneSegmentError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unable to infer segment from </span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Change V/C_gene_segment into a its corresponding transcript names</span>
+        <span class="n">transcript</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seg_type</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_segment'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="n">transcript</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_segment_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Infer if a segment is "IG" (immunoglobulin) of "TR" (t-cell) from the feature attribs.</span>
+
+<span class="sd">        Returns an empty string if no segment type info was found.</span>
+<span class="sd">        """</span>
+        <span class="n">product</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">qualifiers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"standard_name"</span><span class="p">,</span> <span class="p">[</span><span class="s2">""</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">product</span><span class="p">:</span>
+            <span class="n">product</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">qualifiers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"product"</span><span class="p">,</span> <span class="p">[</span><span class="s2">""</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">product</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">""</span>
+
+        <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b(immunoglobulin|ig)\b"</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"IG"</span>
+        <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bt[- _]cell\b"</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"TR"</span>
+        <span class="k">return</span> <span class="s2">""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize_transcript_subfeatures</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">,</span> <span class="n">transcript</span><span class="p">:</span> <span class="n">GFFSeqFeature</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GFFSeqFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a transcript with normalized sub-features."""</span>
+        <span class="n">exons_to_delete</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">exon_number</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">tcount</span><span class="p">,</span> <span class="n">feat</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">transcript</span><span class="o">.</span><span class="n">sub_features</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"exon"</span><span class="p">:</span>
+                <span class="c1"># New exon ID</span>
+                <span class="n">feat</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">-E</span><span class="si">{</span><span class="n">exon_number</span><span class="si">}</span><span class="s2">"</span>
+                <span class="n">exon_number</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="c1"># Replace qualifiers</span>
+                <span class="n">old_exon_qualifiers</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span>
+                <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Parent"</span><span class="p">:</span> <span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+                <span class="n">feat</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="o">=</span> <span class="n">old_exon_qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"CDS"</span><span class="p">:</span>
+                <span class="c1"># New CDS ID</span>
+                <span class="n">feat</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stable_ids</span><span class="o">.</span><span class="n">normalize_cds_id</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="p">):</span>
+                    <span class="n">feat</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">_cds"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_biotypes</span><span class="p">[</span><span class="s2">"transcript"</span><span class="p">][</span><span class="s2">"ignored"</span><span class="p">]:</span>
+                    <span class="n">exons_to_delete</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tcount</span><span class="p">)</span>
+                    <span class="k">continue</span>
+
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail_types</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sub_transcript=</span><span class="si">{</span><span class="n">feat</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Unrecognized exon type for </span><span class="si">{</span><span class="n">feat</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">feat</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span>
+                    <span class="sa">f</span><span class="s2">" (for transcript </span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> of type </span><span class="si">{</span><span class="n">transcript</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">)"</span>
+                <span class="p">)</span>
+                <span class="n">exons_to_delete</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tcount</span><span class="p">)</span>
+                <span class="k">continue</span>
+
+        <span class="k">if</span> <span class="n">exons_to_delete</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">elt</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">exons_to_delete</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="n">transcript</span><span class="o">.</span><span class="n">sub_features</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">elt</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">transcript</span>
+
+<div class="viewcode-block" id="GFFSimplifier.normalize_mirna">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.gff3.html#ensembl.io.genomio.gff3.simplifier.GFFSimplifier.normalize_mirna">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">normalize_mirna</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">GFFSeqFeature</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return gene representations from a miRNA gene that can be loaded in an Ensembl database.</span>
+
+<span class="sd">        Change the representation from the form `gene[ primary_transcript[ exon, miRNA[ exon ] ] ]`</span>
+<span class="sd">        to `ncRNA_gene[ miRNA_primary_transcript[ exon ] ]` and `gene[ miRNA[ exon ] ]`</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            GFFParserError: If gene has more than 1 transcript, the transcript was not formatted</span>
+<span class="sd">                correctly or there are unknown sub-features.</span>
+
+<span class="sd">        """</span>
+        <span class="n">base_id</span> <span class="o">=</span> <span class="n">gene</span><span class="o">.</span><span class="n">id</span>
+        <span class="n">transcripts</span> <span class="o">=</span> <span class="n">gene</span><span class="o">.</span><span class="n">sub_features</span>
+
+        <span class="c1"># Insert main gene first if needed</span>
+        <span class="n">old_gene</span> <span class="o">=</span> <span class="n">gene</span>
+        <span class="k">if</span> <span class="n">gene</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"primary_transcript"</span><span class="p">:</span>
+            <span class="n">primary</span> <span class="o">=</span> <span class="n">old_gene</span>
+            <span class="n">gene</span> <span class="o">=</span> <span class="n">GFFSeqFeature</span><span class="p">(</span><span class="n">primary</span><span class="o">.</span><span class="n">location</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"gene"</span><span class="p">)</span>
+            <span class="n">gene</span><span class="o">.</span><span class="n">sub_features</span> <span class="o">=</span> <span class="p">[</span><span class="n">primary</span><span class="p">]</span>
+            <span class="n">gene</span><span class="o">.</span><span class="n">qualifiers</span> <span class="o">=</span> <span class="n">primary</span><span class="o">.</span><span class="n">qualifiers</span>
+            <span class="n">transcripts</span> <span class="o">=</span> <span class="n">gene</span><span class="o">.</span><span class="n">sub_features</span>
+            <span class="n">gene</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base_id</span><span class="si">}</span><span class="s2">_0"</span>
+            <span class="n">gene</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gene</span><span class="o">.</span><span class="n">id</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">transcripts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">transcripts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">type</span> <span class="o">!=</span> <span class="s2">"primary_transcript"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">transcripts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">GFFParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Gene has too many sub_features for miRNA </span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Passed the checks</span>
+        <span class="n">primary</span> <span class="o">=</span> <span class="n">transcripts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">primary</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s2">"miRNA_primary_transcript"</span>
+        <span class="n">gene</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s2">"ncRNA_gene"</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Formatting miRNA gene </span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">new_genes</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">new_primary_subfeatures</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">num</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">primary</span><span class="o">.</span><span class="n">sub_features</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">sub</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"exon"</span><span class="p">:</span>
+                <span class="n">new_primary_subfeatures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">sub</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"miRNA"</span><span class="p">:</span>
+                <span class="n">new_gene_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base_id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">"</span>
+                <span class="n">num</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">new_gene</span> <span class="o">=</span> <span class="n">GFFSeqFeature</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">location</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"gene"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">new_gene_id</span><span class="p">)</span>
+                <span class="n">new_gene</span><span class="o">.</span><span class="n">qualifiers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="n">sub</span><span class="o">.</span><span class="n">qualifiers</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="s2">"ID"</span><span class="p">:</span> <span class="n">new_gene_id</span><span class="p">}</span>
+                <span class="n">new_gene</span><span class="o">.</span><span class="n">sub_features</span> <span class="o">=</span> <span class="p">[</span><span class="n">sub</span><span class="p">]</span>
+                <span class="n">new_genes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_gene</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">GFFParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown subtypes for miRNA features: </span><span class="si">{</span><span class="n">sub</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">primary</span><span class="o">.</span><span class="n">sub_features</span> <span class="o">=</span> <span class="n">new_primary_subfeatures</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">new_genes</span><span class="p">:</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Primary_transcript without miRNA in </span><span class="si">{</span><span class="n">gene</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">all_genes</span> <span class="o">=</span> <span class="p">[</span><span class="n">gene</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">all_genes</span> <span class="o">=</span> <span class="p">[</span><span class="n">gene</span><span class="p">,</span> <span class="o">*</span><span class="n">new_genes</span><span class="p">]</span>
+
+        <span class="c1"># Normalize like other genes</span>
+        <span class="n">all_genes_cleaned</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">new_gene</span> <span class="ow">in</span> <span class="n">all_genes</span><span class="p">:</span>
+            <span class="n">normalized_gene</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize_gene</span><span class="p">(</span><span class="n">new_gene</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span><span class="o">.</span><span class="n">store_gene</span><span class="p">(</span><span class="n">normalized_gene</span><span class="p">)</span>
+            <span class="n">all_genes_cleaned</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clean_gene</span><span class="p">(</span><span class="n">normalized_gene</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">all_genes_cleaned</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

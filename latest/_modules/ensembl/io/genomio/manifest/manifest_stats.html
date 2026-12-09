@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ensembl.io.genomio.manifest.manifest_stats &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../../../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ensembl/io/genomio/manifest/manifest_stats';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../../../../../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../../../../../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../_static/language_data.js"></script>
+    <script src="../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.manifest.manifest_stats</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ensembl.io.genomio.manifest.manifest_stats</h1><div class="highlight"><pre>
+<span></span><span class="c1"># See the NOTICE file distributed with this work for additional information</span>
+<span class="c1"># regarding copyright ownership.</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="sd">"""Register the main stats for all files from a manifest for comparison."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"InvalidIntegrityError"</span><span class="p">,</span> <span class="s2">"ManifestStats"</span><span class="p">,</span> <span class="s2">"StatsLengths"</span><span class="p">]</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">floor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">BCBio</span><span class="w"> </span><span class="kn">import</span> <span class="n">GFF</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Bio</span><span class="w"> </span><span class="kn">import</span> <span class="n">SeqIO</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.gff3.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">GFFSeqFeature</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.manifest.manifest</span><span class="w"> </span><span class="kn">import</span> <span class="n">Manifest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.archive</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_gz_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrPath</span>
+
+<span class="c1"># Record the lengths of the sequence for features/regions</span>
+<span class="nb">type</span> <span class="n">StatsLengths</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="InvalidIntegrityError">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.InvalidIntegrityError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InvalidIntegrityError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""When a file integrity check fails."""</span></div>
+
+
+
+<div class="viewcode-block" id="ManifestStats">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManifestStats</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Representation of the main stats of the files in a manifest for comparison.</span>
+
+<span class="sd">    The stats in question are:</span>
+<span class="sd">    - lengths of sequences (DNA, genes and peptides)</span>
+<span class="sd">    - sequences and features IDs</span>
+<span class="sd">    - sequences circularity</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">manifest_path</span><span class="p">:</span> <span class="n">StrPath</span><span class="p">,</span> <span class="n">ignore_final_stops</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_manifest</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">genome</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">StatsLengths</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"dna_sequences"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"peptide_sequences"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"seq_region_levels"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"annotations"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"agp"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"gff3_seq_regions"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"gff3_genes"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"gff3_translations"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"gff3_all_translations"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"gff3_transposable_elements"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"ann_genes"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"ann_translations"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"ann_transposable_elements"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"seq_regions"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="p">}</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">circular</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">StatsLengths</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"seq_regions"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="p">}</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">ignore_final_stops</span> <span class="o">=</span> <span class="n">ignore_final_stops</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_manifest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">manifest_path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Load the content of a manifest file.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Dict: Content of the manifest file.</span>
+
+<span class="sd">        """</span>
+        <span class="n">manifest</span> <span class="o">=</span> <span class="n">Manifest</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+        <span class="n">manifest_files</span> <span class="o">=</span> <span class="n">manifest</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+
+        <span class="c1"># Replace the {file, md5} dict with the file path</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">manifest_files</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"file"</span> <span class="ow">in</span> <span class="n">manifest_files</span><span class="p">[</span><span class="n">name</span><span class="p">]:</span>
+                <span class="n">manifest_files</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="n">manifest_files</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"file"</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">manifest_files</span><span class="p">[</span><span class="n">name</span><span class="p">]:</span>
+                    <span class="n">manifest_files</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="n">manifest_files</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">f</span><span class="p">][</span><span class="s2">"file"</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">manifest_files</span>
+
+<div class="viewcode-block" id="ManifestStats.add_error">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.add_error">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_error</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">error</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Record an error."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">error</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.load_seq_regions">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.load_seq_regions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_seq_regions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Retrieve seq_regions lengths and circular information from the seq_region JSON file."""</span>
+        <span class="k">if</span> <span class="s2">"seq_region"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Manifest contains seq_region JSON"</span><span class="p">)</span>
+        <span class="n">seq_regions</span> <span class="o">=</span> <span class="n">get_json</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">[</span><span class="s2">"seq_region"</span><span class="p">]))</span>
+        <span class="n">seqr_seqlevel</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">seq_lengths</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">seq_circular</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1"># Store the length as int</span>
+        <span class="k">for</span> <span class="n">seq</span> <span class="ow">in</span> <span class="n">seq_regions</span><span class="p">:</span>
+            <span class="n">seq_lengths</span><span class="p">[</span><span class="n">seq</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="s2">"length"</span><span class="p">])</span>
+            <span class="n">seq_circular</span><span class="p">[</span><span class="n">seq</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">seq</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"circular"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">seq</span><span class="p">[</span><span class="s2">"coord_system_level"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"contig"</span><span class="p">:</span>
+                <span class="n">seqr_seqlevel</span><span class="p">[</span><span class="n">seq</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="s2">"length"</span><span class="p">])</span>
+            <span class="c1"># Also record synonyms (in case GFF file uses synonyms)</span>
+            <span class="k">if</span> <span class="s2">"synonyms"</span> <span class="ow">in</span> <span class="n">seq</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">synonym</span> <span class="ow">in</span> <span class="n">seq</span><span class="p">[</span><span class="s2">"synonyms"</span><span class="p">]:</span>
+                    <span class="n">seq_lengths</span><span class="p">[</span><span class="n">synonym</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="s2">"length"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">[</span><span class="s2">"seq_regions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">seq_lengths</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">circular</span><span class="p">[</span><span class="s2">"seq_regions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">seq_circular</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.load_peptides_fasta_lengths">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.load_peptides_fasta_lengths">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_peptides_fasta_lengths</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Retrieve peptides sequences lengths from their FASTA file."""</span>
+        <span class="k">if</span> <span class="s2">"fasta_pep"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">[</span><span class="s2">"peptide_sequences"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_fasta_lengths</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">[</span><span class="s2">"fasta_pep"</span><span class="p">],</span> <span class="n">ignore_final_stops</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ignore_final_stops</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.load_dna_fasta_lengths">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.load_dna_fasta_lengths">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_dna_fasta_lengths</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Retrieve DNA sequences lengths from their FASTA file."""</span>
+        <span class="k">if</span> <span class="s2">"fasta_dna"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">[</span><span class="s2">"dna_sequences"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_fasta_lengths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">[</span><span class="s2">"fasta_dna"</span><span class="p">])</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_fasta_lengths</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fasta_path</span><span class="p">:</span> <span class="n">StrPath</span><span class="p">,</span> <span class="n">ignore_final_stops</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return every sequence ID and its length from a FASTA file (DNA or peptide).</span>
+
+<span class="sd">        An error will be added for every empty id, non-unique id or stop codon found in the FASTA file.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            fasta_path: Path to FASTA file.</span>
+<span class="sd">            ignore_final_stops: Do not include final stop in the total length.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            A dictionary mapping sequence IDs to their lengths.</span>
+
+<span class="sd">        """</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">non_unique</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">non_unique_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">empty_id_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">contains_stop_codon</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">rec_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">rec</span> <span class="ow">in</span> <span class="n">SeqIO</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">fasta_path</span><span class="p">,</span> <span class="s2">"fasta"</span><span class="p">):</span>
+            <span class="n">rec_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+            <span class="c1"># Flag empty ids</span>
+            <span class="k">if</span> <span class="n">rec</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
+                <span class="n">empty_id_count</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">continue</span>
+            <span class="c1"># Flag redundant ids</span>
+            <span class="k">if</span> <span class="n">rec</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+                <span class="n">non_unique</span><span class="p">[</span><span class="n">rec</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+                <span class="n">non_unique_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="c1"># Store sequence id and length</span>
+            <span class="n">data</span><span class="p">[</span><span class="n">rec</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rec</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+            <span class="n">stops</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">stops</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">rec</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"*"</span><span class="p">))</span> <span class="ow">or</span> <span class="p">(</span>
+                <span class="n">rec</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">ignore_final_stops</span>
+            <span class="p">):</span>
+                <span class="n">contains_stop_codon</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="k">if</span> <span class="n">empty_id_count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">empty_id_count</span><span class="si">}</span><span class="s2"> sequences with empty ids in </span><span class="si">{</span><span class="n">fasta_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">non_unique_count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">non_unique_count</span><span class="si">}</span><span class="s2"> non unique sequence ids in </span><span class="si">{</span><span class="n">fasta_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">contains_stop_codon</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">contains_stop_codon</span><span class="si">}</span><span class="s2"> sequences with stop codons in </span><span class="si">{</span><span class="n">fasta_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rec_count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No sequences found in </span><span class="si">{</span><span class="n">fasta_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span>
+
+<div class="viewcode-block" id="ManifestStats.load_functional_annotation">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.load_functional_annotation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_functional_annotation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load the functional annotation file to retrieve the gene_id and translation id.</span>
+
+<span class="sd">        The functional annotation file is stored in a JSON format containing the description, id</span>
+<span class="sd">        and object type, eg: "gene", "transcript", "translation".</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="s2">"functional_annotation"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Manifest contains functional annotation(s)"</span><span class="p">)</span>
+
+        <span class="c1"># Load the json file</span>
+        <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">[</span><span class="s2">"functional_annotation"</span><span class="p">])</span><span class="o">.</span><span class="n">open</span><span class="p">()</span> <span class="k">as</span> <span class="n">json_file</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">json_file</span><span class="p">)</span>
+
+        <span class="c1"># Get gene ids and translation ids</span>
+        <span class="n">genes</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">translations</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">transposons</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"object_type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"gene"</span><span class="p">:</span>
+                <span class="n">genes</span><span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">item</span><span class="p">[</span><span class="s2">"object_type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"translation"</span><span class="p">:</span>
+                <span class="n">translations</span><span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"object_type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"transposable_element"</span><span class="p">:</span>
+                <span class="n">transposons</span><span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="n">stats</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"ann_genes"</span><span class="p">:</span> <span class="n">genes</span><span class="p">,</span>
+            <span class="s2">"ann_translations"</span><span class="p">:</span> <span class="n">translations</span><span class="p">,</span>
+            <span class="s2">"ann_transposable_elements"</span><span class="p">:</span> <span class="n">transposons</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">,</span> <span class="o">**</span><span class="n">stats</span><span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.load_gff3">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.load_gff3">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_gff3</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load a GFF3 file.</span>
+
+<span class="sd">        A GFF3 parser is used to retrieve information in the GFF3 file such as</span>
+<span class="sd">        gene and CDS ids and their corresponding lengths.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="s2">"gff3"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Manifest contains GFF3 gene annotations"</span><span class="p">)</span>
+        <span class="n">gff3_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">[</span><span class="s2">"gff3"</span><span class="p">]</span>
+
+        <span class="n">seqs</span><span class="p">:</span> <span class="n">StatsLengths</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">genes</span><span class="p">:</span> <span class="n">StatsLengths</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">peps</span><span class="p">:</span> <span class="n">StatsLengths</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">all_peps</span><span class="p">:</span> <span class="n">StatsLengths</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">tes</span><span class="p">:</span> <span class="n">StatsLengths</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="k">with</span> <span class="n">open_gz_file</span><span class="p">(</span><span class="n">gff3_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">gff3_handle</span><span class="p">:</span>
+            <span class="n">gff</span> <span class="o">=</span> <span class="n">GFF</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">gff3_handle</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">seq</span> <span class="ow">in</span> <span class="n">gff</span><span class="p">:</span>
+                <span class="n">seqs</span><span class="p">[</span><span class="n">seq</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+
+                <span class="k">for</span> <span class="n">feat</span> <span class="ow">in</span> <span class="n">seq</span><span class="o">.</span><span class="n">features</span><span class="p">:</span>
+                    <span class="n">feat_length</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">end</span> <span class="o">-</span> <span class="n">feat</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+                    <span class="c1"># Store gene id and length</span>
+                    <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"gene"</span><span class="p">,</span> <span class="s2">"ncRNA_gene"</span><span class="p">,</span> <span class="s2">"pseudogene"</span><span class="p">]:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_retrieve_gff_gene_lengths</span><span class="p">(</span><span class="n">feat</span><span class="p">,</span> <span class="n">genes</span><span class="p">,</span> <span class="n">peps</span><span class="p">,</span> <span class="n">all_peps</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"transposable_element"</span><span class="p">:</span>
+                        <span class="n">tes</span><span class="p">[</span><span class="n">feat</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat_length</span>
+
+        <span class="n">stats</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">StatsLengths</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"gff3_seq_regions"</span><span class="p">:</span> <span class="n">seqs</span><span class="p">,</span>
+            <span class="s2">"gff3_genes"</span><span class="p">:</span> <span class="n">genes</span><span class="p">,</span>
+            <span class="s2">"gff3_translations"</span><span class="p">:</span> <span class="n">peps</span><span class="p">,</span>
+            <span class="s2">"gff3_all_translations"</span><span class="p">:</span> <span class="n">all_peps</span><span class="p">,</span>
+            <span class="s2">"gff3_transposable_elements"</span><span class="p">:</span> <span class="n">tes</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">,</span> <span class="o">**</span><span class="n">stats</span><span class="p">}</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_retrieve_gff_gene_lengths</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">feat</span><span class="p">:</span> <span class="n">GFFSeqFeature</span><span class="p">,</span> <span class="n">genes</span><span class="p">:</span> <span class="n">StatsLengths</span><span class="p">,</span> <span class="n">peps</span><span class="p">:</span> <span class="n">StatsLengths</span><span class="p">,</span> <span class="n">all_peps</span><span class="p">:</span> <span class="n">StatsLengths</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Record genes and peptides lengths from a feature.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            feat : Gene feature to check.</span>
+<span class="sd">            genes: Record of genes lengths to update.</span>
+<span class="sd">            peps: Record of peptides lengths to update.</span>
+<span class="sd">            all_peps: Record of all peptides lengths to update (include pseudogenes).</span>
+
+<span class="sd">        """</span>
+        <span class="n">gene_id</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">id</span>
+        <span class="n">gene_id</span> <span class="o">=</span> <span class="n">gene_id</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"gene:"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">genes</span><span class="p">[</span><span class="n">gene_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">end</span> <span class="o">-</span> <span class="n">feat</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+        <span class="c1"># Get CDS id and length</span>
+        <span class="n">protein_transcripts</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"mRNA"</span><span class="p">,</span>
+            <span class="s2">"pseudogenic_transcript"</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">ig_transcripts</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"IG_V_gene"</span><span class="p">,</span>
+            <span class="s2">"IG_C_gene"</span><span class="p">,</span>
+            <span class="s2">"TR_C_gene"</span><span class="p">,</span>
+            <span class="s2">"TR_V_gene"</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">cds_transcripts</span> <span class="o">=</span> <span class="n">protein_transcripts</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">ig_transcripts</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">feat2</span> <span class="ow">in</span> <span class="n">feat</span><span class="o">.</span><span class="n">sub_features</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">feat2</span><span class="o">.</span><span class="n">type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cds_transcripts</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">length</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">feat3</span> <span class="ow">in</span> <span class="n">feat2</span><span class="o">.</span><span class="n">sub_features</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">feat3</span><span class="o">.</span><span class="n">type</span> <span class="o">!=</span> <span class="s2">"CDS"</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">pep_id</span> <span class="o">=</span> <span class="n">feat3</span><span class="o">.</span><span class="n">id</span>
+                <span class="n">pep_id</span> <span class="o">=</span> <span class="n">pep_id</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"CDS:"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+                <span class="n">length</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">pep_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="n">length</span><span class="p">[</span><span class="n">pep_id</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">feat3</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">end</span> <span class="o">-</span> <span class="n">feat3</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">pep_id</span><span class="p">,</span> <span class="n">pep_nucleotide_length</span> <span class="ow">in</span> <span class="n">length</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="c1"># Store length for translations, add pseudo translations separately</span>
+                <span class="n">pep_length</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">pep_nucleotide_length</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">type</span> <span class="o">!=</span> <span class="s2">"pseudogene"</span> <span class="ow">and</span> <span class="n">feat2</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="n">protein_transcripts</span><span class="p">:</span>
+                    <span class="n">peps</span><span class="p">[</span><span class="n">pep_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">pep_length</span>
+                <span class="n">all_peps</span><span class="p">[</span><span class="n">pep_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">pep_length</span>
+
+<div class="viewcode-block" id="ManifestStats.load_agp_seq_regions">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.load_agp_seq_regions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_agp_seq_regions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agp_dict</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load sequence regions from AGP files.</span>
+
+<span class="sd">        AGP files describe the assembly of larger sequence objects using smaller objects.</span>
+<span class="sd">        E.g. describes the assembly of scaffolds from contigs.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            agp_dict: Dict containing the information about the sequence.</span>
+
+<span class="sd">        Note:</span>
+<span class="sd">            AGP file is only used in the older builds, not used for current processing.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">agp_dict</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Manifest contains AGP files"</span><span class="p">)</span>
+
+        <span class="n">seqr</span><span class="p">:</span> <span class="n">StatsLengths</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">agp_path</span> <span class="ow">in</span> <span class="n">agp_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">agp_path</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">()</span> <span class="k">as</span> <span class="n">agph</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">agph</span><span class="p">:</span>
+                    <span class="p">(</span>
+                        <span class="n">asm_id</span><span class="p">,</span>
+                        <span class="n">_</span><span class="p">,</span>  <span class="c1"># asm_start</span>
+                        <span class="n">asm_end</span><span class="p">,</span>
+                        <span class="n">_</span><span class="p">,</span>  <span class="c1"># asm_part</span>
+                        <span class="n">typ</span><span class="p">,</span>
+                        <span class="n">cmp_id</span><span class="p">,</span>
+                        <span class="n">_</span><span class="p">,</span>  <span class="c1"># cmp_start</span>
+                        <span class="n">cmp_end</span><span class="p">,</span>
+                        <span class="n">_</span><span class="p">,</span>  <span class="c1"># cmp_strand</span>
+                    <span class="p">)</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="c1"># Ignore WGS contig</span>
+                    <span class="k">if</span> <span class="n">typ</span> <span class="o">!=</span> <span class="s2">"W"</span><span class="p">:</span>
+                        <span class="k">continue</span>
+
+                    <span class="c1"># Assembled seq length</span>
+                    <span class="k">if</span> <span class="n">asm_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seqr</span> <span class="ow">or</span> <span class="n">seqr</span><span class="p">[</span><span class="n">asm_id</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nb">int</span><span class="p">(</span><span class="n">asm_end</span><span class="p">):</span>
+                        <span class="n">seqr</span><span class="p">[</span><span class="n">asm_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">asm_end</span><span class="p">)</span>
+
+                    <span class="c1"># Composite seq length</span>
+                    <span class="k">if</span> <span class="n">cmp_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seqr</span> <span class="ow">or</span> <span class="n">seqr</span><span class="p">[</span><span class="n">cmp_id</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nb">int</span><span class="p">(</span><span class="n">cmp_end</span><span class="p">):</span>
+                        <span class="n">seqr</span><span class="p">[</span><span class="n">cmp_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cmp_end</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">[</span><span class="s2">"agp"</span><span class="p">]</span> <span class="o">=</span> <span class="n">seqr</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.load_genome">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.load_genome">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_genome</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load the genome data."""</span>
+        <span class="k">if</span> <span class="s2">"genome"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Manifest contains genome JSON"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">genome</span> <span class="o">=</span> <span class="n">get_json</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="p">[</span><span class="s2">"genome"</span><span class="p">]))</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.prepare_integrity_data">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.prepare_integrity_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">prepare_integrity_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># pylint: disable=too-many-branches</span>
+<span class="w">        </span><span class="sd">"""Read all the files and keep a record (IDs and their lengths) for each case to be compared later."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_gff3</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_dna_fasta_lengths</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_peptides_fasta_lengths</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_seq_regions</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_functional_annotation</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_agp_seq_regions</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">manifest_files</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agp"</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_genome</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.has_lengths">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.has_lengths">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_lengths</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check if a given name has lengths records.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: Name for the lengths to check.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            KeyError: If the name is not supported.</span>
+
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+        <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"There is no length record for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.get_lengths">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.get_lengths">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_lengths</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return a dict associating IDs with their length from a given file name.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: Name for the lengths to get.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            KeyError: If the name is not supported.</span>
+
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"There is no length record for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span></div>
+
+
+<div class="viewcode-block" id="ManifestStats.get_circular">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.manifest.html#ensembl.io.genomio.manifest.manifest_stats.ManifestStats.get_circular">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_circular</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return a dict associating IDs with their is_circular flag from a given file name.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: Name for the circular data to get.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            KeyError: If the name is not supported.</span>
+
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">circular</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No circular data available for key </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

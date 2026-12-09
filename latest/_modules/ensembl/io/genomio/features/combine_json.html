@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ensembl.io.genomio.features.combine_json &#8212; ensembl-genomio</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/ensembl.css?v=25cdf2e9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../../../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/ensembl/io/genomio/features/combine_json';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://ensembl.github.io/ensembl-genomio/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = true;</script>
+    <script defer="defer" src="../../../../../_static/extra-icons.js?v=0e6f2a57"></script>
+    <link rel="icon" href="../../../../../_static/ensembl_favicon.png"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../_static/language_data.js"></script>
+    <script src="../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-light" alt=""/>
+    <img src="../../../../../_static/ensembl_mark_white.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ensembl-genomio</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../coverage_report.html">
+    Coverage Report
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../reference/ensembl.io.genomio.html">
+    ensembl.io.genomio package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ensembl/ensembl-genomio" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/ensembl-genomio/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ensembl.io.genomio.features.combine_json</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for ensembl.io.genomio.features.combine_json</h1><div class="highlight"><pre>
+<span></span><span class="c1"># See the NOTICE file distributed with this work for additional information</span>
+<span class="c1"># regarding copyright ownership.</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+
+<span class="sd">"""Combines repeat/ncRNA feature JSON documents from split/chunked inputs and performs coordinate liftover."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"JsonValue"</span><span class="p">,</span> <span class="s2">"NcRNAFeature"</span><span class="p">,</span> <span class="s2">"RepeatConsensus"</span><span class="p">,</span> <span class="s2">"RepeatFeature"</span><span class="p">,</span> <span class="s2">"combine_feature_json"</span><span class="p">]</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span><span class="p">,</span> <span class="n">cast</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotRequired</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ensembl.io.genomio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.schemas.json.validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">schema_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.utils.agp_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgpEntry</span><span class="p">,</span> <span class="n">build_component_index</span><span class="p">,</span> <span class="n">lift_range</span><span class="p">,</span> <span class="n">parse_agp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.io.genomio.utils.chunk_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_paths_from_manifest</span><span class="p">,</span> <span class="n">validate_regex</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.archive</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_gz_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ensembl.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging_with_args</span>
+
+<span class="n">_CHUNK_RE_STRING</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"^(?P&lt;base&gt;.+)_chunk_start_(?P&lt;start&gt;\d+)$"</span>
+<span class="n">_SHA256_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[a-fA-F0-9]</span><span class="si">{64}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">_FEATURE_SCHEMA_NAME</span> <span class="o">=</span> <span class="s2">"load_features"</span>
+<span class="n">_MISMATCH_ERRORS_TO_REPORT</span> <span class="o">=</span> <span class="mi">20</span>
+
+<span class="n">JsonValue</span> <span class="o">=</span> <span class="nb">bool</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="s2">"JsonValue"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="s2">"JsonValue"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="sd">"""Type alias for any type of value allowed in a JSON file."""</span>
+
+
+<div class="viewcode-block" id="RepeatConsensus">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.features.html#ensembl.io.genomio.features.combine_json.RepeatConsensus">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RepeatConsensus</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Repeat consensus JSON object."""</span>
+
+    <span class="n">repeat_consensus_key</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># SHA-256 hex</span>
+    <span class="n">repeat_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">repeat_class</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">repeat_type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">repeat_consensus</span><span class="p">:</span> <span class="n">NotRequired</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="RepeatFeature">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.features.html#ensembl.io.genomio.features.combine_json.RepeatFeature">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RepeatFeature</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Repeat feature JSON object."""</span>
+
+    <span class="n">seq_region</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">seq_region_start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_strand</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">repeat_start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">repeat_end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">repeat_consensus</span><span class="p">:</span> <span class="n">NotRequired</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">score</span><span class="p">:</span> <span class="n">NotRequired</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">attributes</span><span class="p">:</span> <span class="n">NotRequired</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]]</span></div>
+
+
+
+<div class="viewcode-block" id="NcRNAFeature">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.features.html#ensembl.io.genomio.features.combine_json.NcRNAFeature">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NcRNAFeature</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""ncRNA feature JSON object."""</span>
+
+    <span class="n">seq_region</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">seq_region_start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_strand</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">biotype</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">score</span><span class="p">:</span> <span class="n">NotRequired</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+    <span class="n">evalue</span><span class="p">:</span> <span class="n">NotRequired</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Feature</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Common feature fields used for coordinate liftover."""</span>
+
+    <span class="n">seq_region</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">seq_region_start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">seq_region_strand</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalise_for_comparison</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JsonValue</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return a normalised copy of a top-level value for equality comparison.</span>
+
+<span class="sd">    For 'analysis', ignore 'run_date' so documents produced at different times</span>
+<span class="sd">    can still be merged as long as the rest of the analysis metadata matches.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"analysis"</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">analysis</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="n">analysis</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"run_date"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"JsonValue"</span><span class="p">,</span> <span class="n">analysis</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_TopLevelAccumulator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Accumulate and validate that selected top-level fields are identical across documents."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_comparison_values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_original_values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_paths</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">require_same</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Register a top-level field value and ensures consistency.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            key: Top-level JSON field name (e.g. "analysis", "source").</span>
+<span class="sd">            value: Parsed JSON value associated with the field.</span>
+<span class="sd">            path: Path of the document providing this value (used for error reporting).</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError:</span>
+<span class="sd">                If the same key has already been seen with a different value</span>
+<span class="sd">                in a previous document.</span>
+
+<span class="sd">        """</span>
+        <span class="n">date_removed_value</span> <span class="o">=</span> <span class="n">_normalise_for_comparison</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_comparison_values</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_comparison_values</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_removed_value</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_original_values</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_paths</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">path</span>
+            <span class="k">return</span>
+
+        <span class="n">prev</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_comparison_values</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">prev</span> <span class="o">!=</span> <span class="n">date_removed_value</span><span class="p">:</span>
+            <span class="n">prev_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_paths</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Top-level '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">' differs between inputs:</span><span class="se">\n</span><span class="s2">  - </span><span class="si">{</span><span class="n">prev_path</span><span class="si">}</span><span class="se">\n</span><span class="s2">  - </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"analysis"</span><span class="p">:</span>
+            <span class="n">stored_analysis</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, JsonValue]"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_original_values</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+            <span class="n">candidate_analysis</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, JsonValue]"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+            <span class="n">earliest_run_date</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+                <span class="n">cast</span><span class="p">(</span><span class="s2">"str"</span><span class="p">,</span> <span class="n">stored_analysis</span><span class="p">[</span><span class="s2">"run_date"</span><span class="p">]),</span>
+                <span class="n">cast</span><span class="p">(</span><span class="s2">"str"</span><span class="p">,</span> <span class="n">candidate_analysis</span><span class="p">[</span><span class="s2">"run_date"</span><span class="p">]),</span>
+                <span class="n">key</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_original_values</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">stored_analysis</span><span class="p">,</span> <span class="s2">"run_date"</span><span class="p">:</span> <span class="n">earliest_run_date</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_required</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JsonValue</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the stored value for a required top-level field.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            key: Field name that must have been previously registered.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The JSON value previously recorded for the field.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError:</span>
+<span class="sd">                If the key was never observed (e.g. empty manifest or</span>
+<span class="sd">                required field missing from all inputs).</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_original_values</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing required top-level '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">' (empty manifest?)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_original_values</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+
+
+<span class="n">CoerceFeatureFunction</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">JsonValue</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">Feature</span><span class="p">]</span>
+<span class="sd">"""Type alias for a function that validates and casts a raw feature JSON object."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_agp_entry_for_range</span><span class="p">(</span>
+    <span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgpEntry</span><span class="p">],</span> <span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">component_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AgpEntry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Retrieve the unique AGP part whose component span fully contains a given range.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        parts: AGP entries for a single component_id.</span>
+<span class="sd">        start: Feature start on the component (1-based, inclusive).</span>
+<span class="sd">        end: Feature end on the component (1-based, inclusive).</span>
+<span class="sd">        component_id: Component identifier being lifted (used for error messages).</span>
+<span class="sd">        path: Path of the source file being processed (used for error messages).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The single AGP entry whose ``part_start``/``part_end`` contains the range.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If no entry contains the range, or if multiple entries match (ambiguous mapping).</span>
+
+<span class="sd">    """</span>
+    <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">pt</span> <span class="k">for</span> <span class="n">pt</span> <span class="ow">in</span> <span class="n">parts</span> <span class="k">if</span> <span class="n">pt</span><span class="o">.</span><span class="n">part_start</span> <span class="o">&lt;=</span> <span class="n">start</span> <span class="ow">and</span> <span class="n">end</span> <span class="o">&lt;=</span> <span class="n">pt</span><span class="o">.</span><span class="n">part_end</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
+        <span class="n">spans</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">part_start</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">part_end</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">record</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">pt</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Range </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2"> for component '</span><span class="si">{</span><span class="n">component_id</span><span class="si">}</span><span class="s2">' does not fit within any AGP span (</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">). "</span>
+            <span class="sa">f</span><span class="s2">"Spans: </span><span class="si">{</span><span class="n">spans</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Ambiguous AGP mapping for component '</span><span class="si">{</span><span class="n">component_id</span><span class="si">}</span><span class="s2">' range </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">); "</span>
+            <span class="sa">f</span><span class="s2">"matched </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_iterate_validated_documents</span><span class="p">(</span>
+    <span class="n">json_paths</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span> <span class="n">validate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">"""Yield (path, document) pairs after schema-validating and loading each JSON file.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        json_paths: Iterable of input JSON paths (optionally gzipped).</span>
+<span class="sd">        validate: If False, skips schema validation.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        Tuples of (path, parsed_document).</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError:</span>
+<span class="sd">            If schema validation fails for any input file (when `validate=True`).</span>
+
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">json_paths</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">validate</span><span class="p">:</span>
+            <span class="n">schema_validator</span><span class="p">(</span><span class="n">json_file</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">json_schema</span><span class="o">=</span><span class="n">_FEATURE_SCHEMA_NAME</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">p</span><span class="p">,</span> <span class="n">_load_json_document</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load_json_document</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Load a single JSON object from (optionally gzipped) file."""</span>
+    <span class="k">with</span> <span class="n">open_gz_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">fh</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span> <span class="k">else</span> <span class="n">raw</span>
+    <span class="n">parsed</span><span class="p">:</span> <span class="n">JsonValue</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, JsonValue]"</span><span class="p">,</span> <span class="n">parsed</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_and_validate</span><span class="p">(</span><span class="n">out_json</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">combined_json</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write a combined JSON document to disk and validates it against the schema.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        out_json: Destination file path for the combined JSON document.</span>
+<span class="sd">        combined_json: Fully constructed JSON object to serialise.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If schema validation fails.</span>
+
+<span class="sd">    """</span>
+    <span class="n">out_json</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">out_json</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">combined_json</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">schema_validator</span><span class="p">(</span><span class="n">out_json</span><span class="p">,</span> <span class="n">json_schema</span><span class="o">=</span><span class="n">_FEATURE_SCHEMA_NAME</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_detect_load_type</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Detect the load type (repeat vs ncRNA) of a JSON document based on presence of top-level keys."""</span>
+    <span class="k">if</span> <span class="s2">"repeat_features"</span> <span class="ow">in</span> <span class="n">document</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"repeat"</span>
+    <span class="k">if</span> <span class="s2">"ncrna_features"</span> <span class="ow">in</span> <span class="n">document</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"ncrna"</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Cannot auto-detect schema kind for </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">. Expected one of top-level keys: "</span>
+        <span class="s2">"'repeat_features' or 'ncrna_features'."</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_compute_consensus_sha256</span><span class="p">(</span><span class="n">rn</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">rc_class</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">rt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">rc_seq</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">norm</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rc_seq</span><span class="o">.</span><span class="n">split</span><span class="p">())</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">if</span> <span class="n">rc_seq</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rn</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">rc_class</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">rt</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">norm</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_coerce_repeat_consensus</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">,</span> <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepeatConsensus</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate and cast an arbitrary object to RepeatConsensus."""</span>
+    <span class="n">rc</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"RepeatConsensus"</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="n">_compute_consensus_sha256</span><span class="p">(</span>
+        <span class="n">rc</span><span class="p">[</span><span class="s2">"repeat_name"</span><span class="p">],</span>
+        <span class="n">rc</span><span class="p">[</span><span class="s2">"repeat_class"</span><span class="p">],</span>
+        <span class="n">rc</span><span class="p">[</span><span class="s2">"repeat_type"</span><span class="p">],</span>
+        <span class="n">rc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"repeat_consensus"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">rc</span><span class="p">[</span><span class="s2">"repeat_consensus_key"</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">expected</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"repeat_consensus_key mismatch for </span><span class="si">{</span><span class="n">rc</span><span class="p">[</span><span class="s1">'repeat_name'</span><span class="p">]</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">rc</span><span class="p">[</span><span class="s1">'repeat_class'</span><span class="p">]</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">rc</span><span class="p">[</span><span class="s1">'repeat_type'</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">). expected=</span><span class="si">{</span><span class="n">expected</span><span class="si">}</span><span class="s2"> got=</span><span class="si">{</span><span class="n">rc</span><span class="p">[</span><span class="s1">'repeat_consensus_key'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">rc</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_coerce_repeat_feature</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">,</span> <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepeatFeature</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate and cast the given object to RepeatFeature (minimal fields)."""</span>
+    <span class="n">feat</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"RepeatFeature"</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">feat</span><span class="p">[</span><span class="s2">"seq_region_start"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">feat</span><span class="p">[</span><span class="s2">"seq_region_end"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"seq_region_start &gt; seq_region_end for </span><span class="si">{</span><span class="n">feat</span><span class="p">[</span><span class="s1">'seq_region'</span><span class="p">]</span><span class="si">}</span><span class="s2">: "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">feat</span><span class="p">[</span><span class="s1">'seq_region_start'</span><span class="p">]</span><span class="si">}</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">feat</span><span class="p">[</span><span class="s1">'seq_region_end'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">feat</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_coerce_ncrna_feature</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">,</span> <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NcRNAFeature</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate and cast the given object to NcRNAFeature."""</span>
+    <span class="n">feat</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"NcRNAFeature"</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">feat</span><span class="p">[</span><span class="s2">"seq_region_start"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">feat</span><span class="p">[</span><span class="s2">"seq_region_end"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"seq_region_start &gt; seq_region_end for </span><span class="si">{</span><span class="n">feat</span><span class="p">[</span><span class="s1">'seq_region'</span><span class="p">]</span><span class="si">}</span><span class="s2">: "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">feat</span><span class="p">[</span><span class="s1">'seq_region_start'</span><span class="p">]</span><span class="si">}</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">feat</span><span class="p">[</span><span class="s1">'seq_region_end'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">feat</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_merge_repeat_consensus</span><span class="p">(</span>
+    <span class="n">combined</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RepeatConsensus</span><span class="p">],</span>
+    <span class="n">incoming</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">JsonValue</span><span class="p">],</span>
+    <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Merge repeat_consensus entries."""</span>
+    <span class="k">for</span> <span class="n">raw</span> <span class="ow">in</span> <span class="n">incoming</span><span class="p">:</span>
+        <span class="n">rc</span> <span class="o">=</span> <span class="n">_coerce_repeat_consensus</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">source_path</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">rc</span><span class="p">[</span><span class="s2">"repeat_consensus_key"</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="n">combined</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_feature_consensus_key</span><span class="p">(</span><span class="n">feature</span><span class="p">:</span> <span class="n">RepeatFeature</span><span class="p">,</span> <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate and return consensus key from a feature."""</span>
+    <span class="n">ref</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"repeat_consensus"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ref</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_SHA256_RE</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">ref</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"repeat_feature.repeat_consensus must be a 64-char SHA-256 hex (</span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ref</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lift_feature_coords</span><span class="p">(</span>
+    <span class="n">feature</span><span class="p">:</span> <span class="n">Feature</span><span class="p">,</span>
+    <span class="n">chunk_re</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">agp_by_component</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgpEntry</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">allow_revcomp</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Feature</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Construct a modified copy of a feature with lifted seq_region and coordinates.</span>
+
+<span class="sd">    Uses AGP-driven lifting when ``agp_by_component`` is provided; otherwise uses seq_region-driven</span>
+<span class="sd">    lifting via ``chunk_re``. If the feature does not appear chunked in seq_region-driven mode, it</span>
+<span class="sd">    is returned unchanged.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        feature: Feature mapping containing seq_region and coordinates to lift.</span>
+<span class="sd">        chunk_re: Regex identifying chunked seq_region IDs; must include named groups ``base`` and ``start``.</span>
+<span class="sd">        agp_by_component: Optional mapping from AGP component_id to its AGP entries. If provided, AGP-driven</span>
+<span class="sd">            lifting is used.</span>
+<span class="sd">        allow_revcomp: Whether to allow reverse-oriented AGP entries (orientation '-') when lifting.</span>
+<span class="sd">        source_path: Path of the source JSON file (used for error messages).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A copy of the input feature with updated seq_region / start / end / strand as needed,</span>
+<span class="sd">        or the original feature if no lifting is required.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If seq_region_start &gt; seq_region_end, if seq_region_strand is invalid, or if AGP mapping</span>
+<span class="sd">            is ambiguous/invalid.</span>
+<span class="sd">        KeyError: If AGP-driven lifting is requested but feature.seq_region is not present in the AGP index.</span>
+
+<span class="sd">    """</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region"</span><span class="p">]</span>
+    <span class="n">sr_start</span> <span class="o">=</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_start"</span><span class="p">]</span>
+    <span class="n">sr_end</span> <span class="o">=</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_end"</span><span class="p">]</span>
+    <span class="n">strand</span> <span class="o">=</span> <span class="n">feature</span><span class="p">[</span><span class="s2">"seq_region_strand"</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">sr_start</span> <span class="o">&gt;</span> <span class="n">sr_end</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"seq_region_start &gt; seq_region_end for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">sr_start</span><span class="si">}</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">sr_end</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, JsonValue]"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">feature</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">agp_by_component</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">agp_by_component</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"seq_region '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' not found as an AGP component_id (</span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+        <span class="n">part</span> <span class="o">=</span> <span class="n">_get_agp_entry_for_range</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">sr_start</span><span class="p">,</span> <span class="n">sr_end</span><span class="p">,</span> <span class="n">component_id</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">source_path</span><span class="p">)</span>
+        <span class="n">obj_id</span><span class="p">,</span> <span class="n">new_start</span><span class="p">,</span> <span class="n">new_end</span> <span class="o">=</span> <span class="n">lift_range</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">sr_start</span><span class="p">,</span> <span class="n">sr_end</span><span class="p">,</span> <span class="n">allow_revcomp</span><span class="p">)</span>
+
+        <span class="n">out</span><span class="p">[</span><span class="s2">"seq_region"</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj_id</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"seq_region_start"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_start</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"seq_region_end"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_end</span>
+
+        <span class="k">if</span> <span class="n">part</span><span class="o">.</span><span class="n">orientation</span> <span class="o">==</span> <span class="s2">"-"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">strand</span> <span class="o">==</span> <span class="s2">"+"</span><span class="p">:</span>
+                <span class="n">out</span><span class="p">[</span><span class="s2">"seq_region_strand"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"-"</span>
+            <span class="k">elif</span> <span class="n">strand</span> <span class="o">==</span> <span class="s2">"-"</span><span class="p">:</span>
+                <span class="n">out</span><span class="p">[</span><span class="s2">"seq_region_strand"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"+"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid strand value: </span><span class="si">{</span><span class="n">strand</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Feature"</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">chunk_re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">feature</span>  <span class="c1"># unchunked; nothing to do</span>
+
+    <span class="n">base</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"base"</span><span class="p">)</span>
+    <span class="n">offset</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"start"</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span>
+
+    <span class="n">out</span><span class="p">[</span><span class="s2">"seq_region"</span><span class="p">]</span> <span class="o">=</span> <span class="n">base</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"seq_region_start"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sr_start</span> <span class="o">+</span> <span class="n">offset</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"seq_region_end"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sr_end</span> <span class="o">+</span> <span class="n">offset</span>
+    <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Feature"</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_combine_feature_docs</span><span class="p">(</span>
+    <span class="n">documents</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]]],</span>
+    <span class="n">feature_list_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">coerce_feature</span><span class="p">:</span> <span class="n">CoerceFeatureFunction</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">chunk_re</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">agp_by_component</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgpEntry</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">allow_revcomp</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">required_top_level_keys</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">valid_consensus_keys</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">Feature</span><span class="p">],</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Combine feature-based JSON documents.</span>
+
+<span class="sd">    This function implements the shared logic for combining multiple</span>
+<span class="sd">    schema-valid JSON documents that contain:</span>
+<span class="sd">        - One or more required top-level metadata fields that must be identical across all inputs</span>
+<span class="sd">        (e.g. ``analysis``, ``source``, ``ncrna_tool``).</span>
+<span class="sd">        - A list of feature objects under a known key (e.g. ``repeat_features`` or ``ncrna_features``).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        documents: Iterable of ``(path, document)`` pairs.</span>
+<span class="sd">        feature_list_key: Top-level key containing the list of feature objects.</span>
+<span class="sd">        coerce_feature: Function that validates and casts raw feature JSON</span>
+<span class="sd">            objects into the expected ``TypedDict`` form.</span>
+<span class="sd">        chunk_re: Regex identifying chunked seq_region identifiers when</span>
+<span class="sd">            AGP-driven lifting is not used.</span>
+<span class="sd">        agp_by_component: Optional AGP component index enabling AGP-driven lifting.</span>
+<span class="sd">        allow_revcomp: Whether to allow reverse-orientation AGP lifting.</span>
+<span class="sd">        required_top_level_keys: List of top-level keys that must be identical</span>
+<span class="sd">            across all input documents.</span>
+<span class="sd">        valid_consensus_keys: Optional set of valid repeat_consensus keys.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A tuple containing:</span>
+<span class="sd">            - A dict of required top-level metadata values.</span>
+<span class="sd">            - The combined list of lifted features.</span>
+<span class="sd">            - The number of features read across all inputs.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError:</span>
+<span class="sd">            If:</span>
+<span class="sd">                - no documents are provided,</span>
+<span class="sd">                - an invalid consensus key was generated from a RepeatFeature.</span>
+
+<span class="sd">    """</span>
+    <span class="n">accumulator</span> <span class="o">=</span> <span class="n">_TopLevelAccumulator</span><span class="p">()</span>
+    <span class="n">combined_features</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Feature</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">total_features</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="n">any_docs</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">document</span> <span class="ow">in</span> <span class="n">documents</span><span class="p">:</span>
+        <span class="n">any_docs</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">required_top_level_keys</span><span class="p">:</span>
+            <span class="n">accumulator</span><span class="o">.</span><span class="n">require_same</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">document</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">path</span><span class="o">=</span><span class="n">filepath</span><span class="p">)</span>
+
+        <span class="n">raw_features</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"list[JsonValue]"</span><span class="p">,</span> <span class="n">document</span><span class="p">[</span><span class="n">feature_list_key</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">raw</span> <span class="ow">in</span> <span class="n">raw_features</span><span class="p">:</span>
+            <span class="n">total_features</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">feat</span> <span class="o">=</span> <span class="n">coerce_feature</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">filepath</span><span class="p">)</span>
+            <span class="n">lifted</span> <span class="o">=</span> <span class="n">_lift_feature_coords</span><span class="p">(</span>
+                <span class="n">feature</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span>
+                <span class="n">chunk_re</span><span class="o">=</span><span class="n">chunk_re</span><span class="p">,</span>
+                <span class="n">agp_by_component</span><span class="o">=</span><span class="n">agp_by_component</span><span class="p">,</span>
+                <span class="n">allow_revcomp</span><span class="o">=</span><span class="n">allow_revcomp</span><span class="p">,</span>
+                <span class="n">source_path</span><span class="o">=</span><span class="n">filepath</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">valid_consensus_keys</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">key</span> <span class="o">=</span> <span class="n">_feature_consensus_key</span><span class="p">(</span><span class="n">cast</span><span class="p">(</span><span class="s2">"RepeatFeature"</span><span class="p">,</span> <span class="n">lifted</span><span class="p">),</span> <span class="n">source_path</span><span class="o">=</span><span class="n">filepath</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_consensus_keys</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">"repeat_features reference repeat_consensus key(s) not present in repeat_consensus: "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2">)"</span>
+                    <span class="p">)</span>
+
+            <span class="n">combined_features</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lifted</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">any_docs</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No JSON files were read from the manifest (empty manifest?)"</span><span class="p">)</span>
+
+    <span class="n">top_level</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">accumulator</span><span class="o">.</span><span class="n">get_required</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">required_top_level_keys</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">top_level</span><span class="p">,</span> <span class="n">combined_features</span><span class="p">,</span> <span class="n">total_features</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_combine_repeat_json_paths</span><span class="p">(</span>
+    <span class="n">json_paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
+    <span class="n">out_json</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">chunk_re</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">agp_by_component</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgpEntry</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">allow_revcomp</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Combine JSON documents containing repeat features and consensus, with coordinate liftover.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        json_paths: Input JSON file paths (optionally gzipped).</span>
+<span class="sd">        out_json: Output path for the combined JSON document.</span>
+<span class="sd">        chunk_re: Regex identifying chunked seq_region IDs for seq_region-driven lifting.</span>
+<span class="sd">        agp_by_component: Optional AGP component index enabling AGP-driven lifting.</span>
+<span class="sd">        allow_revcomp: Whether to allow reverse-oriented AGP entries when lifting.</span>
+
+<span class="sd">    """</span>
+    <span class="n">consensus_by_key</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RepeatConsensus</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">document</span> <span class="ow">in</span> <span class="n">_iterate_validated_documents</span><span class="p">(</span><span class="n">json_paths</span><span class="p">):</span>
+        <span class="n">incoming</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"list[JsonValue]"</span><span class="p">,</span> <span class="n">document</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"repeat_consensus"</span><span class="p">,</span> <span class="p">[]))</span>
+        <span class="n">_merge_repeat_consensus</span><span class="p">(</span><span class="n">consensus_by_key</span><span class="p">,</span> <span class="n">incoming</span><span class="p">,</span> <span class="n">filepath</span><span class="p">)</span>
+
+    <span class="n">top_level</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">total_features</span> <span class="o">=</span> <span class="n">_combine_feature_docs</span><span class="p">(</span>
+        <span class="n">documents</span><span class="o">=</span><span class="n">_iterate_validated_documents</span><span class="p">(</span><span class="n">json_paths</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">feature_list_key</span><span class="o">=</span><span class="s2">"repeat_features"</span><span class="p">,</span>
+        <span class="n">coerce_feature</span><span class="o">=</span><span class="n">_coerce_repeat_feature</span><span class="p">,</span>
+        <span class="n">chunk_re</span><span class="o">=</span><span class="n">chunk_re</span><span class="p">,</span>
+        <span class="n">agp_by_component</span><span class="o">=</span><span class="n">agp_by_component</span><span class="p">,</span>
+        <span class="n">allow_revcomp</span><span class="o">=</span><span class="n">allow_revcomp</span><span class="p">,</span>
+        <span class="n">required_top_level_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">"analysis"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">],</span>
+        <span class="n">valid_consensus_keys</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="n">consensus_by_key</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+    <span class="p">)</span>
+
+    <span class="n">repeat_features</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"list[RepeatFeature]"</span><span class="p">,</span> <span class="n">features</span><span class="p">)</span>
+
+    <span class="n">combined_json</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"analysis"</span><span class="p">:</span> <span class="n">top_level</span><span class="p">[</span><span class="s2">"analysis"</span><span class="p">],</span>
+        <span class="s2">"source"</span><span class="p">:</span> <span class="n">top_level</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span>
+        <span class="s2">"repeat_consensus"</span><span class="p">:</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"JsonValue"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">consensus_by_key</span><span class="o">.</span><span class="n">values</span><span class="p">())),</span>
+        <span class="s2">"repeat_features"</span><span class="p">:</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"JsonValue"</span><span class="p">,</span> <span class="n">repeat_features</span><span class="p">),</span>
+    <span class="p">}</span>
+
+    <span class="n">_write_and_validate</span><span class="p">(</span><span class="n">out_json</span><span class="p">,</span> <span class="n">combined_json</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Read </span><span class="si">{</span><span class="n">total_features</span><span class="si">}</span><span class="s2"> repeat_feature(s); wrote </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">)</span><span class="si">}</span><span class="s2"> repeat_feature(s)"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_combine_ncrna_json_paths</span><span class="p">(</span>
+    <span class="n">json_paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
+    <span class="n">out_json</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">chunk_re</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">agp_by_component</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgpEntry</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">allow_revcomp</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Combine JSON documents containing ncRNA features for a single tool, with coordinate liftover.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        json_paths: Input JSON file paths (optionally gzipped). All files must conform to the</span>
+<span class="sd">            ``load_features`` schema and contain ``ncrna_features`` and ``ncrna_tool`` top-level keys.</span>
+<span class="sd">        out_json: Output path for the combined JSON document.</span>
+<span class="sd">        chunk_re: Regex identifying chunked seq_region IDs for seq_region-driven coordinate lifting.</span>
+<span class="sd">            Must define named groups ``base`` and ``start``.</span>
+<span class="sd">        agp_by_component: Optional AGP component index enabling AGP-driven lifting. If provided,</span>
+<span class="sd">            ``feature.seq_region`` is treated as an AGP component_id and coordinates are lifted into AGP</span>
+<span class="sd">            object coordinates.</span>
+<span class="sd">        allow_revcomp: Whether to allow reverse-oriented AGP entries when lifting.</span>
+<span class="sd">            If True and an AGP entry has orientation '-', feature strand will be flipped.</span>
+
+<span class="sd">    """</span>
+    <span class="n">top_level</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">total_features</span> <span class="o">=</span> <span class="n">_combine_feature_docs</span><span class="p">(</span>
+        <span class="n">documents</span><span class="o">=</span><span class="n">_iterate_validated_documents</span><span class="p">(</span><span class="n">json_paths</span><span class="p">),</span>
+        <span class="n">feature_list_key</span><span class="o">=</span><span class="s2">"ncrna_features"</span><span class="p">,</span>
+        <span class="n">coerce_feature</span><span class="o">=</span><span class="n">_coerce_ncrna_feature</span><span class="p">,</span>
+        <span class="n">chunk_re</span><span class="o">=</span><span class="n">chunk_re</span><span class="p">,</span>
+        <span class="n">agp_by_component</span><span class="o">=</span><span class="n">agp_by_component</span><span class="p">,</span>
+        <span class="n">allow_revcomp</span><span class="o">=</span><span class="n">allow_revcomp</span><span class="p">,</span>
+        <span class="n">required_top_level_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">"analysis"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"ncrna_tool"</span><span class="p">],</span>
+    <span class="p">)</span>
+
+    <span class="n">combined_json</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"analysis"</span><span class="p">:</span> <span class="n">top_level</span><span class="p">[</span><span class="s2">"analysis"</span><span class="p">],</span>
+        <span class="s2">"source"</span><span class="p">:</span> <span class="n">top_level</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span>
+        <span class="s2">"ncrna_tool"</span><span class="p">:</span> <span class="n">top_level</span><span class="p">[</span><span class="s2">"ncrna_tool"</span><span class="p">],</span>
+        <span class="s2">"ncrna_features"</span><span class="p">:</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"JsonValue"</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"list[NcRNAFeature]"</span><span class="p">,</span> <span class="n">features</span><span class="p">)),</span>
+    <span class="p">}</span>
+
+    <span class="n">_write_and_validate</span><span class="p">(</span><span class="n">out_json</span><span class="p">,</span> <span class="n">combined_json</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Read </span><span class="si">{</span><span class="n">total_features</span><span class="si">}</span><span class="s2"> ncrna_feature(s); wrote </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">)</span><span class="si">}</span><span class="s2"> ncrna_feature(s)"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="combine_feature_json">
+<a class="viewcode-back" href="../../../../../reference/ensembl.io.genomio.features.html#ensembl.io.genomio.features.combine_json.combine_feature_json">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">combine_feature_json</span><span class="p">(</span>
+    <span class="n">json_manifest</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">out_json</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">chunk_re</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">_CHUNK_RE_STRING</span><span class="p">),</span>
+    <span class="n">agp_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">allow_revcomp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Combine JSON documents from split/chunked inputs and performs coordinate liftover.</span>
+
+<span class="sd">    Supports load_features schema documents containing either repeat features with (optional) consensus,</span>
+<span class="sd">    or ncRNA features for a single tool.</span>
+
+<span class="sd">    Liftover modes:</span>
+
+<span class="sd">    1) AGP-driven (recommended):</span>
+
+<span class="sd">        - Treats feature.seq_region as AGP component_id (part_id).</span>
+<span class="sd">        - Lifts seq_region_start/end into AGP object coordinates (record_start/end).</span>
+<span class="sd">        - Replaces seq_region with AGP object id (record).</span>
+<span class="sd">        - If AGP orientation is '-', flips seq_region_strand (requires ``--allow-revcomp``).</span>
+
+<span class="sd">    2) Header-driven (no AGP):</span>
+
+<span class="sd">        - Parses seq_region with ``chunk-id-regex``</span>
+<span class="sd">        - Replaces seq_region with base id and shift coordinates by (chunk_start - 1).</span>
+
+<span class="sd">    Merging:</span>
+
+<span class="sd">    - Features are concatenated after lifting.</span>
+<span class="sd">    - Top-level metadata must be identical across input files.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        json_manifest: Path to a manifest file containing one JSON file path</span>
+<span class="sd">            per line. Files may be gzipped.</span>
+<span class="sd">        out_json: Destination path for the combined JSON output.</span>
+<span class="sd">        chunk_re: Compiled regex used to identify chunked seq_region identifiers</span>
+<span class="sd">            and extract coordinate offsets when AGP-driven lifting is not used.</span>
+<span class="sd">            Must define named groups ``base`` and ``start``.</span>
+<span class="sd">        agp_file: Optional AGP file enabling AGP-driven coordinate lifting.</span>
+<span class="sd">            If provided, ``feature.seq_region`` values are interpreted as AGP</span>
+<span class="sd">            component IDs.</span>
+<span class="sd">        allow_revcomp: Whether to allow reverse-oriented AGP entries when</span>
+<span class="sd">            lifting coordinates. If True and an AGP entry has orientation '-',</span>
+<span class="sd">            feature strand will be flipped.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If:</span>
+
+<span class="sd">            - the manifest is empty,</span>
+<span class="sd">            - mixed load types (repeat vs ncRNA) are detected in the manifest,</span>
+<span class="sd">            - required top-level metadata fields differ between inputs,</span>
+<span class="sd">            - consensus validation fails (repeat mode),</span>
+<span class="sd">            - features reference missing repeat_consensus keys (repeat mode),</span>
+<span class="sd">            - feature coordinates are invalid or coordinate lifting is ambiguous.</span>
+<span class="sd">        KeyError: If AGP-driven lifting is requested but a feature.seq_region is not present in the</span>
+<span class="sd">            AGP component index.</span>
+
+<span class="sd">    """</span>
+    <span class="n">json_paths</span> <span class="o">=</span> <span class="n">get_paths_from_manifest</span><span class="p">(</span><span class="n">json_manifest</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">json_paths</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No JSON files were read from the manifest (empty manifest?)"</span><span class="p">)</span>
+
+    <span class="n">agp_by_component</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgpEntry</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">agp_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">agp_records</span> <span class="o">=</span> <span class="n">parse_agp</span><span class="p">(</span><span class="n">agp_file</span><span class="p">,</span> <span class="n">allow_revcomp</span><span class="p">)</span>
+        <span class="n">agp_by_component</span> <span class="o">=</span> <span class="n">build_component_index</span><span class="p">(</span><span class="n">agp_records</span><span class="p">)</span>
+
+    <span class="c1"># Detect from first document, then enforce all documents match.</span>
+    <span class="n">first_doc</span> <span class="o">=</span> <span class="n">_load_json_document</span><span class="p">(</span><span class="n">json_paths</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">load_type</span> <span class="o">=</span> <span class="n">_detect_load_type</span><span class="p">(</span><span class="n">first_doc</span><span class="p">,</span> <span class="n">json_paths</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="n">mismatched</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">json_paths</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="n">_load_json_document</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_detect_load_type</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">!=</span> <span class="n">load_type</span><span class="p">:</span>
+            <span class="n">mismatched</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">mismatched</span><span class="p">:</span>
+        <span class="n">paths</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  - </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">mismatched</span><span class="p">[:</span><span class="n">_MISMATCH_ERRORS_TO_REPORT</span><span class="p">])</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mismatched</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">_MISMATCH_ERRORS_TO_REPORT</span><span class="p">:</span>
+            <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">extra</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">  (+</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">mismatched</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">_MISMATCH_ERRORS_TO_REPORT</span><span class="si">}</span><span class="s2"> more)"</span>
+
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Mixed load types detected in manifest </span><span class="si">{</span><span class="n">json_manifest</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="sa">f</span><span class="s2">"First file is '</span><span class="si">{</span><span class="n">load_type</span><span class="si">}</span><span class="s2">', but these differ:</span><span class="se">\n</span><span class="si">{</span><span class="n">paths</span><span class="si">}{</span><span class="n">extra</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">load_type</span> <span class="o">==</span> <span class="s2">"repeat"</span><span class="p">:</span>
+        <span class="n">_combine_repeat_json_paths</span><span class="p">(</span>
+            <span class="n">json_paths</span><span class="p">,</span>
+            <span class="n">out_json</span><span class="p">,</span>
+            <span class="n">chunk_re</span><span class="o">=</span><span class="n">chunk_re</span><span class="p">,</span>
+            <span class="n">agp_by_component</span><span class="o">=</span><span class="n">agp_by_component</span><span class="p">,</span>
+            <span class="n">allow_revcomp</span><span class="o">=</span><span class="n">allow_revcomp</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">_combine_ncrna_json_paths</span><span class="p">(</span>
+            <span class="n">json_paths</span><span class="p">,</span>
+            <span class="n">out_json</span><span class="p">,</span>
+            <span class="n">chunk_re</span><span class="o">=</span><span class="n">chunk_re</span><span class="p">,</span>
+            <span class="n">agp_by_component</span><span class="o">=</span><span class="n">agp_by_component</span><span class="p">,</span>
+            <span class="n">allow_revcomp</span><span class="o">=</span><span class="n">allow_revcomp</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Wrote combined file to </span><span class="si">{</span><span class="n">out_json</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse command-line arguments for the feature JSON combining CLI.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        argv: Optional argument vector (excluding program name). If `None`, arguments are read from</span>
+<span class="sd">        ``sys.argv``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Parsed argparse namespace with validated options and logging configuration applied.</span>
+
+<span class="sd">    """</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span>
+        <span class="s2">"--json-manifest"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"TXT"</span><span class="p">,</span>
+        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Manifest file containing paths of schema-valid JSON files (which may be gzipped) to be combined."</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_dst_path</span><span class="p">(</span>
+        <span class="s2">"--out-json"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"JSON"</span><span class="p">,</span>
+        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Path for combined JSON output."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_src_path</span><span class="p">(</span>
+        <span class="s2">"--agp-file"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"AGP"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">SUPPRESS</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Optional AGP file; if provided, coordinate lifting uses AGP component mapping."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--allow-revcomp"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Allow reverse-orientation lifting if AGP orientation is '-' (also flips feature strand)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--chunk-id-regex"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="s2">"REGEX"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">_CHUNK_RE_STRING</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Regex used to identify chunked sequence IDs and extract coordinates when no AGP is provided. "</span>
+            <span class="s2">"Must define named groups 'base' and 'start'."</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--version"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"version"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">ensembl</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">genomio</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_log_arguments</span><span class="p">()</span>
+
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">init_logging_with_args</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">args</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run the JSON combining CLI."""</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">chunk_re</span> <span class="o">=</span> <span class="n">validate_regex</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">chunk_id_regex</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">combine_feature_json</span><span class="p">(</span>
+            <span class="n">json_manifest</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">json_manifest</span><span class="p">,</span>
+            <span class="n">out_json</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">out_json</span><span class="p">,</span>
+            <span class="n">agp_file</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="s2">"agp_file"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">allow_revcomp</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">allow_revcomp</span><span class="p">,</span>
+            <span class="n">chunk_re</span><span class="o">=</span><span class="n">chunk_re</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error combining feature JSON from files in </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">json_manifest</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016-2026, EMBL-European Bioinformatics Institute.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
