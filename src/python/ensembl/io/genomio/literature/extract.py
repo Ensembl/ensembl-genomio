@@ -383,22 +383,51 @@ def find_level_mentions(
     return mentions
 
 
-# Mechanism words almost always describe the focal organism. Suppress only
-# when an ancestor noun sits IMMEDIATELY next to the term (e.g. "allopolyploid
-# ancestor"), not merely somewhere in the sentence ("allohexaploid arising
-# from a tetraploid progenitor" still describes the organism).
-_MECH_ANCESTOR_RE = re.compile(r"ancestor|ancestral|progenitor|\brelativ|\bdonor", re.IGNORECASE)
+# Mechanism words almost always describe the focal organism. Do not use a broad
+# character window to infer the subject: an unrelated "ancestor" elsewhere in a
+# sentence must not suppress a valid organism-level mechanism.
+_MECH_ANCESTOR_RE = re.compile(
+    r"(?:ancestor|ancestral\s+(?:species|line|genome)|progenitor|"
+    r"parental\s+(?:species|line|genome)|donor|relative)",
+    re.IGNORECASE,
+)
+_MECH_ANCESTOR_AFTER_RE = re.compile(
+    rf"^\s*(?:an?|the|its|their|this)?\s*{_MECH_ANCESTOR_RE.pattern}\b",
+    re.IGNORECASE,
+)
+_MECH_ANCESTOR_BEFORE_RE = re.compile(
+    rf"\b{_MECH_ANCESTOR_RE.pattern}\s+(?:that\s+|which\s+)?"
+    r"(?:was|were|is|are|became|remained)\s*$",
+    re.IGNORECASE,
+)
+_MECH_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+|[;:]")
+
+
+def _mechanism_describes_ancestor(sentence: str, start: int, end: int) -> bool:
+    """Return whether a mechanism occurrence belongs to an ancestor-like subject."""
+    before = sentence[:start]
+    after = sentence[end:]
+
+    # allopolyploid ancestor / allopolyploid progenitor
+    if _MECH_ANCESTOR_AFTER_RE.search(after):
+        return True
+
+    # ancestor was allopolyploid / progenitor became autopolyploid
+    return bool(_MECH_ANCESTOR_BEFORE_RE.search(before[-100:]))
 
 
 def detect_mechanism(text: str, window: int = 22) -> Optional[str]:
-    """Return the most specific organism-level polyploidy mechanism, or None."""
+    """Return the most specific organism-level mechanism, or None.
+
+    ``window`` is retained for API compatibility; ancestor classification is now
+    sentence- and relationship-based rather than character-window-based.
+    """
     best, best_rank = None, -1
     for name, rx, rank in _MECH_PATTERNS:
-        # A term that qualifies an ancestor ("allopolyploid ancestor") is skipped, but a
-        # later mention of the same term may still describe the organism itself.
         describes_organism = any(
-            not _MECH_ANCESTOR_RE.search(text[max(0, match.start() - window) : match.end() + window])
-            for match in rx.finditer(text)
+            not _mechanism_describes_ancestor(sentence, match.start(), match.end())
+            for sentence in _MECH_SENTENCE_RE.split(text)
+            for match in rx.finditer(sentence)
         )
         if describes_organism and rank > best_rank:
             best, best_rank = name, rank
