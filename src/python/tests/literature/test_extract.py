@@ -518,43 +518,6 @@ def test_extract_sex(sections: dict, expected: tuple) -> None:
 
 
 @pytest.mark.parametrize(
-    ("abstract", "sections", "expected"),
-    [
-        pytest.param(
-            "Apple orchards of Malus domestica Borkh. were sampled.",
-            {},
-            "Malus domestica",
-            id="Abstract, name with authority preferred",
-        ),
-        pytest.param(
-            "",
-            {"Methods": ("Prunus persica", 0.8), "Introduction": ("Pyrus communis grows", 1.5)},
-            "Pyrus communis",
-            id="High-weight section first",
-        ),
-        pytest.param("", {"Methods": ("Prunus persica", 0.8)}, "Prunus persica", id="Any non-noise section"),
-        pytest.param("", {"Methods": ("2n = 40", 0.8)}, "unknown", id="Not found"),
-        pytest.param(
-            "The genome of Malus domestica is presented.",
-            {},
-            "Malus domestica",
-            id="Binomial after prose",
-        ),
-    ],
-)
-def test_extract_species(abstract: str, sections: dict, expected: str) -> None:
-    """Test :func:`extract.extract_species`.
-
-    Args:
-        abstract: Abstract text.
-        sections: Weighted sections.
-        expected: Expected species name.
-
-    """
-    assert extract.extract_species({"Abstract": abstract}, sections) == expected
-
-
-@pytest.mark.parametrize(
     ("assembly", "expected_species", "expected_chromosomes", "expected_count"),
     [
         pytest.param(
@@ -571,13 +534,6 @@ def test_extract_species(abstract: str, sections: dict, expected: str) -> None:
             {"value": "20", "source": "ncbi"},
             20,
             id="NCBI fields used",
-        ),
-        pytest.param(
-            {"assembly_accession": "GCA_1.1"},
-            {"value": "Pyrus communis", "source": "text_extraction"},
-            {"value": "38", "section": "Abstract", "source": "text_extraction"},
-            None,
-            id="Text fills the gaps",
         ),
     ],
 )
@@ -617,14 +573,33 @@ def test_extract_metadata(
     assert (result["cultivars"], result["sex"]["value"]) == (["Bartlett"], "female")
 
 
+def test_extract_metadata_requires_ncbi_scientific_name() -> None:
+    """Text must not replace a missing NCBI scientific name."""
+    with pytest.raises(extract.MissingNCBIScientificNameError, match="scientific_name is missing"):
+        extract.extract_metadata(
+            {"sections": {"Abstract": "Pyrus communis is tetraploid."}},
+            {"assembly_accession": "GCA_1.1", "taxon_id": "123"},
+        )
+
+
 @pytest.mark.parametrize(
     ("assembly", "expected"),
     [
         pytest.param(
-            {"taxon_id": "3818", "reference_ploidy": 6}, (6, "GoaT", "from_reference"), id="GoaT preferred"
+            {"taxon_id": "3818", "scientific_name": "Arachis hypogaea", "reference_ploidy": 6},
+            (6, "GoaT", "from_reference"),
+            id="GoaT preferred",
         ),
-        pytest.param({"taxon_id": "3818"}, (4, "reference_db", "from_reference"), id="Built-in table"),
-        pytest.param({"taxon_id": "9606"}, (None, None, None), id="No reference"),
+        pytest.param(
+            {"taxon_id": "3818", "scientific_name": "Arachis hypogaea"},
+            (4, "reference_db", "from_reference"),
+            id="Built-in table",
+        ),
+        pytest.param(
+            {"taxon_id": "9606", "scientific_name": "Homo sapiens"},
+            (None, None, None),
+            id="No reference",
+        ),
     ],
 )
 @patch("ensembl.io.genomio.literature.extract.extract_ploidy")
