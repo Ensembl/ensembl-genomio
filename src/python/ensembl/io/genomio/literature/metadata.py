@@ -16,6 +16,7 @@
 
 import logging
 import re as _re
+import time
 from xml.etree import ElementTree as _ET
 
 import requests
@@ -25,63 +26,171 @@ from ensembl.io.genomio.literature.ncbi import entrez_get
 logger = logging.getLogger(__name__)
 
 
+class MissingNCBIScientificNameError(RuntimeError):
+    """Raised when NCBI does not provide an assembly scientific name."""
+
+
+class NCBIAssemblyNotFoundError(RuntimeError):
+    """Raised when NCBI returns no assembly report."""
+
+
+class NCBIRequestError(RuntimeError):
+    """Raised when the NCBI Datasets request fails."""
+
+
+class NCBIResponseError(RuntimeError):
+    """Raised when NCBI returns an invalid assembly response."""
+
+
+class GoaTRequestError(RuntimeError):
+    """Raised when a GoaT request fails after retries."""
+
+
+_TRANSIENT_STATUS_CODES = {429, 500, 502, 503, 504}
+
+
+def _request_ncbi_datasets(url: str, attempts: int = 3, timeout: int = 30) -> requests.Response:
+    """Request an NCBI Datasets URL with bounded exponential backoff.
+
+    Retries connection/timeouts, rate limiting, and transient 5xx responses.
+    Permanent HTTP errors, such as 400 or 404, fail immediately.
+    """
+    for attempt in range(attempts):
+        try:
+            response = requests.get(url, timeout=timeout)
+            response.raise_for_status()
+            return response
+        except requests.RequestException as error:
+            status = getattr(error.response, "status_code", None)
+            retryable = status in _TRANSIENT_STATUS_CODES or isinstance(
+                error, (requests.ConnectionError, requests.Timeout)
+            )
+            if not retryable or attempt == attempts - 1:
+                raise NCBIRequestError(f"NCBI request failed for {url!r}") from error
+
+            delay = 2**attempt
+            logger.warning(
+                f"  [NCBI] transient request failure ({status or type(error).__name__}); "
+                f"retrying in {delay}s ({attempt + 1}/{attempts - 1})"
+            )
+            time.sleep(delay)
+
+    raise NCBIRequestError(f"NCBI request failed for {url!r}")
+
+
 def _fetch_assembly_report(accession: str) -> list:
-    """Query NCBI Datasets for one accession's dataset report; return the raw
-    reports list (empty on any failure). Isolated so callers can retry with a
-    different accession form (e.g. version-less) without duplicating HTTP logic."""
+    """Return the raw NCBI Datasets reports for an accession."""
     url = f"https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession" f"/{accession}/dataset_report"
+    response = _request_ncbi_datasets(url)
+
     try:
-        response = requests.get(url, timeout=30)
-        response.raise_for_status()
-        return response.json().get("reports", [])
-    except (requests.RequestException, ValueError) as e:
-        logger.warning(f"  [NCBI] Failed to fetch {accession}: {e}")
-        return []
+        payload = response.json()
+    except ValueError as e:
+        logger.warning(f"  [NCBI] Invalid response for {accession}: {e}")
+        raise NCBIResponseError(f"Invalid NCBI response for {accession!r}") from e
+
+    if not isinstance(payload, dict):
+        raise NCBIResponseError(f"Invalid NCBI response shape for {accession!r}")
+
+    reports = payload.get("reports", [])
+    if not isinstance(reports, list):
+        raise NCBIResponseError(f"Invalid NCBI reports field for {accession!r}")
+
+    return reports
+
+
+def _request_goat(taxon_id: str, attempts: int = 3, timeout: int = 30) -> requests.Response:
+    """Request GoaT with bounded retries for transient failures."""
+    url = "https://goat.genomehubs.org/api/v2/record"
+    params = {"recordId": str(taxon_id), "result": "taxon", "taxonomy": "ncbi"}
+
+    for attempt in range(attempts):
+        try:
+            response = requests.get(url, params=params, timeout=timeout)
+            response.raise_for_status()
+            return response
+        except requests.RequestException as error:
+            status = getattr(error.response, "status_code", None)
+            retryable = status in _TRANSIENT_STATUS_CODES or isinstance(
+                error, (requests.ConnectionError, requests.Timeout)
+            )
+            if not retryable or attempt == attempts - 1:
+                raise GoaTRequestError(f"GoaT request failed for taxon {taxon_id!r}") from error
+
+            delay = 2**attempt
+            logger.warning(
+                f"  [GoaT] transient request failure ({status or type(error).__name__}); "
+                f"retrying in {delay}s ({attempt + 1}/{attempts - 1})"
+            )
+            time.sleep(delay)
+
+    raise GoaTRequestError(f"GoaT request failed for taxon {taxon_id!r}")
 
 
 def fetch_assembly_metadata(accession: str) -> dict:
     """Fetch an assembly's NCBI Datasets metadata (species, taxon_id, common name,
     linked PMIDs, chromosome number), retrying without a stale version suffix.
-    Returns a dict with empty/None fields if no report is found."""
+    ``scientific_name`` is required; ``taxon_id`` is optional.
+    """
     reports = _fetch_assembly_report(accession)
 
     # A stale version suffix (e.g. GCA_000001405.15 when .29 is current) makes
     # NCBI return an empty report. A version-less accession resolves to the
     # latest version, so retry without the ".N" suffix before giving up — this
     # keeps the pipeline working when accession lists drift out of date.
-    resolved_accession = accession
     if not reports and "." in accession:
-        base = accession.split(".")[0]
+        base = accession.split(".", maxsplit=1)[0]
         logger.info(f"  [NCBI] No report for {accession}; retrying latest version ({base}) ...")
         reports = _fetch_assembly_report(base)
 
     if not reports:
         logger.info(f"  [NCBI] No report found for {accession}")
-        return {
-            "assembly_accession": accession,
-            "chromosome_number": None,
-            "chromosome_source": None,
-        }
+        raise NCBIAssemblyNotFoundError(f"NCBI assembly report not found for {accession!r}")
 
     report = reports[0]
-    resolved_accession = report.get("accession") or resolved_accession
-    assembly_info = report.get("assembly_info", {})
-    organism = report.get("organism", {})
-    assembly_stats = report.get("assembly_stats", {})
+    if not isinstance(report, dict):
+        raise NCBIResponseError(f"Invalid NCBI report for {accession!r}")
+
+    resolved_accession = report.get("accession")
+    if not isinstance(resolved_accession, str) or not resolved_accession.strip():
+        raise NCBIResponseError(f"NCBI report has no accession for {accession!r}")
+
+    assembly_info = report.get("assembly_info") or {}
+    organism = report.get("organism") or {}
+    assembly_stats = report.get("assembly_stats") or {}
+    if not all(isinstance(value, dict) for value in (assembly_info, organism, assembly_stats)):
+        raise NCBIResponseError(f"Invalid nested NCBI metadata for {accession!r}")
+
+    scientific_name = (organism.get("organism_name") or "").strip()
+
+    if not scientific_name:
+        raise MissingNCBIScientificNameError(
+            f"NCBI scientific_name is missing for assembly {resolved_accession or accession!r}"
+        )
 
     chromosome_number = assembly_stats.get("total_number_of_chromosomes") or assembly_info.get(
         "chromosome_count"
     )
 
-    raw_pmid = assembly_info.get("linked_pmid") or assembly_info.get("biosample", {}).get("linked_pmid")
-    linked_pmids = raw_pmid if isinstance(raw_pmid, list) else [raw_pmid] if raw_pmid else []
+    biosample = assembly_info.get("biosample") or {}
+    if not isinstance(biosample, dict):
+        biosample = {}
+    linked_pmid_field = assembly_info.get("linked_pmid") or biosample.get("linked_pmid")
+    pmid_values = (
+        linked_pmid_field
+        if isinstance(linked_pmid_field, list)
+        else [linked_pmid_field]
+        if linked_pmid_field
+        else []
+    )
+    linked_pmids = list(dict.fromkeys(str(pmid).strip() for pmid in pmid_values if str(pmid).strip()))
 
     return {
         "assembly_accession": resolved_accession,
         "assembly_name": assembly_info.get("assembly_name"),
-        "taxon_id": str(organism.get("tax_id") or ""),
-        "scientific_name": organism.get("organism_name"),
-        "common_name": organism.get("common_name"),  # NEW — mentor: search by common name too
+        "taxon_id": str(organism.get("tax_id") or "") or None,
+        "scientific_name": scientific_name,
+        "common_name": organism.get("common_name"),
         "linked_pmids": linked_pmids,
         "chromosome_number": chromosome_number,
         "chromosome_source": "ncbi" if chromosome_number else None,
@@ -90,7 +199,8 @@ def fetch_assembly_metadata(accession: str) -> dict:
 
 def fetch_taxonomy_common_name(taxon_id: str) -> str | None:
     """Look up a taxon's common name from NCBI Taxonomy (GenBank common name
-    preferred), or None if unavailable."""
+    preferred), or None if unavailable.
+    """
     # Caller (enrich_assembly_metadata) guards on taxon_id before calling this.
     try:
         r = entrez_get("efetch.fcgi", {"db": "taxonomy", "id": str(taxon_id)})
@@ -124,23 +234,20 @@ def fetch_goat_reference(taxon_id: str) -> dict:
     Any unexpected shape -> returns Nones so the pipeline falls back safely.
     """
     out: dict[str, int | None] = {"reference_ploidy": None, "reference_chromosome": None}
-    # Caller (enrich_assembly_metadata) guards on taxon_id before calling this.
-    url = "https://goat.genomehubs.org/api/v2/record"
+    # GoaT is optional when no taxon ID is available.
+    if not str(taxon_id).isdigit():
+        return out
+
     try:
-        r = requests.get(
-            url,
-            params={
-                "recordId": str(taxon_id),
-                "result": "taxon",
-                "taxonomy": "ncbi",
-            },
-            timeout=30,
-        )
-        r.raise_for_status()
-        recs = r.json().get("records", [])
+        r = _request_goat(taxon_id)
+        payload = r.json()
+        recs = payload.get("records", []) if isinstance(payload, dict) else []
         if not recs:
             return out
-        attrs = (recs[0].get("record", {}) or {}).get("attributes", {}) or {}
+        first_record = recs[0] if isinstance(recs[0], dict) else {}
+        attrs = (first_record.get("record", {}) or {}).get("attributes", {}) or {}
+        if not isinstance(attrs, dict):
+            return out
 
         def _direct_int(*keys: str, unanimous: bool = False) -> int | None:
             # try each attribute key in order; accept only directly-measured values
@@ -161,13 +268,14 @@ def fetch_goat_reference(taxon_id: str) -> dict:
                     if value is None:
                         continue
                     match = _re.search(r"\d+", str(value))
-                    if match:
+                    if match and int(match.group()) > 0:
                         return int(match.group())
             return None
 
         out["reference_ploidy"] = _direct_int("ploidy", "ploidy_inferred", unanimous=True)
         out["reference_chromosome"] = _direct_int("chromosome_number", "haploid_chromosome_count")
-    except (requests.RequestException, ValueError, KeyError, TypeError):
+    except (GoaTRequestError, ValueError, KeyError, TypeError) as error:
+        logger.warning(f"  [GoaT] Failed to fetch references for taxon {taxon_id}: {error}")
         pass
     return out
 
