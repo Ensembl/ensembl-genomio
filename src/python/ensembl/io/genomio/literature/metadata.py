@@ -17,6 +17,7 @@
 import logging
 import re as _re
 import time
+from typing import Any
 from xml.etree import ElementTree as _ET
 
 import requests
@@ -24,6 +25,8 @@ import requests
 from ensembl.io.genomio.literature.ncbi import entrez_get
 
 logger = logging.getLogger(__name__)
+
+Metadata = dict[str, Any]
 
 
 class MissingNCBIScientificNameError(RuntimeError):
@@ -78,8 +81,8 @@ def _request_ncbi_datasets(url: str, attempts: int = 3, timeout: int = 30) -> re
     raise NCBIRequestError(f"NCBI request failed for {url!r}")
 
 
-def _fetch_assembly_report(accession: str) -> list:
-    """Return the raw NCBI Datasets reports for an accession."""
+def _fetch_assembly_report(accession: str) -> list[Metadata]:
+    """Return raw NCBI Datasets reports for an assembly accession."""
     url = f"https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession" f"/{accession}/dataset_report"
     response = _request_ncbi_datasets(url)
 
@@ -127,9 +130,10 @@ def _request_goat(taxon_id: str, attempts: int = 3, timeout: int = 30) -> reques
     raise GoaTRequestError(f"GoaT request failed for taxon {taxon_id!r}")
 
 
-def fetch_assembly_metadata(accession: str) -> dict:
-    """Fetch an assembly's NCBI Datasets metadata (species, taxon_id, common name,
-    linked PMIDs, chromosome number), retrying without a stale version suffix.
+def fetch_assembly_metadata(accession: str) -> Metadata:
+    """Fetch required assembly identity and optional metadata from NCBI Datasets.
+
+    A versionless accession is retried when the requested version has no report.
     ``scientific_name`` is required; ``taxon_id`` is optional.
     """
     reports = _fetch_assembly_report(accession)
@@ -198,9 +202,7 @@ def fetch_assembly_metadata(accession: str) -> dict:
 
 
 def fetch_taxonomy_common_name(taxon_id: str) -> str | None:
-    """Look up a taxon's common name from NCBI Taxonomy (GenBank common name
-    preferred), or None if unavailable.
-    """
+    """Return the preferred NCBI Taxonomy common name for a taxon, if available."""
     # Caller (enrich_assembly_metadata) guards on taxon_id before calling this.
     try:
         r = entrez_get("efetch.fcgi", {"db": "taxonomy", "id": str(taxon_id)})
@@ -220,8 +222,8 @@ def fetch_taxonomy_common_name(taxon_id: str) -> str | None:
     return None
 
 
-def fetch_goat_reference(taxon_id: str) -> dict:
-    """Look up taxon-level reference ploidy / chromosome number from GoaT.
+def fetch_goat_reference(taxon_id: str) -> Metadata:
+    """Return direct GoaT ploidy and chromosome references for a taxon.
 
     GoaT stores attributes under records[0].record.attributes. Each attribute
     carries an `aggregation_source`: "direct" = a directly measured/curated
@@ -280,8 +282,8 @@ def fetch_goat_reference(taxon_id: str) -> dict:
     return out
 
 
-def enrich_assembly_metadata(assembly: dict) -> dict:
-    """Fill common_name (if missing) and attach GoaT reference values, using taxon_id."""
+def enrich_assembly_metadata(assembly: Metadata) -> Metadata:
+    """Add optional taxonomy and GoaT values to an assembly metadata record."""
     taxon_id = assembly.get("taxon_id")
     if not taxon_id:
         return assembly
