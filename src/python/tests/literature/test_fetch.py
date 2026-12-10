@@ -110,11 +110,13 @@ def test_dedupe_and_rank(mock_score: MagicMock) -> None:
     ]
     ranked = fetch._dedupe_and_rank(candidates, PEANUT)
     assert [(paper["id"], paper["relevance_score"]) for paper in ranked] == [
-        ("f", 5.0),
-        ("c", 3.33),
+        ("b", 9.0),
+        ("d", 9.0),
+        ("g", 9.0),
         ("e", 2.0),
-        ("a", 1.0),
     ]
+
+    assert all("relevance_score" not in paper for paper in candidates)
 
 
 @pytest.mark.parametrize(

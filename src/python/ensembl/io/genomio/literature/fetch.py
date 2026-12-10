@@ -126,7 +126,6 @@ def _contains_phrase(text: str, phrase: str) -> bool:
     """Return whether ``phrase`` occurs as a complete phrase in ``text``."""
     return bool(re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text, re.IGNORECASE))
 
-
 def _paper_score_breakdown(paper: dict, identifiers: dict) -> dict[str, float]:
     """Return the individual relevance signals used to score a paper."""
     title = (paper.get("title") or "").lower()
@@ -215,24 +214,78 @@ def score_paper_candidate(paper: dict, identifiers: dict) -> float:
     return round(sum(_paper_score_breakdown(paper, identifiers).values()), 2)
 
 
-def _dedupe_and_rank(candidates: list, identifiers: dict) -> list:
-    """Drop duplicate papers across sources, attach relevance_score, sort desc."""
-    seen = set()
-    rank = []
-    for paper in candidates:
-        key = (
-            (paper.get("pmid") or "").strip()
-            or (paper.get("pmcid") or paper.get("pmCid") or "").strip()
-            or (paper.get("doi") or "").strip()
-            or (paper.get("title", "")[:80].lower())
-        )
-        if not key or key in seen:
+def _normalise_identifier(value: object, kind: str) -> str:
+    """Normalise a paper identifier for duplicate detection."""
+    identifier = str(value or "").strip().casefold()
+    if kind == "doi":
+        identifier = re.sub(r"^https?://doi\.org/", "", identifier)
+        identifier = re.sub(r"^doi:", "", identifier)
+    return identifier
+
+
+def _paper_identifier_keys(paper: dict) -> set[str]:
+    """Return stable identifiers for a paper, using title only as a fallback."""
+    keys = set()
+    for field, kind in (("pmid", "pmid"), ("pmcid", "pmcid"), ("pmCid", "pmcid"), ("doi", "doi")):
+        value = _normalise_identifier(paper.get(field), kind)
+        if value:
+            keys.add(f"{kind}:{value}")
+
+    if not keys:
+        title = re.sub(r"\s+", " ", str(paper.get("title") or "")).strip().casefold()
+        if title:
+            keys.add(f"title:{title}")
+    return keys
+
+
+def _merge_paper_group(records: list[tuple[dict, float]]) -> dict:
+    """Keep the strongest paper record and retain missing fields/provenance."""
+    strongest, strongest_score = max(records, key=lambda item: item[1])
+    merged = dict(strongest)
+
+    for record, _score in records:
+        for key, value in record.items():
+            if merged.get(key) in (None, "") and value not in (None, ""):
+                merged[key] = value
+
+    sources = sorted({record.get("retrieval_source") for record, _ in records if record.get("retrieval_source")})
+    if sources:
+        merged["retrieval_sources"] = sources
+    merged["relevance_score"] = round(strongest_score, 2)
+    return merged
+
+
+def _dedupe_and_rank(candidates: list[dict], identifiers: dict) -> list[dict]:
+    """Deduplicate papers by identifiers, keep the strongest record, and rank."""
+    groups: list[list[tuple[dict, float]]] = []
+    group_keys: list[set[str]] = []
+
+    for candidate in candidates:
+        paper = dict(candidate)
+        score = round(score_paper_candidate(paper, identifiers), 2)
+        keys = _paper_identifier_keys(paper)
+        if not keys:
             continue
-        seen.add(key)
-        paper["relevance_score"] = round(score_paper_candidate(paper, identifiers), 2)
-        rank.append(paper)
-    rank.sort(key=lambda x: x["relevance_score"], reverse=True)
-    return rank
+
+        matching_groups = [index for index, keys_seen in enumerate(group_keys) if keys & keys_seen]
+        if not matching_groups:
+            groups.append([(paper, score)])
+            group_keys.append(set(keys))
+            continue
+
+        target = matching_groups[0]
+        groups[target].append((paper, score))
+        group_keys[target].update(keys)
+
+        # A record can bridge two groups, for example one record has a PMID and
+        # DOI while another has only the DOI. Merge those groups into one.
+        for index in reversed(matching_groups[1:]):
+            groups[target].extend(groups.pop(index))
+            group_keys[target].update(group_keys.pop(index))
+
+    ranked = [_merge_paper_group(records) for records in groups]
+    ranked.sort(key=lambda paper: paper["relevance_score"], reverse=True)
+    return ranked
 
 
 def has_usable_fulltext(papers: list[dict]) -> bool:
