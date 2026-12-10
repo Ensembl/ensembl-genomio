@@ -220,6 +220,17 @@ def test_find_level_mentions(text: str, count: int | None, names: list[str], exp
         pytest.param("A segmental allopolyploid.", "segmental_allopolyploid", id="Segmental"),
         pytest.param("An auto-tetraploid potato.", "autopolyploid", id="Hyphenated"),
         pytest.param("Its allopolyploid ancestor.", None, id="Qualifies an ancestor"),
+        pytest.param("The ancestor was allopolyploid.", None, id="Ancestor is subject"),
+        pytest.param(
+            "The ancestor was crossed with the allopolyploid cultivar.",
+            "allopolyploid",
+            id="Mechanism belongs to cultivar",
+        ),
+        pytest.param(
+            "The allopolyploid cultivar was derived from a diploid ancestor.",
+            "allopolyploid",
+            id="Mechanism belongs to derived organism",
+        ),
         pytest.param("A diploid.", None, id="None"),
         pytest.param(
             "Peanut arose from an allopolyploid ancestor. Today, peanut is an allotetraploid crop.",

@@ -66,8 +66,10 @@ def _goat(attributes: dict) -> list[MagicMock]:
     [
         pytest.param([_response({"reports": [REPORT]})], [REPORT], id="Reports"),
         pytest.param([_response({})], [], id="No reports key"),
-        pytest.param(requests.ConnectionError("down"), [], id="Request error"),
-        pytest.param([_response(error=ValueError("bad json"))], [], id="Invalid JSON"),
+        pytest.param(requests.ConnectionError("down"), metadata.NCBIRequestError, id="Request error"),
+        pytest.param(
+            [_response(error=ValueError("bad json"))], metadata.NCBIResponseError, id="Invalid JSON"
+        ),
     ],
 )
 @patch("ensembl.io.genomio.literature.metadata.requests.get")
@@ -81,7 +83,11 @@ def test_fetch_assembly_report(mock_get: MagicMock, side_effect: Any, expected: 
 
     """
     mock_get.side_effect = side_effect
-    assert metadata._fetch_assembly_report("GCA_003086295.3") == expected
+    if isinstance(expected, type) and issubclass(expected, Exception):
+        with pytest.raises(expected):
+            metadata._fetch_assembly_report("GCA_003086295.3")
+    else:
+        assert metadata._fetch_assembly_report("GCA_003086295.3") == expected
 
 
 @pytest.mark.parametrize(
@@ -113,28 +119,19 @@ def test_fetch_assembly_report(mock_get: MagicMock, side_effect: Any, expected: 
                     }
                 ],
             ],
-            {
-                "assembly_accession": "GCA_000001735.2",
-                "assembly_name": None,
-                "taxon_id": "",
-                "scientific_name": None,
-                "common_name": None,
-                "linked_pmids": ["1"],
-                "chromosome_number": 5,
-                "chromosome_source": "ncbi",
-            },
+            metadata.MissingNCBIScientificNameError,
             id="Stale version retried",
         ),
         pytest.param(
             "GCA_000001735",
             [[]],
-            {"assembly_accession": "GCA_000001735", "chromosome_number": None, "chromosome_source": None},
+            metadata.NCBIAssemblyNotFoundError,
             id="No report, no version to drop",
         ),
         pytest.param(
             "GCA_000001735.1",
             [[], []],
-            {"assembly_accession": "GCA_000001735.1", "chromosome_number": None, "chromosome_source": None},
+            metadata.NCBIAssemblyNotFoundError,
             id="No report after retry",
         ),
     ],
@@ -153,7 +150,11 @@ def test_fetch_assembly_metadata(
 
     """
     mock_report.side_effect = reports
-    assert metadata.fetch_assembly_metadata(accession) == expected
+    if isinstance(expected, type) and issubclass(expected, Exception):
+        with pytest.raises(expected):
+            metadata.fetch_assembly_metadata(accession)
+    else:
+        assert metadata.fetch_assembly_metadata(accession) == expected
 
 
 @pytest.mark.parametrize(
