@@ -20,7 +20,11 @@ import re
 import requests
 
 from ensembl.io.genomio.literature.extract import target_names
-from ensembl.io.genomio.literature.metadata import fetch_assembly_metadata, enrich_assembly_metadata
+from ensembl.io.genomio.literature.metadata import (
+    MissingNCBIScientificNameError,
+    enrich_assembly_metadata,
+    fetch_assembly_metadata,
+)
 from ensembl.io.genomio.literature.ncbi import (
     fetch_linked_pubmed_for_assembly,
     fetch_bioproject_reference_papers,
@@ -28,6 +32,7 @@ from ensembl.io.genomio.literature.ncbi import (
 )
 from ensembl.io.genomio.literature.europepmc import (
     search_by_pmid,
+    search_europe_pmc,
     search_europe_pmc_by_name,
     search_europe_pmc_fulltext,
     get_fulltext_by_pmcid,
@@ -238,9 +243,22 @@ def _paper_identifier_keys(paper: dict) -> set[str]:
     return keys
 
 
+def _record_quality(record: dict, score: float) -> tuple:
+    """Rank a paper by relevance, then by metadata completeness."""
+    return (
+        score,
+        bool(record.get("pmcid") or record.get("pmCid")),
+        bool(record.get("validation")),
+        bool(record.get("text_data")),
+    )
+
+
 def _merge_paper_group(records: list[tuple[dict, float]]) -> dict:
-    """Keep the strongest paper record and retain missing fields/provenance."""
-    strongest, strongest_score = max(records, key=lambda item: item[1])
+    """Keep the strongest complete record and retain missing fields/provenance."""
+    strongest, strongest_score = max(
+        records,
+        key=lambda item: _record_quality(item[0], item[1]),
+    )
     merged = dict(strongest)
 
     for record, _score in records:
@@ -306,7 +324,8 @@ def has_usable_fulltext(papers: list[dict]) -> bool:
 def search_semantic_scholar(scientific_name: str, max_results: int = 5) -> list:
     """Last-resort search: query Semantic Scholar for genome-assembly papers by
     scientific name, keeping only genus-relevant hits. Returns Europe-PMC-shaped
-    records ([] on failure or without a scientific name)."""
+    records ([] on failure or without a scientific name).
+    """
     if not scientific_name.strip():
         return []
     logger.info(f"  [Semantic Scholar] Searching for {scientific_name} ...")
@@ -386,7 +405,8 @@ def _paper_is_accession_linked(paper: dict, accession: str, names: list[str] | N
     the target organism up front, since umbrella BioProjects (e.g. RefSeq) link papers
     about other topics. Papers found by name / full-text search qualify only if the
     assembly accession (version-less) appears in the paper's title, abstract or full
-    text, and, when they also cite many other assemblies, name the organism up front."""
+    text, and, when they also cite many other assemblies, name the organism up front.
+    """
     if paper.get("retrieval_source") in ("linked_pmid", "elink"):
         return True
     if paper.get("retrieval_source") == "bioproject" or paper.get("is_reference_paper"):
@@ -423,13 +443,13 @@ def _paper_is_accession_linked(paper: dict, accession: str, names: list[str] | N
         return False
     return True
 
-
 def _gather_paper_candidates(accession: str, assembly: dict, identifiers: dict, max_results: int) -> list:
     """Run the Mode-B retrieval escalation and return the pooled candidate papers.
 
     Sources are tried in priority order (directly linked PMIDs -> Entrez elink ->
-    BioProject reference -> multi-identifier name search -> full-text species
-    search -> Entrez PMC -> Semantic Scholar) and only escalated to the weaker
+    BioProject reference -> accession search -> multi-identifier name search ->
+    full-text species search -> Entrez PMC -> Semantic Scholar) and only escalated
+    to weaker
     sources while no STRONG genome paper has surfaced. Each paper is tagged with
     its `retrieval_source`."""
     scientific_name = identifiers["scientific_name"]
@@ -463,10 +483,24 @@ def _gather_paper_candidates(accession: str, assembly: dict, identifiers: dict, 
         candidates.append(p)
 
     # ---- Mode B escalation: if the accession-linked candidates contain no
-    #      STRONG genome paper, search by scientific + common name and merge.
+    #      STRONG genome paper, search directly by accession before using names.
+    if _strongest_score(candidates, identifiers) < STRONG_SCORE:
+        accession_queries = [f'"{accession}"']
+        accession_base = accession.split(".", maxsplit=1)[0]
+        if accession_base != accession:
+            accession_queries.append(f'"{accession_base}"')
+
+        for query in accession_queries:
+            for p in search_europe_pmc(query, max_results=max_results):
+                p.setdefault("retrieval_source", "europepmc_accession")
+                candidates.append(p)
+
+    # If accession search still has no strong genome paper, search by scientific
+    # and common name and merge. Name-search results remain subject to the strict
+    # accession/full-text validation gate below.
     if _strongest_score(candidates, identifiers) < STRONG_SCORE:
         logger.info(
-            f"\n[2/4] No strong genome paper from accession links "
+            f"\n[2/4] No strong genome paper from accession/name links "
             f"(best score {_strongest_score(candidates, identifiers):.1f}) "
             f"-> multi-identifier name search ..."
         )
@@ -615,11 +649,10 @@ def fetch_papers_for_assembly(accession: str, max_results: int = 5) -> dict:
         f"(source: {assembly.get('chromosome_source') or 'not found -> will try text extraction'})"
     )
 
-    # Guard: no scientific name / taxon -> name-based search would degenerate
-    # into an empty query and return unrelated papers. Skip retrieval entirely.
-    if not scientific_name and not taxon_id:
-        logger.info("      No NCBI scientific_name / taxon_id — skipping paper retrieval.")
-        return {"assembly": assembly, "papers": [], "reference_paper": None}
+    if not scientific_name:
+        raise MissingNCBIScientificNameError(
+            f"NCBI scientific_name is missing for assembly {accession!r}"
+        )
 
     candidates = _gather_paper_candidates(accession, assembly, identifiers, max_results)
     candidates = _confirm_fulltext_candidates(candidates, scientific_name)

@@ -311,18 +311,19 @@ def test_paper_is_accession_linked(paper: dict, expected: bool, others: list[str
         pytest.param(
             [],
             {
+                "accession": [{"id": "a1", "s": 1.0}],
                 "name": [{"id": "n1", "s": 1.0, "retrieval_source": "kept"}],
                 "entrez": [{"id": "x1", "s": 0.0}],
             },
-            [("n1", "kept"), ("x1", "entrez")],
-            ["elink", "bioproject", "name", "fulltext", "entrez"],
+            [("a1", "europepmc_accession"), ("n1", "kept"), ("x1", "entrez")],
+            ["elink", "bioproject", "accession", "name", "fulltext", "entrez"],
             id="Weak paper escalates to Entrez",
         ),
         pytest.param(
             [],
             {"semantic": [{"id": "s1", "s": 0.0}]},
             [("s1", "semantic_scholar")],
-            ["elink", "bioproject", "name", "fulltext", "entrez", "semantic"],
+            ["elink", "bioproject", "accession", "name", "fulltext", "entrez", "semantic"],
             id="Nothing found escalates to Semantic Scholar",
         ),
     ],
@@ -332,6 +333,7 @@ def test_paper_is_accession_linked(paper: dict, expected: bool, others: list[str
 @patch("ensembl.io.genomio.literature.fetch.search_ncbi_entrez")
 @patch("ensembl.io.genomio.literature.fetch.search_europe_pmc_fulltext")
 @patch("ensembl.io.genomio.literature.fetch.search_europe_pmc_by_name")
+@patch("ensembl.io.genomio.literature.fetch.search_europe_pmc")
 @patch("ensembl.io.genomio.literature.fetch.fetch_bioproject_reference_papers")
 @patch("ensembl.io.genomio.literature.fetch.fetch_linked_pubmed_for_assembly")
 @patch("ensembl.io.genomio.literature.fetch.search_by_pmid")
@@ -339,6 +341,7 @@ def test_gather_paper_candidates(
     mock_pmid: MagicMock,
     mock_elink: MagicMock,
     mock_bioproject: MagicMock,
+    mock_accession: MagicMock,
     mock_name: MagicMock,
     mock_fulltext: MagicMock,
     mock_entrez: MagicMock,
@@ -355,6 +358,7 @@ def test_gather_paper_candidates(
         mock_pmid: Patched `search_by_pmid()`.
         mock_elink: Patched `fetch_linked_pubmed_for_assembly()`.
         mock_bioproject: Patched `fetch_bioproject_reference_papers()`.
+        mock_accession: Patched `search_europe_pmc()`.
         mock_name: Patched `search_europe_pmc_by_name()`.
         mock_fulltext: Patched `search_europe_pmc_fulltext()`.
         mock_entrez: Patched `search_ncbi_entrez()`.
@@ -370,6 +374,7 @@ def test_gather_paper_candidates(
         "pmid": mock_pmid,
         "elink": mock_elink,
         "bioproject": mock_bioproject,
+        "accession": mock_accession,
         "name": mock_name,
         "fulltext": mock_fulltext,
         "entrez": mock_entrez,
@@ -378,6 +383,7 @@ def test_gather_paper_candidates(
     for name, mock in mocks.items():
         mock.side_effect = sources["pmid"] if name == "pmid" and "pmid" in sources else None
         mock.return_value = sources.get(name, [])
+    mock_accession.side_effect = [sources.get("accession", []), []]
     mock_score.side_effect = lambda paper, _: paper["s"]
     identifiers = {"scientific_name": "Arachis hypogaea", "common_name": "peanut", "taxon_id": "3818"}
     candidates = fetch._gather_paper_candidates(ACCESSION, {"linked_pmids": linked_pmids}, identifiers, 3)
@@ -477,7 +483,7 @@ PREPARED = [{"id": "keep", "ok": True}, {"id": "drop", "ok": False}]
         ),
         pytest.param(
             {"assembly_accession": ACCESSION},
-            {"papers": [], "reference_paper": None},
+            fetch.MissingNCBIScientificNameError,
             id="No name or taxon, no search",
         ),
     ],
@@ -502,4 +508,8 @@ def test_fetch_papers_for_assembly(mock_enrich: MagicMock, assembly: dict, expec
 
     """
     mock_enrich.return_value = assembly
-    assert fetch.fetch_papers_for_assembly(ACCESSION) == {"assembly": assembly, **expected}
+    if isinstance(expected, type) and issubclass(expected, Exception):
+        with pytest.raises(expected):
+            fetch.fetch_papers_for_assembly(ACCESSION)
+    else:
+        assert fetch.fetch_papers_for_assembly(ACCESSION) == {"assembly": assembly, **expected}
