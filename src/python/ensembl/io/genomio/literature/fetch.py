@@ -104,52 +104,71 @@ PLOIDY_HINTS = [
 STRONG_SCORE = 5.0
 
 
-def score_paper_candidate(paper: dict, identifiers: dict) -> float:
-    """Relevance score for "is this the genome/ploidy paper for THIS species?".
+SCORE_SCIENTIFIC_NAME_TITLE = 3.0
+SCORE_SCIENTIFIC_NAME_TEXT = 1.5
+SCORE_COMMON_NAME_TITLE = 1.0
+SCORE_GENOME_TITLE = 3.0
+SCORE_GENOME_ASSEMBLY_TITLE = 2.5
+SCORE_GENOME_WORD_TITLE = 1.5
+SCORE_GENOME_TEXT = 1.0
+SCORE_PLOIDY = 1.0
+SCORE_FULLTEXT = 2.0
+SCORE_ACCESSION_LINKED = 2.5
+SCORE_ACCESSION_LINKED_NAME = 2.0
+SCORE_FULLTEXT_NAME_CONFIRMED = 4.0
+PENALTY_ORGANELLE_TITLE = -10.0
+PENALTY_ORGANELLE_ABSTRACT = -2.0
+PENALTY_HOST_TITLE = -10.0
+PENALTY_HOST_ABSTRACT = -2.0
 
-    Used both to rank pooled candidates and to decide Mode-B escalation.
-    """
+
+def _contains_phrase(text: str, phrase: str) -> bool:
+    """Return whether ``phrase`` occurs as a complete phrase in ``text``."""
+    return bool(re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text, re.IGNORECASE))
+
+
+def _paper_score_breakdown(paper: dict, identifiers: dict) -> dict[str, float]:
+    """Return the individual relevance signals used to score a paper."""
     title = (paper.get("title") or "").lower()
     abstract = (paper.get("abstractText") or "").lower()
     text = f"{title} {abstract}"
 
     sci = (identifiers.get("scientific_name") or "").lower()
     common = (identifiers.get("common_name") or "").lower()
-    genus = sci.split()[0] if sci else ""
 
-    score = 0.0
+    signals: dict[str, float] = {}
 
     # Name match: the exact scientific name is the trustworthy signal. Common
     # name and (especially) genus-only matches are too generic to rank a paper
     # on their own, so common name only adds a small nudge and genus-only is not
     # scored here (it is still used as a relevance filter in the name searches).
-    if sci and sci in title:
-        score += 3.0
-    elif sci and sci in text:
-        score += 1.5
-    if common and len(common) >= 4 and common in title:
-        score += 1.0
+    if sci and _contains_phrase(title, sci):
+        signals["scientific_name_title"] = SCORE_SCIENTIFIC_NAME_TITLE
+    elif sci and _contains_phrase(text, sci):
+        signals["scientific_name_text"] = SCORE_SCIENTIFIC_NAME_TEXT
+    if common and len(common) >= 4 and _contains_phrase(title, common):
+        signals["common_name_title"] = SCORE_COMMON_NAME_TITLE
 
     # genome-paper signal (word-order tolerant: "assembly of the ... genome")
     if any(k in title for k in GENOME_KEYWORDS):
-        score += 3.0
+        signals["genome_title"] = SCORE_GENOME_TITLE
     elif "genome" in title and "assembl" in title:
-        score += 2.5
+        signals["genome_assembly_title"] = SCORE_GENOME_ASSEMBLY_TITLE
     elif "genome" in title or "assembl" in title:
-        score += 1.5
+        signals["genome_word_title"] = SCORE_GENOME_WORD_TITLE
     elif any(k in text for k in GENOME_KEYWORDS):
-        score += 1.0
+        signals["genome_text"] = SCORE_GENOME_TEXT
 
     # ploidy signal
     if any(k in text for k in PLOIDY_HINTS):
-        score += 1.0
+        signals["ploidy"] = SCORE_PLOIDY
 
     # Full-text availability: a PMCID means the article's full text is open access
     # in Europe PMC, so the pipeline can read the whole body (where ploidy,
     # chromosome and cultivar statements usually sit) rather than only the
     # abstract. Papers with retrievable full text are therefore preferred.
     if paper.get("pmcid") or paper.get("pmCid"):
-        score += 2.0
+        signals["fulltext_available"] = SCORE_FULLTEXT
 
     # Provenance: a paper linked to THIS assembly by accession (directly linked
     # PMID / Entrez elink) or by its BioProject is far more trustworthy than a
@@ -160,9 +179,9 @@ def score_paper_candidate(paper: dict, identifiers: dict) -> float:
     accession_linked = source in ("linked_pmid", "elink")
     bioproject_linked = source == "bioproject" or paper.get("is_reference_paper")
     if accession_linked or bioproject_linked:
-        score += 2.5
-        if sci and (sci in title or sci in text):
-            score += 2.0
+        signals["accession_or_bioproject"] = SCORE_ACCESSION_LINKED
+        if sci and (_contains_phrase(title, sci) or _contains_phrase(text, sci)):
+            signals["linked_scientific_name"] = SCORE_ACCESSION_LINKED_NAME
 
     # Full-text-confirmed species source: the exact binomial was found in the
     # article body (confirmation pass in fetch_papers_for_assembly) even though
@@ -170,25 +189,30 @@ def score_paper_candidate(paper: dict, identifiers: dict) -> float:
     # assembled this genome. Reward it like a strong name-in-title match so it
     # can outrank an off-target paper that merely names the species up front.
     if paper.get("_fulltext_name_confirmed"):
-        score += 4.0
+        signals["fulltext_name_confirmed"] = SCORE_FULLTEXT_NAME_CONFIRMED
 
     # organelle penalty (a chloroplast/mito paper must never rank as a strong
     # nuclear-genome candidate, so the title penalty is large)
     if any(k in title for k in ORGANELLE_KEYWORDS):
-        score -= 10.0
+        signals["organelle_title"] = PENALTY_ORGANELLE_TITLE
     elif any(k in abstract for k in ORGANELLE_KEYWORDS):
-        score -= 2.0
+        signals["organelle_abstract"] = PENALTY_ORGANELLE_ABSTRACT
 
     # host-context penalty: a paper about a microbe *isolated from* / *associated
     # with* the target (e.g. "Draft genome of Bacillus ... isolated from cotton")
     # names the target only as its habitat. These otherwise rank top on
     # name + genome-keyword hits, so penalise as hard as organelle papers.
     if any(k in title for k in HOST_CONTEXT_KEYWORDS):
-        score -= 10.0
+        signals["host_context_title"] = PENALTY_HOST_TITLE
     elif any(k in abstract for k in HOST_CONTEXT_KEYWORDS):
-        score -= 2.0
+        signals["host_context_abstract"] = PENALTY_HOST_ABSTRACT
 
-    return score
+    return signals
+
+
+def score_paper_candidate(paper: dict, identifiers: dict) -> float:
+    """Return the relevance score used to rank a paper candidate."""
+    return round(sum(_paper_score_breakdown(paper, identifiers).values()), 2)
 
 
 def _dedupe_and_rank(candidates: list, identifiers: dict) -> list:
