@@ -17,17 +17,93 @@
 import io
 import logging
 import re as _re
+import threading
 import time
+from functools import lru_cache
 import zipfile
 
 import requests
 
 logger = logging.getLogger(__name__)
 
+_TRANSIENT_STATUS_CODES = {429, 500, 502, 503, 504}
+_MIN_REQUEST_INTERVAL = 0.34
+_MAX_FULLTEXT_BYTES = 10_000_000
+_MAX_SUPPLEMENTARY_BYTES = 50_000_000
+_rate_limit_lock = threading.Lock()
+_last_request_at = 0.0
 
-def search_europe_pmc(query: str, max_results: int = 5, retries: int = 3) -> list:
-    """Search Europe PMC for `query` and return up to `max_results` paper records,
-    retrying transient request failures up to `retries` times."""
+
+def _wait_for_rate_limit() -> None:
+    """Keep requests below Europe PMC's unauthenticated request rate."""
+    global _last_request_at
+    with _rate_limit_lock:
+        now = time.monotonic()
+        wait = _MIN_REQUEST_INTERVAL - (now - _last_request_at)
+        if wait > 0:
+            time.sleep(wait)
+        _last_request_at = time.monotonic()
+
+
+def _request_europe_pmc(
+    method: str,
+    url: str,
+    *,
+    retries: int = 3,
+    timeout: int = 30,
+    **kwargs: object,
+) -> requests.Response:
+    """Make a Europe PMC request with bounded exponential-backoff retries."""
+    request = requests.head if method.upper() == "HEAD" else requests.get
+    attempts = max(1, retries)
+    for attempt in range(attempts):
+        try:
+            _wait_for_rate_limit()
+            response = request(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
+            if response.status_code in _TRANSIENT_STATUS_CODES and attempt < attempts - 1:
+                wait = 2**attempt
+                logger.warning("  [EuropePMC] HTTP %s; retrying in %ss ...", response.status_code, wait)
+                time.sleep(wait)
+                continue
+            response.raise_for_status()
+            return response
+        except requests.RequestException as error:
+            status = getattr(error.response, "status_code", None)
+            if status is not None and status not in _TRANSIENT_STATUS_CODES:
+                raise
+            if attempt == attempts - 1:
+                raise
+            wait = 2**attempt
+            logger.warning("  [EuropePMC] Request failed; retrying in %ss ...", wait)
+            time.sleep(wait)
+    raise requests.RequestException("Europe PMC request failed")
+
+
+def _search_results(payload: object) -> list[dict]:
+    """Validate and extract Europe PMC search records from a JSON payload."""
+    if not isinstance(payload, dict):
+        raise ValueError("Europe PMC response is not a JSON object")
+    result_list = payload.get("resultList")
+    if not isinstance(result_list, dict):
+        raise ValueError("Europe PMC response has no valid resultList")
+    results = result_list.get("result", [])
+    if not isinstance(results, list) or not all(isinstance(item, dict) for item in results):
+        raise ValueError("Europe PMC resultList.result is malformed")
+    return results
+
+
+def _response_too_large(response: requests.Response, limit: int) -> bool:
+    """Return whether a response exceeds a byte limit, when size is available."""
+    content_length = response.headers.get("Content-Length")
+    if content_length and content_length.isdigit() and int(content_length) > limit:
+        return True
+    content = response.content
+    return isinstance(content, (bytes, bytearray)) and len(content) > limit
+
+
+@lru_cache(maxsize=512)
+def _search_europe_pmc_cached(query: str, max_results: int, retries: int) -> tuple[dict, ...]:
+    """Cached immutable implementation of :func:`search_europe_pmc`."""
     url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
     params = {
         "query": query,
@@ -35,36 +111,39 @@ def search_europe_pmc(query: str, max_results: int = 5, retries: int = 3) -> lis
         "pageSize": max_results,
         "resultType": "core",
     }
-    for attempt in range(retries):
-        try:
-            response = requests.get(url, params=params, timeout=30)  # type: ignore[arg-type]
-            response.raise_for_status()
-            return response.json().get("resultList", {}).get("result", [])
-        except requests.RequestException as e:
-            if attempt < retries - 1:
-                wait = 2**attempt
-                logger.warning(f"  [EuropePMC] Attempt {attempt+1} failed, retrying in {wait}s ...")
-                time.sleep(wait)
-            else:
-                logger.warning(f"  [EuropePMC] All {retries} attempts failed: {e}")
-                return []
-    return []
+    response = _request_europe_pmc("GET", url, retries=retries, params=params)
+    return tuple(_search_results(response.json()))
 
 
-def search_by_pmid(pmid: str) -> dict | None:
-    """Fetch one paper's Europe PMC record by PMID, or None if not found."""
+def search_europe_pmc(query: str, max_results: int = 5, retries: int = 3) -> list:
+    """Search Europe PMC, with schema validation, caching, and retries."""
+    try:
+        return [dict(record) for record in _search_europe_pmc_cached(query, max_results, retries)]
+    except (requests.RequestException, ValueError, AttributeError) as error:
+        logger.warning("  [EuropePMC] Search failed: %s", error)
+        return []
+
+
+@lru_cache(maxsize=1024)
+def _search_by_pmid_cached(pmid: str) -> dict | None:
+    """Cached implementation of :func:`search_by_pmid`."""
     url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
     params = {
         "query": f"EXT_ID:{pmid} AND SRC:MED",
         "format": "json",
         "resultType": "core",
     }
+    response = _request_europe_pmc("GET", url, params=params)
+    results = _search_results(response.json())
+    return dict(results[0]) if results else None
+
+
+def search_by_pmid(pmid: str) -> dict | None:
+    """Fetch one paper's Europe PMC record by PMID, or None if not found."""
     try:
-        response = requests.get(url, params=params, timeout=30)
-        response.raise_for_status()
-        results = response.json().get("resultList", {}).get("result", [])
-        return results[0] if results else None
-    except (requests.RequestException, ValueError):
+        record = _search_by_pmid_cached(str(pmid))
+        return dict(record) if record else None
+    except (requests.RequestException, ValueError, AttributeError):
         return None
 
 
@@ -172,7 +251,7 @@ def validate_paper_ids(paper: dict) -> dict:
     if pmcid:
         try:
             url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
-            r = requests.head(url, timeout=10)
+            r = _request_europe_pmc("HEAD", url, timeout=10)
             pmcid_valid = r.status_code == 200
         except requests.RequestException:
             pmcid_valid = False
@@ -197,16 +276,23 @@ def validate_paper_ids(paper: dict) -> dict:
     }
 
 
-def get_fulltext_by_pmcid(pmcid: str) -> str | None:
+@lru_cache(maxsize=512)
+def _get_fulltext_by_pmcid_cached(pmcid: str) -> str | None:
     """Download an article's full-text XML from Europe PMC by PMCID, or None."""
     url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+    response = _request_europe_pmc("GET", url)
+    if _response_too_large(response, _MAX_FULLTEXT_BYTES):
+        logger.warning("  [EuropePMC] Full text for %s exceeds the size limit", pmcid)
+        return None
+    return response.text if response.status_code == 200 else None
+
+
+def get_fulltext_by_pmcid(pmcid: str) -> str | None:
+    """Download an article's full-text XML by PMCID, or None on failure."""
     try:
-        response = requests.get(url, timeout=30)
-        if response.status_code == 200:
-            return response.text
-    except requests.RequestException:
-        pass
-    return None
+        return _get_fulltext_by_pmcid_cached(pmcid)
+    except (requests.RequestException, ValueError):
+        return None
 
 
 def _strip_markup(s: str) -> str:
@@ -248,7 +334,8 @@ def _docx_text(raw: bytes) -> str:
     return " ".join(_re.findall(r"<w:t[^>]*>([^<]*)</w:t>", xml))
 
 
-def get_supplementary_text_by_pmcid(pmcid: str, max_chars: int = 40000) -> str | None:
+@lru_cache(maxsize=512)
+def _get_supplementary_text_by_pmcid_cached(pmcid: str, max_chars: int = 40000) -> str | None:
     """Download the Europe PMC supplementary-files ZIP for a PMC article and
     extract plain text from the members we can read without heavy dependencies:
     txt/csv/tsv, html/xml, and xlsx shared strings. Ploidy evidence —
@@ -258,11 +345,11 @@ def get_supplementary_text_by_pmcid(pmcid: str, max_chars: int = 40000) -> str |
     images) are skipped. Returns one concatenated string, or None if nothing
     usable was found."""
     url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/supplementaryFiles"
-    try:
-        resp = requests.get(url, timeout=60)
-        if resp.status_code != 200 or not resp.content:
-            return None
-    except requests.RequestException:
+    resp = _request_europe_pmc("GET", url, timeout=60)
+    if resp.status_code != 200 or not resp.content:
+        return None
+    if _response_too_large(resp, _MAX_SUPPLEMENTARY_BYTES):
+        logger.warning("  [EuropePMC] Supplementary files for %s exceed the size limit", pmcid)
         return None
 
     try:
@@ -299,6 +386,14 @@ def get_supplementary_text_by_pmcid(pmcid: str, max_chars: int = 40000) -> str |
         return None
     logger.info(f"  [supp] extracted text from {len(parts)} supplementary file(s) for {pmcid}")
     return "\n\n".join(parts)
+
+
+def get_supplementary_text_by_pmcid(pmcid: str, max_chars: int = 40000) -> str | None:
+    """Download and extract supplementary text by PMCID, or None on failure."""
+    try:
+        return _get_supplementary_text_by_pmcid_cached(pmcid, max_chars)
+    except requests.RequestException:
+        return None
 
 
 def get_abstract_by_pmid(pmid: str) -> str | None:

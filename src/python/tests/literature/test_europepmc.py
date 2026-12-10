@@ -82,9 +82,15 @@ def _zip(members: dict[str, bytes]) -> bytes:
     ],
 )
 @patch("ensembl.io.genomio.literature.europepmc.time.sleep")
+@patch("ensembl.io.genomio.literature.europepmc._wait_for_rate_limit")
 @patch("ensembl.io.genomio.literature.europepmc.requests.get")
 def test_search_europe_pmc(
-    mock_get: MagicMock, mock_sleep: MagicMock, side_effect: list, expected: list, sleeps: list
+    mock_get: MagicMock,
+    mock_rate_limit: MagicMock,
+    mock_sleep: MagicMock,
+    side_effect: list,
+    expected: list,
+    sleeps: list,
 ) -> None:
     """Test :func:`europepmc.search_europe_pmc`.
 
@@ -96,6 +102,7 @@ def test_search_europe_pmc(
         sleeps: Expected backoff waits.
 
     """
+    europepmc._search_europe_pmc_cached.cache_clear()
     mock_get.side_effect = side_effect
     assert europepmc.search_europe_pmc("wheat", retries=4) == expected
     assert mock_sleep.call_args_list == sleeps
@@ -122,6 +129,7 @@ def test_search_by_pmid(mock_get: MagicMock, side_effect: Any, expected: dict | 
         expected: Expected paper record.
 
     """
+    europepmc._search_by_pmid_cached.cache_clear()
     mock_get.side_effect = side_effect
     assert europepmc.search_by_pmid("1") == expected
     assert mock_get.call_args.kwargs["params"]["query"] == "EXT_ID:1 AND SRC:MED"
@@ -278,9 +286,10 @@ def test_validate_paper_ids(
         expected: Expected ``(pmcid_valid, pmid_valid, doi_present, best_available)``.
 
     """
-    mock_head.side_effect = [head]
+    mock_head.side_effect = [head, head, head] if isinstance(head, Exception) else [head]
     mock_pmid.return_value = pmid_record
-    result = europepmc.validate_paper_ids(paper)
+    with patch("ensembl.io.genomio.literature.europepmc.time.sleep"):
+        result = europepmc.validate_paper_ids(paper)
     fields = ("pmcid_valid", "pmid_valid", "doi_present", "best_available")
     assert tuple(result[field] for field in fields) == expected
 
@@ -303,8 +312,10 @@ def test_get_fulltext_by_pmcid(mock_get: MagicMock, side_effect: Any, expected: 
         expected: Expected full-text XML.
 
     """
-    mock_get.side_effect = side_effect
-    assert europepmc.get_fulltext_by_pmcid("PMC1") == expected
+    europepmc._get_fulltext_by_pmcid_cached.cache_clear()
+    mock_get.side_effect = [side_effect] * 3 if isinstance(side_effect, requests.RequestException) else side_effect
+    with patch("ensembl.io.genomio.literature.europepmc.time.sleep"):
+        assert europepmc.get_fulltext_by_pmcid("PMC1") == expected
 
 
 @pytest.mark.parametrize(
@@ -374,8 +385,10 @@ def test_get_supplementary_text_by_pmcid(
         expected: Expected concatenated text.
 
     """
-    mock_get.side_effect = side_effect
-    assert europepmc.get_supplementary_text_by_pmcid("PMC1", max_chars=max_chars) == expected
+    europepmc._get_supplementary_text_by_pmcid_cached.cache_clear()
+    mock_get.side_effect = [side_effect] * 3 if isinstance(side_effect, requests.RequestException) else side_effect
+    with patch("ensembl.io.genomio.literature.europepmc.time.sleep"):
+        assert europepmc.get_supplementary_text_by_pmcid("PMC1", max_chars=max_chars) == expected
 
 
 @pytest.mark.parametrize(
