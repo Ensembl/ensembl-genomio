@@ -309,6 +309,26 @@ def test_fetch_bioproject_reference_papers(
     ]
 
 
+@patch("ensembl.io.genomio.literature.ncbi.entrez_json")
+@patch("ensembl.io.genomio.literature.ncbi._entrez_elink")
+@patch("ensembl.io.genomio.literature.ncbi.resolve_assembly_uid")
+def test_fetch_bioproject_accessions_for_assembly(
+    mock_uid: MagicMock, mock_elink: MagicMock, mock_json: MagicMock
+) -> None:
+    """Resolve all linked BioProject UIDs to public accessions."""
+    ncbi.fetch_bioproject_accessions_for_assembly.cache_clear()
+    mock_uid.return_value = "assembly-1"
+    mock_elink.return_value = ["101", "102"]
+    mock_json.return_value = {
+        "result": {
+            "101": {"Project_Acc": "PRJNA101"},
+            "102": {"Project_Acc": "PRJEB102"},
+        }
+    }
+
+    assert ncbi.fetch_bioproject_accessions_for_assembly("GCA_TEST") == ("PRJNA101", "PRJEB102")
+
+
 # Shape of the "articleids" list in a real PMC esummary record (PMC6175935).
 ARTICLE_IDS = [
     {"idtype": "pmid", "value": "30297696"},

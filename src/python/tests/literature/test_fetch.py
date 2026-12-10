@@ -291,6 +291,17 @@ def test_paper_is_accession_linked(paper: dict, expected: bool, others: list[str
     assert paper.get("other_accessions_in_text") == others
 
 
+def test_name_search_paper_requires_matching_bioproject() -> None:
+    """A name-search hit is accepted when it names the accession's BioProject."""
+    paper = {"title": "Arachis genome", "abstractText": "Project PRJNA123456."}
+    assert fetch._paper_is_accession_linked(
+        paper, ACCESSION, ["arachis", "peanut"], ("PRJNA123456",)
+    )
+    assert not fetch._paper_is_accession_linked(
+        paper, ACCESSION, ["arachis", "peanut"], ("PRJNA999999",)
+    )
+
+
 @pytest.mark.parametrize(
     ("linked_pmids", "sources", "expected", "called"),
     [

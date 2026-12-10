@@ -193,6 +193,38 @@ def fetch_bioproject_reference_papers(accession: str, max_results: int = 5) -> l
     return papers
 
 
+@lru_cache(maxsize=256)
+def fetch_bioproject_accessions_for_assembly(accession: str) -> tuple[str, ...]:
+    """Return all public BioProject accessions linked to an assembly."""
+    assembly_id = resolve_assembly_uid(accession)
+    if not assembly_id:
+        return ()
+    bioproject_uids = _entrez_elink("assembly", "bioproject", assembly_id)
+    if not bioproject_uids:
+        return ()
+    try:
+        data = entrez_json(
+            "esummary.fcgi",
+            {"db": "bioproject", "id": ",".join(map(str, bioproject_uids)), "retmode": "json"},
+        )
+    except (requests.RequestException, ValueError):
+        return ()
+    result = data.get("result", {}) if isinstance(data, dict) else {}
+    accessions: list[str] = []
+    for uid in bioproject_uids:
+        summary = result.get(str(uid), {}) if isinstance(result, dict) else {}
+        if not isinstance(summary, dict):
+            continue
+        project_accession = (
+            summary.get("Project_Acc")
+            or summary.get("project_accession")
+            or summary.get("accession")
+        )
+        if isinstance(project_accession, str) and project_accession.strip():
+            accessions.append(project_accession.strip().upper())
+    return tuple(dict.fromkeys(accessions))
+
+
 def search_ncbi_entrez(
     accession: str,
     scientific_name: str,

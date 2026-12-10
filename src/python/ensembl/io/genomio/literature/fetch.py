@@ -28,6 +28,7 @@ from ensembl.io.genomio.literature.metadata import (
 from ensembl.io.genomio.literature.ncbi import (
     fetch_linked_pubmed_for_assembly,
     fetch_bioproject_reference_papers,
+    fetch_bioproject_accessions_for_assembly,
     search_ncbi_entrez,
 )
 from ensembl.io.genomio.literature.europepmc import (
@@ -398,14 +399,19 @@ def _names_target_up_front(paper: dict, names: list[str]) -> bool:
     return any(re.search(rf"\b{re.escape(name)}", head) for name in names)
 
 
-def _paper_is_accession_linked(paper: dict, accession: str, names: list[str] | None = None) -> bool:
+def _paper_is_accession_linked(
+    paper: dict,
+    accession: str,
+    names: list[str] | None = None,
+    bioproject_accessions: tuple[str, ...] = (),
+) -> bool:
     """Strict acceptance gate: a paper is trusted only if it is tied to THIS assembly
     by its accession or BioProject. Papers retrieved via a direct accession link
     (NCBI-established) qualify on provenance. BioProject-linked papers must also name
     the target organism up front, since umbrella BioProjects (e.g. RefSeq) link papers
     about other topics. Papers found by name / full-text search qualify only if the
     assembly accession (version-less) appears in the paper's title, abstract or full
-    text, and, when they also cite many other assemblies, name the organism up front.
+    text, or a linked BioProject accession appears in the paper metadata/text.
     """
     if paper.get("retrieval_source") in ("linked_pmid", "elink"):
         return True
@@ -433,7 +439,15 @@ def _paper_is_accession_linked(paper: dict, accession: str, names: list[str] | N
     }
     if other_accessions:
         paper["other_accessions_in_text"] = sorted(other_accessions)
-    if acc_base not in text:
+    paper_bioprojects = paper.get("bioproject") or paper.get("bioprojects") or []
+    if isinstance(paper_bioprojects, str):
+        paper_bioprojects = [paper_bioprojects]
+    project_text = " ".join(str(value) for value in paper_bioprojects).lower()
+    linked_bioproject = any(
+        project.casefold() in text or project.casefold() in project_text
+        for project in bioproject_accessions
+    )
+    if acc_base not in text and not linked_bioproject:
         return False
     if len(other_accessions) >= MANY_OTHER_ACCESSIONS and not _names_target_up_front(paper, names or []):
         logger.info(
@@ -654,6 +668,7 @@ def fetch_papers_for_assembly(accession: str, max_results: int = 5) -> dict:
             f"NCBI scientific_name is missing for assembly {accession!r}"
         )
 
+    bioproject_accessions = fetch_bioproject_accessions_for_assembly(accession)
     candidates = _gather_paper_candidates(accession, assembly, identifiers, max_results)
     candidates = _confirm_fulltext_candidates(candidates, scientific_name)
 
@@ -676,7 +691,12 @@ def fetch_papers_for_assembly(accession: str, max_results: int = 5) -> dict:
     accepted = [
         paper
         for paper in enriched_papers
-        if _paper_is_accession_linked(paper, accession, target_names(scientific_name, common_name))
+        if _paper_is_accession_linked(
+            paper,
+            accession,
+            target_names(scientific_name, common_name),
+            bioproject_accessions,
+        )
     ]
     if len(accepted) < len(enriched_papers):
         logger.info(
