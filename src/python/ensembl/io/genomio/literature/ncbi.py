@@ -193,27 +193,38 @@ def fetch_bioproject_reference_papers(accession: str, max_results: int = 5) -> l
     return papers
 
 
-def search_ncbi_entrez(scientific_name: str, max_results: int = 5) -> list:
-    """NCBI Entrez PMC search fallback: query PubMed Central for open-access
-    genome-assembly papers by scientific name. Used when accession links and the
-    Europe PMC name search fail to surface a strong genome paper."""
-    logger.info(f"  [NCBI Entrez] Searching PubMed Central for {scientific_name} ...")
+def search_ncbi_entrez(
+    accession: str,
+    scientific_name: str,
+    max_results: int = 5,
+) -> list:
+    """Search PMC by accession first, then by scientific name.
 
-    # Step 1: search for PMC IDs
-    try:
-        data = entrez_json(
-            "esearch.fcgi",
-            {
-                "db": "pmc",
-                "term": f'"{scientific_name}" AND "genome assembly" AND "open access"[filter]',
-                "retmax": max_results * 2,
-                "retmode": "json",
-            },
-        )
-        pmc_ids = data.get("esearchresult", {}).get("idlist", [])
-    except (requests.RequestException, ValueError) as e:
-        logger.warning(f"  [NCBI Entrez] Search failed: {e}")
-        return []
+    The accession search uses both the versioned and versionless accession. The
+    scientific-name search is used only when accession searches return no PMC IDs.
+    """
+    accession_base = accession.split(".", maxsplit=1)[0]
+    accessions = [accession] if accession_base == accession else [accession, accession_base]
+    search_terms = [f'"{value}" AND "genome assembly" AND "open access"[filter]' for value in accessions]
+    search_terms.append(f'"{scientific_name}" AND "genome assembly" AND "open access"[filter]')
+
+    pmc_ids = []
+    for index, term in enumerate(search_terms):
+        label = "accession" if index < len(search_terms) - 1 else "scientific name"
+        logger.info(f"  [NCBI Entrez] Searching PubMed Central by {label}: {term} ...")
+
+        try:
+            data = entrez_json(
+                "esearch.fcgi",
+                {"db": "pmc", "term": term, "retmax": max_results * 2, "retmode": "json"},
+            )
+            pmc_ids = data.get("esearchresult", {}).get("idlist", [])
+        except (requests.RequestException, ValueError) as e:
+            logger.warning(f"  [NCBI Entrez] Search failed: {e}")
+            return []
+
+        if pmc_ids:
+            break
 
     if not pmc_ids:
         logger.info(f"  [NCBI Entrez] No PMC IDs found")

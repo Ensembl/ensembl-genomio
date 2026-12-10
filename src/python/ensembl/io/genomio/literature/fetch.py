@@ -521,7 +521,7 @@ def _gather_paper_candidates(accession: str, assembly: dict, identifiers: dict, 
     # Priority 4: NCBI Entrez PMC search — still no strong candidate
     if _strongest_score(candidates, identifiers) < STRONG_SCORE:
         logger.info(f"\n[2/4] Trying NCBI Entrez PMC search for {scientific_name} ...")
-        for p in search_ncbi_entrez(scientific_name, max_results=max_results):
+        for p in search_ncbi_entrez(accession, scientific_name, max_results=max_results):
             p.setdefault("retrieval_source", "entrez")
             candidates.append(p)
 

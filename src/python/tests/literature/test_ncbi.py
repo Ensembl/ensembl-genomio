@@ -321,7 +321,15 @@ ARTICLE_IDS = [
     ("side_effect", "expected"),
     [
         pytest.param(requests.ConnectionError("down"), [], id="Search error"),
-        pytest.param([{"esearchresult": {"idlist": []}}], [], id="No PMC IDs"),
+        pytest.param(
+            [
+                {"esearchresult": {"idlist": []}},
+                {"esearchresult": {"idlist": []}},
+                {"esearchresult": {"idlist": []}},
+            ],
+            [],
+            id="No PMC IDs",
+        ),
         pytest.param(
             [{"esearchresult": {"idlist": ["1", "2"]}}, requests.ConnectionError("down")],
             [],
@@ -357,6 +365,31 @@ def test_search_ncbi_entrez(mock_json: MagicMock, side_effect: Any, expected: li
 
     """
     mock_json.side_effect = side_effect
-    assert ncbi.search_ncbi_entrez("Arachis hypogaea", max_results=2) == expected
+    assert ncbi.search_ncbi_entrez("GCA_003086295.3", "Arachis hypogaea", max_results=2) == expected
     term = mock_json.call_args_list[0].args[1]["term"]
-    assert term == '"Arachis hypogaea" AND "genome assembly" AND "open access"[filter]'
+    assert term == '"GCA_003086295.3" AND "genome assembly" AND "open access"[filter]'
+
+
+@patch("ensembl.io.genomio.literature.ncbi.entrez_json")
+def test_search_ncbi_entrez_searches_accession_before_scientific_name(mock_json: MagicMock) -> None:
+    """Accession searches run before the scientific-name fallback."""
+    mock_json.side_effect = [
+        {"esearchresult": {"idlist": []}},
+        {"esearchresult": {"idlist": []}},
+        {"esearchresult": {"idlist": ["1"]}},
+        {"result": {"1": {"title": "Peanut genome", "articleids": ARTICLE_IDS}}},
+    ]
+
+    result = ncbi.search_ncbi_entrez(
+        "GCA_003086295.3",
+        "Arachis hypogaea",
+        max_results=2,
+    )
+
+    terms = [call.args[1]["term"] for call in mock_json.call_args_list[:3]]
+    assert terms == [
+        '"GCA_003086295.3" AND "genome assembly" AND "open access"[filter]',
+        '"GCA_003086295" AND "genome assembly" AND "open access"[filter]',
+        '"Arachis hypogaea" AND "genome assembly" AND "open access"[filter]',
+    ]
+    assert result[0]["pmcid"] == "PMC1"
