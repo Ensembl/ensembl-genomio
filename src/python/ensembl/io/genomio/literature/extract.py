@@ -245,6 +245,27 @@ def _names_other_species(context: str, names: list[str]) -> bool:
     return False
 
 
+def _evidence_context(text: str, start: int, end: int, window: int = 50) -> str:
+    """Return evidence without cutting through a word or sentence."""
+    sentence_start = max(
+        text.rfind(mark, 0, start) for mark in (".", "!", "?", ";", ":", "\n")
+    ) + 1
+    sentence_end_candidates = [text.find(mark, end) for mark in (".", "!", "?", ";", ":", "\n")]
+    sentence_end_candidates = [position for position in sentence_end_candidates if position >= 0]
+    sentence_end = min(sentence_end_candidates, default=len(text)) + 1
+    sentence = text[sentence_start:sentence_end].strip()
+    if sentence and len(sentence) <= 1000:
+        return sentence
+
+    context_start = max(0, start - window)
+    context_end = min(len(text), end + window)
+    while context_start > 0 and not text[context_start - 1].isspace():
+        context_start -= 1
+    while context_end < len(text) and not text[context_end].isspace():
+        context_end += 1
+    return text[context_start:context_end].strip()
+
+
 # ---- mechanism (Element 2): (name, pattern, specificity_rank) ----
 _MECH_PATTERNS = [
     ("amphidiploid", re.compile(r"amphidiploid", re.IGNORECASE), 3),
@@ -381,7 +402,7 @@ def find_level_mentions(
                 f"{chromosome_count} assembled chromosomes"
             )
             continue
-        context = text[max(0, match.start() - window) : match.end() + window]
+        context = _evidence_context(text, match.start(), match.end(), window)
         mentions.append(
             {
                 "level": level,
@@ -400,7 +421,7 @@ def find_level_mentions(
         prefix = (match.group(1) or "").lower()
         base = match.group(2).lower()
         level = _WORD_LEVEL[base]
-        context = text[max(0, match.start() - window) : match.end() + window]
+        context = _evidence_context(text, match.start(), match.end(), window)
         is_compound = prefix in ("allo", "auto")
         is_ancestor = (not is_compound) and bool(_ANCESTOR_CONTEXT_RE.search(context))
         life_cycle_context = text[max(0, match.start() - 180) : match.end() + 180]
@@ -432,7 +453,7 @@ def find_level_mentions(
     # Explicit haploid gametophytic phase. ``haploid`` is otherwise excluded
     # from level extraction because generic haploid mentions are ambiguous.
     for match in _HAPLOID_GAMETOPHYTIC_RE.finditer(text):
-        context = text[max(0, match.start() - window) : match.end() + window]
+        context = _evidence_context(text, match.start(), match.end(), window)
         life_cycle_context = text[max(0, match.start() - 180) : match.end() + 180]
         explicit_phase_level = _explicit_phase_level(life_cycle_context)
         # A haploid gametophytic phase is promoted only when the wording makes
