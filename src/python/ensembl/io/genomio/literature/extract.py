@@ -131,6 +131,45 @@ _TECHNICAL_CONTEXT_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Life-cycle wording can mention both haploid and diploid phases. In this
+# project the dominant gametophytic phase is the reported organism-level ploidy;
+# the short diploid sporophytic phase must not win the vote.
+_HAPLOID_GAMETOPHYTIC_RE = re.compile(
+    r"\bhaploid\s+gametophyt(?:e|ic)(?:\s+phase)?\b", re.IGNORECASE
+)
+_GAMETOPHYTIC_PHASE_RE = re.compile(
+    r"\b(?:haploid|ploid)\s+gametophytic\s+phase\b", re.IGNORECASE
+)
+_DIPLOID_SPOROPHYTIC_RE = re.compile(
+    r"\bdiploid\s+sporophytic\s+phase\b", re.IGNORECASE
+)
+_PHASE_DOMINANCE_RE = re.compile(
+    r"(?:dominant|main|major|conspicuous|free[\s\-]+living|long[\s\-]+lived|"
+    r"short[\s\-]+lived|reduced|dependent)",
+    re.IGNORECASE,
+)
+
+
+def _explicit_phase_level(context: str) -> int | None:
+    """Return a level only when phase and dominance wording is explicit."""
+    gametophyte_dominant = re.search(
+        rf"(?:{_PHASE_DOMINANCE_RE.pattern})[^.;]{{0,80}}gametophyt|"
+        rf"gametophyt[^.;]{{0,80}}(?:{_PHASE_DOMINANCE_RE.pattern})",
+        context,
+        re.IGNORECASE,
+    )
+    sporophyte_dominant = re.search(
+        rf"(?:{_PHASE_DOMINANCE_RE.pattern})[^.;]{{0,80}}sporophyt|"
+        rf"sporophyt[^.;]{{0,80}}(?:{_PHASE_DOMINANCE_RE.pattern})",
+        context,
+        re.IGNORECASE,
+    )
+    if gametophyte_dominant and re.search(r"\bhaploid\b", context, re.IGNORECASE):
+        return 1
+    if sporophyte_dominant and re.search(r"\bdiploid\b", context, re.IGNORECASE):
+        return 2
+    return None
+
 # Species names near a level word. Abbreviated binomials ("D. nipponica") are
 # unambiguous; full binomials need a Latin-looking epithet and a genus that is not
 # a common capitalised word, to avoid matching prose such as "Our data".
@@ -364,8 +403,18 @@ def find_level_mentions(
         context = text[max(0, match.start() - window) : match.end() + window]
         is_compound = prefix in ("allo", "auto")
         is_ancestor = (not is_compound) and bool(_ANCESTOR_CONTEXT_RE.search(context))
-        is_off_target = bool(_TECHNICAL_CONTEXT_RE.search(text[match.end() : match.end() + 40])) or (
-            _names_other_species(context, names or [])
+        life_cycle_context = text[max(0, match.start() - 180) : match.end() + 180]
+        explicit_phase_level = _explicit_phase_level(life_cycle_context)
+        is_life_cycle_diploid = (
+            level == 2
+            and _GAMETOPHYTIC_PHASE_RE.search(life_cycle_context)
+            and _DIPLOID_SPOROPHYTIC_RE.search(life_cycle_context)
+        )
+        is_off_target = (
+            is_life_cycle_diploid
+            or (explicit_phase_level is not None and explicit_phase_level != level)
+            or bool(_TECHNICAL_CONTEXT_RE.search(text[match.end() : match.end() + 40]))
+            or _names_other_species(context, names or [])
         )
         mentions.append(
             {
@@ -374,6 +423,32 @@ def find_level_mentions(
                 "is_compound": is_compound,
                 "is_ancestor": is_ancestor,
                 "is_off_target": is_off_target,
+                "is_anchored": _is_anchored(text, match.start(), match.end(), names or []),
+                "is_formula": False,
+                "context": context,
+            }
+        )
+
+    # Explicit haploid gametophytic phase. ``haploid`` is otherwise excluded
+    # from level extraction because generic haploid mentions are ambiguous.
+    for match in _HAPLOID_GAMETOPHYTIC_RE.finditer(text):
+        context = text[max(0, match.start() - window) : match.end() + window]
+        life_cycle_context = text[max(0, match.start() - 180) : match.end() + 180]
+        explicit_phase_level = _explicit_phase_level(life_cycle_context)
+        # A haploid gametophytic phase is promoted only when the wording makes
+        # its role explicit, or when the contrasting sporophyte is explicitly
+        # described as short-lived/reduced/dependent.
+        if explicit_phase_level not in (None, 1) and not _DIPLOID_SPOROPHYTIC_RE.search(
+            life_cycle_context
+        ):
+            continue
+        mentions.append(
+            {
+                "level": 1,
+                "prefix": None,
+                "is_compound": False,
+                "is_ancestor": False,
+                "is_off_target": _names_other_species(context, names or []),
                 "is_anchored": _is_anchored(text, match.start(), match.end(), names or []),
                 "is_formula": False,
                 "context": context,

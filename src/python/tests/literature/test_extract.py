@@ -119,6 +119,28 @@ def test_count_haploid_mentions(text: str, expected: int) -> None:
     assert extract.count_haploid_mentions(text) == expected
 
 
+def test_life_cycle_ploidy_uses_haploid_gametophytic_phase() -> None:
+    """The short diploid sporophytic phase must not override level one."""
+    text = "Haploid gametophytic phase alternating with a short diploid sporophytic phase."
+    result = extract.resolve_ploidy_fields([(text, 1.0, True)])
+    assert result["level"] == 1
+    assert result["evidence_count"] == 1
+
+
+def test_incomplete_gametophytic_phrase_is_not_inferred() -> None:
+    """A truncated 'ploid gametophytic' phrase must not be treated as haploid."""
+    text = "Ploid gametophytic phase alternating with a short diploid sporophytic phase."
+    result = extract.resolve_ploidy_fields([(text, 1.0, True)])
+    assert result["level"] is None
+
+
+def test_explicit_dominant_gametophyte_wins_over_diploid_sporophyte() -> None:
+    """Explicit dominance wording takes priority over a generic diploid term."""
+    text = "The haploid gametophyte is the dominant phase, while the diploid sporophyte is reduced."
+    result = extract.resolve_ploidy_fields([(text, 1.0, True)])
+    assert result["level"] == 1
+
+
 @pytest.mark.parametrize(
     ("text", "names", "expected"),
     [
