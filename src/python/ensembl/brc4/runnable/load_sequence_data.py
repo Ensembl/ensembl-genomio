@@ -1607,18 +1607,12 @@ class load_sequence_data(eHive.BaseRunnable):
         where_str = where and f"WHERE {where}" or ""
         col_val_str = ", ".join([f"{col} = {val}" for col, val in dict_of_col_to_value.items()])
 
-        # generate file with the insert SQL command
+        # generate file with the update SQL command
         update_sql_file = self.pjc(work_dir, "update.sql")
-        with open(insert_sql_file, "w") as sql:
+        with open(update_sql_file, "w") as sql:
             print(f"UPDATE {table_name} SET {col_val_str} {where_str};", file=sql)
-            values_sep = ""
-            for tpl in list_of_tuples:
-                tpl_str = ", ".join(map(str, tpl))
-                print(f"{values_sep}({tpl_str})", file=sql)
-                values_sep = ", "
-            print(";", file=sql)
 
-        # run insert SQL from file
+        # run update SQL from file
         self.run_sql_req(update_sql_file, self.pjc(work_dir, "update"), from_file=True)
 
     def get_toplevel_from_cs(self, coord_system_name, work_dir) -> list:
